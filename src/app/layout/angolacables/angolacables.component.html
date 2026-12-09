@@ -1,112 +1,266 @@
-<div class="uk-container  uk-margin-large-top uk-margin-large-bottom">
-  <div class="uk-grid-large uk-flex-middle" uk-grid>
+<!-- Interactive map -->
+<section class="map-hero-section">
+  <div class="uk-container">
+    <div class="uk-grid-large uk-flex-middle map-hero-grid" uk-grid>
 
+      <!-- Interactive Map Column -->
+      <div class="uk-width-1-2@m">
+        <div class="map-frame-card">
+          <span class="map-zoom-pill" aria-hidden="true">
+            <span uk-icon="icon: search; ratio: 0.78"></span>
+            <span>Hover map to zoom</span>
+          </span>
 
-    <!-- Right Column: Interactive Map -->
-    <!-- Right Column: Interactive Map -->
-    <div class="uk-width-1-2@m">
-      <!-- Instruction Badge Above -->
-      <div class="uk-flex uk-flex-right@m uk-flex-center uk-margin-small-bottom">
-        <span style="background-color: #022561" class="uk-badge uk-padding-small uk-flex uk-flex-middle">
-          <span uk-icon="icon: search; ratio: 0.8" class="uk-margin-small-right"></span>
-          Hover image to zoom
+          <div class="map-zoom-viewport">
+            <ng-magnizoom zoomMode="LENS" [maxZoomFactor]="5" [zoomFactor]="4"
+              imageSrc="img/telcables-europe-mapa+bg.png">
+            </ng-magnizoom>
+          </div>
+
+          <div class="map-hub-tag" aria-hidden="true">
+            <span class="map-hub-dot"></span>
+            <span>Lisbon Atlantic Gateway · Global Backbone</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Column -->
+      <div class="uk-width-1-2@m uk-text-center uk-text-left@m map-content">
+        <span class="map-eyebrow">
+          <span>Neutral &middot; Connected &middot; Global</span>
         </span>
-      </div>
 
-      <!-- Rounded Image Container -->
-      <div style="border-radius: 20px" class=" uk-overflow-hidden uk-width-1-1">
-        <ng-magnizoom zoomMode="LENS" [maxZoomFactor]="5" [zoomFactor]="4" imageSrc="img/telcables-europe-mapa+bg.png">
-        </ng-magnizoom>
-      </div>
-    </div>
+        <h1 class="map-headline">
+          From Lisbon, <span class="map-headline-accent">Europe’s front door to the Atlantic</span>, we accelerate your
+          business with unmatched scale and reach.
+        </h1>
 
-    <!-- Left Column: Content -->
-    <div class="uk-width-1-2@m uk-text-center uk-text-left@m">
-      <p class="tag1">Neutral | Connected | Global</p>
+        <ul class="map-pillars" aria-label="Core infrastructure pillars">
+          <li>
+            <span uk-icon="icon: world; ratio: 0.8" aria-hidden="true"></span>
+            <span>Submarine</span>
+          </li>
+          <li>
+            <span uk-icon="icon: link; ratio: 0.8" aria-hidden="true"></span>
+            <span>Metro</span>
+          </li>
+          <li>
+            <span uk-icon="icon: cloud-upload; ratio: 0.8" aria-hidden="true"></span>
+            <span>Cloud</span>
+          </li>
+        </ul>
 
-      <h1 class="title1">
-        From Lisbon, Europe’s front door to the Atlantic, we accelerate your business with unmatched scale and reach.
-      </h1>
-
-      <p class="tag1">Submarine | Metro | Cloud</p>
-
-      <a routerLink="/company"> <button
-          class="uk-button uk-button-secondary uk-button-large uk-border-pill uk-width-1-2 "> <span
-            class="uk-margin-small-right" uk-icon="icon: arrow-right; ratio: 0.8"></span>Learn more </button> </a>
-    </div>
-
-
-  </div>
-</div>
-
-
-<div class="uk-container uk-margin-large-bottom ">
-  <div class="uk-text-center">
-    <p style="font-size: 1.5rem;" class="title1"> Ready to deploy Compute + Storage & Network Solutions for Emerging
-      Demands of the AI Industry
-    </p>
-    <p class="card-text"> Combining owned infrastructure with high-value strategic partnerships, TelCablesEurope
-      powered by AngolaCables delivers a distinct competitive edge that is rare in today’s market</p>
-
-  </div>
-
-
-  <div class=" uk-margin-medium-top uk-child-width-1-3@m" uk-grid>
-    <div>
-      <div class="uk-card ">
-        <div class="uk-card-media-top">
-          <img src="https://marketing.host2africa.com//drive/tceu/ai-fabric-tceu.jpg" alt="Sovereign Telco Fabric"
-            class="card-img">
+        <div class="map-actions">
+          <a routerLink="/company" class="map-btn-primary">
+            <span>Learn more</span>
+            <span class="map-btn-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+          </a>
+          <a routerLink="/connectivity" class="map-btn-secondary">
+            <span>Explore Connectivity</span>
+          </a>
         </div>
-        <div class="uk-card-body card-bg ">
-          <a routerLink="/product/sovereign_neutral_ai_fabric">
-            <p class="title2 uk-margin-small-bottom" style="color: #022561">
-              Sovereign AI Fabric
-            </p>
-            <span class="uk-icon-button" uk-icon="icon: arrow-right; ratio: 1.1"
-              style="background-color: #022561; color: #fff; border: none;"></span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Highlighted Connectivity Services (IP Transit, Remote Peering & IPLC) -->
+@if (isLoadingHighlights || highlightedProducts.length > 0) {
+<section class="conn-highlights-section">
+  <div class="uk-container">
+    <div class="conn-highlights-header uk-text-center">
+
+      <h2 class="title1 conn-heading">We Excel in Core Connectivity Services</h2>
+      <p class="conn-subtitle">
+        Carrier-grade international connectivity delivered directly over our subsea and terrestrial
+        backbone.
+      </p>
+    </div>
+
+    @if (isLoadingHighlights) {
+    <div class="uk-child-width-1-3@m uk-grid-medium uk-grid-match" uk-grid aria-busy="true"
+      aria-label="Loading connectivity services">
+      @for (placeholder of [1, 2, 3]; track placeholder) {
+      <div>
+        <div class="conn-card conn-skeleton">
+          <div class="conn-skeleton-media"></div>
+          <div class="conn-card-body">
+            <div class="conn-skeleton-line conn-skeleton-title"></div>
+            <div class="conn-skeleton-line"></div>
+            <div class="conn-skeleton-line conn-skeleton-short"></div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="uk-child-width-1-3@m uk-grid-medium uk-grid-match" uk-grid>
+      @for (product of highlightedProducts; track product.id) {
+      <div>
+        <article class="conn-card">
+          <a [routerLink]="['/product', product.id]" class="conn-card-media"
+            [attr.aria-label]="'View details for ' + product.name">
+            <img [src]="product.image" [alt]="product.name" loading="lazy">
+            <div class="conn-card-media-overlay" aria-hidden="true"></div>
+            <span class="conn-card-badge">{{ product.category }}</span>
+            <span class="conn-card-icon" [attr.uk-icon]="'icon: ' + product.icon + '; ratio: 0.95'"
+              aria-hidden="true"></span>
+          </a>
+
+          <div class="conn-card-body">
+            <h3 class="conn-card-title">
+              <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+            </h3>
+
+            @if (product.description) {
+            <p class="conn-card-desc">{{ product.description }}</p>
+            }
+
+            @if (product.metrics.length > 0) {
+            <div class="conn-metrics">
+              @for (metric of product.metrics; track $index) {
+              <div class="conn-metric-pill">
+                <strong>{{ metric.value }}</strong>
+                <span>{{ metric.title }}</span>
+              </div>
+              }
+            </div>
+            }
+
+            @if (product.features.length > 0) {
+            <ul class="conn-features">
+              @for (feature of product.features; track feature) {
+              <li>{{ feature }}</li>
+              }
+            </ul>
+            }
+
+            <a [routerLink]="['/product', product.id]" class="conn-card-cta">
+              <span>{{ product.ctaLabel }}</span>
+              <span class="conn-card-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</section>
+}
+
+<!-- AI Ready Cloud -->
+<section class="ai-cloud-section">
+  <div class="uk-container">
+    <div class="ai-cloud-band">
+      <div class="ai-cloud-grid-bg" aria-hidden="true"></div>
+      <div class="ai-cloud-inner">
+        <div class="ai-cloud-header uk-text-center">
+          <span class="ai-cloud-badge">
+            <span class="ai-cloud-badge-icon" aria-hidden="true"></span>
+            <span>AI-Ready Sovereign Cloud</span>
+          </span>
+          <h2 class="ai-cloud-heading">
+            Ready to deploy Compute, Storage &amp; Network Solutions for the AI Industry
+          </h2>
+          <p class="ai-cloud-subtitle">
+            Combining owned infrastructure with high-value strategic partnerships, TelCables Europe powered by
+            Angola Cables delivers a sovereign European competitive edge with zero egress.
+          </p>
+        </div>
+
+        <div class="uk-child-width-1-3@m uk-grid-medium uk-grid-match ai-fabric-grid" uk-grid>
+          <div>
+            <article class="ai-fabric-card">
+              <a routerLink="/product/sovereign_neutral_ai_fabric" class="ai-fabric-media"
+                aria-label="Explore Sovereign AI Fabric">
+                <img src="https://marketing.host2africa.com/drive/tceu/ai-fabric-tceu.jpg" alt="Sovereign AI Fabric"
+                  loading="lazy">
+
+                <span class="ai-fabric-tag">AI &amp; ML</span>
+                <span class="ai-fabric-icon" aria-hidden="true"></span>
+              </a>
+              <div class="ai-fabric-body">
+                <h3 class="ai-fabric-title">
+                  <a routerLink="/product/sovereign_neutral_ai_fabric">Sovereign AI Fabric</a>
+                </h3>
+                <p class="ai-fabric-desc">
+                  Train LLMs and run high-throughput ML workloads across clouds with petabyte object storage and zero
+                  egress fees.
+                </p>
+                <a routerLink="/product/sovereign_neutral_ai_fabric" class="ai-fabric-cta">
+                  <span>Explore Fabric</span>
+                  <span class="ai-fabric-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div>
+            <article class="ai-fabric-card">
+              <a routerLink="/product/sovereign_paas_fabric" class="ai-fabric-media"
+                aria-label="Explore Sovereign PaaS Fabric">
+                <img src="https://marketing.host2africa.com/drive/tceu/Platform-as-a-Service-SaaS.jpg"
+                  alt="Sovereign PaaS Fabric" loading="lazy">
+
+                <span class="ai-fabric-tag">PaaS / SaaS</span>
+                <span class="ai-fabric-icon"></span>
+              </a>
+              <div class=" ai-fabric-body">
+                <h3 class="ai-fabric-title">
+                  <a routerLink="/product/sovereign_paas_fabric">Sovereign PaaS Fabric</a>
+                </h3>
+                <p class="ai-fabric-desc">
+                  Bulk AWS-compatible compute, multi-cloud managed Kubernetes and predictable sovereign data layers
+                  without hidden fees.
+                </p>
+                <a routerLink="/product/sovereign_paas_fabric" class="ai-fabric-cta">
+                  <span>Explore Fabric</span>
+                  <span class="ai-fabric-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div>
+            <article class="ai-fabric-card">
+              <a routerLink="/product/sovereign_telco_fabric" class="ai-fabric-media"
+                aria-label="Explore Sovereign Telco Fabric">
+                <img src="https://marketing.host2africa.com/drive/tceu/telecom-hero.webp" alt="Sovereign Telco Fabric"
+                  loading="lazy">
+
+                <span class="ai-fabric-tag">4G / 5G Core</span>
+                <span class="ai-fabric-icon" aria-hidden="true"></span>
+              </a>
+              <div class="ai-fabric-body">
+                <h3 class="ai-fabric-title">
+                  <a routerLink="/product/sovereign_telco_fabric">Sovereign Telco Fabric</a>
+                </h3>
+                <p class="ai-fabric-desc">
+                  Deploy virtualised 4G/5G VNF and CNF cores on low-latency European infrastructure backed by our
+                  private
+                  backbone.
+                </p>
+                <a routerLink="/product/sovereign_telco_fabric" class="ai-fabric-cta">
+                  <span>Explore Fabric</span>
+                  <span class="ai-fabric-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="ai-cloud-footer uk-text-center">
+          <a routerLink="/clouds2europe" class="ai-cloud-platform-btn">
+            <span>Explore Clouds2Europe Platform</span>
+            <span class="ai-fabric-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.95" aria-hidden="true"></span>
           </a>
         </div>
       </div>
     </div>
-    <div>
-      <div class="uk-card">
-        <div class="uk-card-media-top">
-          <img src="https://marketing.host2africa.com/drive/tceu/Platform-as-a-Service-SaaS.jpg"
-            alt="Sovereign PaaS Fabric" class="card-img">
-        </div>
-        <div class="uk-card-body card-bg ">
-          <a routerLink="/product/sovereign_paas_fabric">
-            <p class="title2 uk-margin-small-bottom" style="color: #022561;">
-              Sovereign PaaS Fabric
-            </p>
-            <span class="uk-icon-button" uk-icon="icon: arrow-right; ratio: 1.1"
-              style="background-color: #022561; color: #fff; border: none;"></span>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="uk-card">
-        <div class="uk-card-media-top ">
-          <img src="https://marketing.host2africa.com/drive/tceu/telecom-hero.webp" alt="Sovereign Telco Fabric"
-            class="card-img">
-        </div>
-        <div class="uk-card-body card-bg ">
-          <a routerLink="product/sovereign_telco_fabric">
-            <p class="title2 uk-margin-small-bottom" style="color: #022561;">
-              Sovereign Telco Fabric
-            </p>
-            <span class="uk-icon-button" uk-icon="icon: arrow-right; ratio: 1.1"
-              style="background-color: #022561; color: #fff; border: none;"></span>
-          </a>
-        </div>
-      </div>
-    </div>
   </div>
-
-
-</div>
+</section>
 
 <div class="uk-margin-large-top">
 

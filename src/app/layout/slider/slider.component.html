@@ -1,79 +1,83 @@
-<div style="position: relative; overflow: hidden;" class="uk-position-relative uk-margin-large-top">
+<div class="hero-slider-wrapper uk-position-relative uk-margin-large-top">
     <video #promoVideo src="https://marketing.host2africa.com/drive/tceu/tceu-bg-2.mp4" poster="" preload="auto"
-        autoplay muted loop playsinline uk-cover
-        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;border-radius: 0px 0px 0px 0px; "></video>
+        autoplay muted loop playsinline uk-cover class="hero-bg-video"></video>
+    <div class="hero-video-overlay" aria-hidden="true"></div>
 
-    <div class="uk-container uk-position-relative uk-visible-toggle" tabindex="-1"
+    <div class="uk-container uk-position-relative uk-visible-toggle hero-slider-content" tabindex="-1"
         uk-slideshow="animation: fade; autoplay: true; autoplay-interval: 4000">
-        <div class="uk-slideshow-items" style="height: 80vh;"> <!-- Set a fixed height (or use 100vh for fullscreen) -->
+        <div class="uk-slideshow-items" style="height: 80vh;">
 
             <!-- Slide 1 -->
-            <div class="uk-height-1-1 uk-flex uk-flex-middle  "> <!-- Ensures vertical centering -->
-                <div class="uk-container ">
-                    <div class=" uk-child-width-1-2@m  uk-flex-middle" uk-grid>
+            <div class="uk-height-1-1 uk-flex uk-flex-middle">
+                <div class="uk-container">
+                    <div class="uk-child-width-1-2@m uk-flex-middle" uk-grid>
 
                         <!-- Left Column (Text + Buttons) -->
                         <div>
+                            <span class="hero-eyebrow-pill uk-visible@m">
+                                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                                <span>European Carrier-Grade Backbone</span>
+                            </span>
 
                             <p class="hero-title">
                                 Diverse and Direct Routes From Europe Backbone to Data Centres and Cloud
-
                             </p>
                             <p class="hero-subtitle uk-margin-medium-top">
                                 From Lisbon to LATAM, <br>North America and Middle East
                             </p>
-                            <p class="hero-subtitle uk-margin-small-top"><b style="max-width: 80%;"> Dedicated European
-                                    NOC <br> 24/7 Technical Customer
-                                    Care</b></p>
-                            <div class="uk-flex uk-flex-wrap uk-margin-medium-top">
-                                <a target="_blank" routerLink="/connectivity" >
-                                    <button class="uk-button uk-button-medium uk-border-pill">
-                                        <span style="margin: 0 10px;">Learn More</span>
+                            <p class="hero-subtitle hero-noc uk-margin-small-top">
+                                <span class="hero-noc-accent">Dedicated European NOC</span>
+                                <br>
+                                <b>24/7 Technical Customer Care</b>
+                            </p>
+                            <div class="uk-flex uk-flex-wrap uk-margin-medium-top hero-cta-group">
+                                <a target="_blank" routerLink="/connectivity">
+                                    <button class="uk-button uk-button-medium uk-border-pill hero-btn-primary">
+                                        <span>Learn More</span>
+                                        <span class="hero-btn-arrow" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
                                     </button>
                                 </a>
                                 <a routerLink="/service-contact" class="uk-margin-left">
-                                    <button class="uk-button uk-button-medium uk-border-pill">
-                                        <span style="margin: 0 10px;">Get in Touch</span>
+                                    <button class="uk-button uk-button-medium uk-border-pill hero-btn-ghost">
+                                        <span>Get in Touch</span>
                                     </button>
                                 </a>
                             </div>
                         </div>
 
-                        <!-- Right Column (Empty for now) -->
-                        <div style="display: flex; flex-direction: row; gap: 20px; align-items: center; justify-content: center;" class="uk-hidden@s uk-center">
-                            <div class="uk-flex uk-flex-center  " >
+                        <!-- Mobile Latency Strip (preserved responsive breakpoint) -->
+                        <div class="uk-hidden@s uk-center mobile-stats-row">
+                            <div class="uk-flex uk-flex-center mobile-stat-chip">
                                 <app-contador [startValue]="10" [targetValue]="62" [interval]="30"></app-contador>
-                                <p style="color: #fff;">
-                                    <span style="color:#25c0dd;">Lisbon</span> to
-                                    <span style="color:#25c0dd;">Fortaleza</span>
+                                <p class="glassy-label">
+                                    <span>Lisbon</span> to <span>Fortaleza</span>
                                 </p>
                             </div>
 
-                            <div class="uk-flex uk-flex-center " >
+                            <div class="uk-flex uk-flex-center mobile-stat-chip">
                                 <app-contador [startValue]="140" [targetValue]="116" [interval]="80"></app-contador>
-                                <p style="color: #fff;"><span style="color:#25c0dd">Lisbon </span> to <span
-                                        style="color: #25c0dd;">New York</span>
+                                <p class="glassy-label">
+                                    <span>Lisbon</span> to <span>New York</span>
+                                </p>
                             </div>
                         </div>
 
-                        <div class="uk-visible@m	  big-numbers uk-child-width-1-2@m  uk-text-center uk-margin-large-top uk-margin-medium-bottom"
+                        <!-- Desktop Metric Cards Grid (preserved responsive breakpoint) -->
+                        <div class="uk-visible@m big-numbers uk-child-width-1-2@m uk-grid-match uk-text-center uk-margin-large-top uk-margin-medium-bottom"
                             uk-grid>
                             <div>
                                 <div class="glassy-card">
                                     <app-contador [startValue]="10" [targetValue]="62" [interval]="30"></app-contador>
-                                    <p style="color: #fff;">
-                                        <span style="color:#25c0dd;">Lisbon</span> to
-                                        <span style="color:#25c0dd;">Fortaleza</span>
+                                    <p class="glassy-label">
+                                        <span>Lisbon</span> to <span>Fortaleza</span>
                                     </p>
                                 </div>
-
                             </div>
                             <div>
                                 <div class="glassy-card">
                                     <app-contador [startValue]="140" [targetValue]="165" [interval]="80"></app-contador>
-                                    <p style="color: #fff;"><span style="color:#25c0dd">Lisbon </span> to <span
-                                            style="color: #25c0dd;">New
-                                            York</span>
+                                    <p class="glassy-label">
+                                        <span>Lisbon</span> to <span>New York</span>
                                     </p>
                                 </div>
                             </div>
@@ -81,33 +85,30 @@
                                 <div class="glassy-card">
                                     <app-contador [startValue]="1" [targetValue]="2" [interval]="1" prefix="+ "
                                         suffix="TB"></app-contador>
-                                    <p style="color: #25c0dd;">IP Network</p>
+                                    <p class="glassy-label glassy-label-accent">IP Network</p>
                                 </div>
                             </div>
                             <div>
                                 <div class="glassy-card">
                                     <app-contador [startValue]="960" [targetValue]="1000" [interval]="60" prefix="+ "
                                         suffix=""></app-contador>
-
-                                    <p style="color: #25c0dd;">On net Data Centers</p>
+                                    <p class="glassy-label glassy-label-accent">On net Data Centers</p>
                                 </div>
                             </div>
                             <div>
                                 <div class="glassy-card">
                                     <app-contador [startValue]="260" [targetValue]="290" [interval]="60" prefix="+ "
                                         suffix=""></app-contador>
-                                    <p style="color: #25c0dd;">Cloud On-Ramps</p>
+                                    <p class="glassy-label glassy-label-accent">Cloud On-Ramps</p>
                                 </div>
-
                             </div>
                             <div>
                                 <div class="glassy-card">
-                                    <p style="font-size: 2.3rem;">99.95%</p>
-                                    <p style="color: #25c0dd;">Global Uptime</p>
+                                    <p class="glassy-static-value">99.95%</p>
+                                    <p class="glassy-label glassy-label-accent">Global Uptime</p>
                                 </div>
                             </div>
                         </div>
-
 
                     </div>
                 </div>

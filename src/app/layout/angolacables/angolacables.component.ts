@@ -1,32 +1,40 @@
-import { Component, AfterViewInit, OnInit } from '@angular/core';
+import { Component, AfterViewInit, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // Required for form binding
+import { FormsModule } from '@angular/forms';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { ContadorComponent } from '../contador/contador.component';
-import { CaracteristicasComponent } from '../caracteristicas/caracteristicas.component';
+import { Subscription, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { ParceirosComponent } from '../parceiros/parceiros.component';
-import { EventosAcComponent } from '../../paginas/eventos-ac/eventos-ac.component';
 import { EventosListarComponent } from '../eventos-listar/eventos-listar.component';
 import { Ad2Component } from '../ad2/ad2.component';
-import { ArtigoListaComponent } from '../artigo-lista/artigo-lista.component';
-import { EventosComponent } from '../eventos/eventos.component';
-import { BlogComponent } from '../blog/blog.component';
 import { SlideshowComponent } from '../slideshow/slideshow.component';
 import { NoticiasListarComponent } from '../noticias-listar/noticias-listar.component';
 import { CertificacoesComponent } from '../certificacoes/certificacoes.component';
 import { NgMagnizoomModule } from 'ng-magnizoom';
-import { QuoteOrderComponent } from '../quote-order/quote-order.component';
+import { ProductService } from '../../services/product.service';
+import { Produto } from '../../models/products.models';
 
 declare const UIkit: any; // Access UIkit globally
 
+export interface HighlightedConnectivityProduct {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  image: string;
+  icon: string;
+  metrics: { title: string; value: string }[];
+  features: string[];
+  ctaLabel: string;
+}
 
 @Component({
   selector: 'app-angolacables',
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule, // Added FormsModule here
+    FormsModule,
     CertificacoesComponent,
     SlideshowComponent,
     NgMagnizoomModule,
@@ -35,21 +43,108 @@ declare const UIkit: any; // Access UIkit globally
     ParceirosComponent,
     TranslatePipe,
     RouterLink,
-    NoticiasListarComponent,
-    QuoteOrderComponent
-],
+    NoticiasListarComponent
+  ],
   templateUrl: './angolacables.component.html',
   styleUrl: './angolacables.component.css',
 })
-export class AngolacablesComponent implements AfterViewInit {
+export class AngolacablesComponent implements OnInit, AfterViewInit, OnDestroy {
   selectedImage: string | null = null;
   selectedImageDesc: string | null = null;
 
+  highlightedProducts: HighlightedConnectivityProduct[] = [];
+  isLoadingHighlights = true;
 
-  
-  constructor(private translate: TranslateService) {}
+  private productsSub?: Subscription;
 
- 
+  constructor(
+    private translate: TranslateService,
+    private productService: ProductService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this.loadHighlightedConnectivityProducts();
+  }
+
+  private loadHighlightedConnectivityProducts(): void {
+    this.isLoadingHighlights = true;
+
+    const specs: {
+      key: string;
+      icon: string;
+      fallbackImage: string;
+      match: (id: string, name: string) => boolean;
+    }[] = [
+      {
+        key: 'ip-transit',
+        icon: 'world',
+        fallbackImage: 'img/ip-transit.jpg',
+        match: (id, name) =>
+          id === 'ip_transit' ||
+          id === 'ip_transit_service' ||
+          name.includes('ip transit'),
+      },
+      {
+        key: 'remote-peering',
+        icon: 'link',
+        fallbackImage: 'img/remote-peering-telcables.png',
+        match: (id, name) =>
+          id === 'remote_peering' ||
+          id === 'remote_peering_service' ||
+          name.includes('remote peering'),
+      },
+      {
+        key: 'iplc',
+        icon: 'bolt',
+        fallbackImage: 'img/ip-network-telcables.jpg',
+        match: (id, name) =>
+          id === 'iplc' ||
+          id.includes('iplc') ||
+          name.includes('iplc') ||
+          name.includes('international private leased'),
+      },
+    ];
+
+    this.productsSub = this.productService
+      .getProducts()
+      .pipe(
+        catchError((err) => {
+          console.error('[AngolacablesComponent] Error loading connectivity products:', err);
+          return of([] as Produto[]);
+        })
+      )
+      .subscribe((products) => {
+        const matched: HighlightedConnectivityProduct[] = [];
+
+        for (const spec of specs) {
+          const found = products.find((p) => {
+            const id = String(p.id ?? '').toLowerCase().trim();
+            const name = String(p.name ?? '').toLowerCase().trim();
+            return spec.match(id, name);
+          });
+
+          if (found) {
+            matched.push({
+              id: String(found.id),
+              name: found.name,
+              description: found.description || '',
+              category: found.productCategory || 'Connectivity',
+              image: found.coverUrl || found.featuredImageUrl || spec.fallbackImage,
+              icon: spec.icon,
+              metrics: Array.isArray(found.metrics) ? found.metrics.slice(0, 2) : [],
+              features: Array.isArray(found.features) ? found.features.slice(0, 3) : [],
+              ctaLabel: 'Explore Service',
+            });
+          }
+        }
+
+        this.highlightedProducts = matched;
+        this.isLoadingHighlights = false;
+        this.cdr.markForCheck();
+      });
+  }
+
   onSelectImage(image: string, desc?: string) {
     this.selectedImage = image;
     this.selectedImageDesc = desc || null;
@@ -59,7 +154,6 @@ export class AngolacablesComponent implements AfterViewInit {
     this.translate.use(language);
   }
 
- 
   ngAfterViewInit(): void {
     const modal = UIkit.modal('#modal-video');
     const video: HTMLVideoElement | null = document.getElementById('promoVideo') as HTMLVideoElement;
@@ -70,5 +164,9 @@ export class AngolacablesComponent implements AfterViewInit {
         video.currentTime = 0;
       });
     }
+  }
+
+  ngOnDestroy(): void {
+    this.productsSub?.unsubscribe();
   }
 }
