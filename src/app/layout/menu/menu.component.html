@@ -1,187 +1,110 @@
 <div class="uk-position-relative">
-  <nav class="uk-navbar-container uk-visible@m">
-    <div class="uk-container">
-      <div
-        uk-navbar="dropbar: true; dropbar-anchor: !.uk-navbar-container; target-y: !.uk-navbar-container; delay-hide: 0; delay-show: 0">
-        <div class="uk-navbar-left">
-          <ul class="uk-navbar-nav">
-            <li class="uk-logo">
-              <a href="#inicio" uk-scroll="offset: 100" class="texto">
-                <img class="uk-border-rounded" style="height: auto; width: 180px"
-                  src="/img/telcableseuropa-logotipo-azul.png" />
-              </a>
-            </li>
-          </ul>
+  <!-- Desktop Navigation (visible above 1200px) -->
+  <nav class="uk-navbar-container desktop-navbar uk-visible@m" aria-label="Primary navigation">
+    <div class="uk-container desktop-navbar-inner">
+      <div class="desktop-nav-left">
+        <a routerLink="/" class="desktop-brand-link" aria-label="TelCables Europe Home"
+          (click)="closeDesktopProducts()">
+          <img class="desktop-brand-logo uk-border-rounded" src="/img/telcableseuropa-logotipo-azul.png"
+            alt="TelCables Europe" />
+        </a>
 
-          <ul class="uk-navbar-nav uk-text-left uk-visible@m">
-            <li>
-              <a class="uk-navbar-toggle" uk-toggle="target: #products-dropdown">Products</a>
-              <div id="products-dropdown" class="uk-navbar-dropdown uk-navbar-dropdown-width-4" hidden>
-                <div class="uk-drop-grid uk-child-width-1-4" uk-grid>
-                  <div>
-                    <ul class="uk-nav uk-navbar-dropdown-nav">
-                      <li class="uk-padding-bottom-small uk-nav-header">
-                        <a routerLink="/connectivity"><b><span class="uk-margin-small-right" uk-icon="world"></span>
-                            CONNECTIVITY</b></a>
-                      </li>
-                      <li>
-                        <a routerLink="/product/direct_internet_access_dia">Dedicated Internet Access</a>
-                      </li>
-                      <li>
-                        <a routerLink="/product/ip_transit">IP Transit</a>
-                      </li>
-                      <li>
-                        <a routerLink="/product/metro_ethernet">Metro Ethernet</a>
-                      </li>
-                      <li>
-                        <a routerLink="/product/global_data_center_interconnection_gdi">Global <br />Data Center<br />
-                          Interconnection</a>
-                      </li>
-                      <li>
-                        <a routerLink="/product/wavelenght_otn_dwdm">Wavelength</a>
-                      </li>
-                      <li>
-                        <a routerLink="/product/acloud_connect">AC Cloud</a>
-                      </li>
-                      <li>
-                        <a routerLink="/product/ip_transit">Remote Peering</a>
-                      </li>
-                    </ul>
-                  </div>
+        <ul class="desktop-nav-list">
+          <li class="desktop-products-wrap">
+            <button type="button" class="desktop-nav-link desktop-products-btn"
+              [class.is-open]="isDesktopProductsOpen" aria-controls="products-dropdown"
+              [attr.aria-expanded]="isDesktopProductsOpen" (click)="toggleDesktopProducts($event)">
+              <span>Products</span>
+              <svg class="desktop-chevron" [class.is-rotated]="isDesktopProductsOpen" width="15" height="15"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
 
-                  <div>
-                    <ul class="uk-nav uk-navbar-dropdown-nav">
-                      <li class="uk-nav-header">
-                        <a routerLink="/cloud">
-                          <b><span class="uk-margin-small-right" uk-icon="cloud-upload"></span>
-                            CLOUD
-                          </b>
-                        </a>
-                      </li>
-                      <li class="uk-active">
-                        <a routerLink="/clouds2europe">Clouds2Europe
-                        </a>
-                      </li>
-                      <li class=" uk-active">
-                        <a routerLink="/product/backup2europe">Backup2Europe (IaaS)
-                        </a>
-                      </li>
+            <!-- Floating Mega-Menu Dropdown -->
+            <div id="products-dropdown" class="mega-dropdown" [class.is-open]="isDesktopProductsOpen"
+              [attr.aria-hidden]="!isDesktopProductsOpen" [attr.inert]="!isDesktopProductsOpen ? '' : null">
+              <div class="mega-grid">
+                @for (category of mobileProductCategories; track category.id) {
+                <div class="mega-col">
+                  <a class="mega-col-header" [routerLink]="category.overviewRoute" (click)="closeDesktopProducts()">
+                    <span class="mega-cat-icon" [attr.uk-icon]="'icon: ' + category.icon + '; ratio: 0.9'"
+                      aria-hidden="true"></span>
+                    <span class="mega-cat-title">{{ category.title }}</span>
+                    <svg class="mega-cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
 
-                      <li class="uk-active">
-                        <a routerLink="/product/storage-as-a-service">Storage as-a-Service
-                        </a>
-                      </li>
+                  <ul class="mega-link-list">
+                    @for (item of category.items; track item.label) {
+                    <li>
+                      <a class="mega-link" [routerLink]="item.route" [fragment]="item.fragment"
+                        routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
+                        (click)="closeDesktopProducts()">
+                        {{ item.label }}
+                      </a>
+                    </li>
+                    }
+                  </ul>
+                </div>
+                }
+              </div>
 
-                      <li class="uk-active">
-                        <a routerLink="/product/managed_kubernetes">Kubernetes
-                        </a>
-                      </li>
-                      <!-- 
-                      <li class="uk-active">
-                        <a [routerLink]="['/cloud']" fragment="vm">
-                          VMWare Alternative
-                        </a>
-                      </li> -->
-                    </ul>
-                  </div>
-
-                  <div>
-                    <ul class="uk-nav uk-navbar-dropdown-nav">
-                      <li class="uk-nav-header">
-                        <a routerLink="/data-center"><b><span class="uk-margin-small-right" uk-icon="server"></span>
-                            DATA CENTER
-                          </b>
-                        </a>
-                      </li>
-
-                      <li class="uk-margin-small-top"> <a routerLink="/product/colocation">>
-                          Co-Location
-                        </a> </li>
-                      <li class=""> <a routerLink="/product/managed_services">> Managed
-                          Services</a> </li>
-
-                      <li class="uk-active">
-                        <a routerLink="/product/colocation">Cross Connect
-                        </a>
-                      </li>
-                      <!-- 
-                      <li class="uk-active">
-                        <a routerLink="/product/colocation" >Campus Connect
-                        </a>
-                      </li>
-
-                      -->
-
-                      <!-- 
-                      <li class="uk-active">
-                        <a [routerLink]="['/data-center']" fragment="professional">
-                          Professional Services
-                        </a>
-                      </li>-->
-                    </ul>
-                  </div>
-
-                  <div>
-                    <ul class="uk-nav uk-navbar-dropdown-nav">
-                      <li class="uk-nav-header">
-                        <a routerLink="/security"><b><span class="uk-margin-small-right" uk-icon="lock"></span>
-                            SECURITY
-                          </b></a>
-                      </li>
-
-                      <li class=""> <a routerLink="/product/cleanpipe_-_anti-ddos">> Clean Pipe -
-                          Anti-DDoS
-                        </a> </li>
-                      <li class=""> <a routerLink="/product/origin_protection_-_anti-ddos">>
-                          Origin Protection
-                        </a> </li>
-                      <li class=""> <a routerLink="/product/application_protection_service">>
-                          Aplication Protection
-                        </a> </li>
-                      <li class=""> <a routerLink="/product/dns_protection_service">> DNS
-                          Protection
-                        </a> </li>
-
-                    </ul>
-                  </div>
+              <div class="mega-footer">
+                <span class="mega-footer-note">Need a tailored European connectivity or sovereign cloud architecture?</span>
+                <div class="mega-footer-actions">
+                  <a routerLink="/clouds2europe" class="mega-footer-link" (click)="closeDesktopProducts()">
+                    <span>Clouds2Europe</span>
+                    <span uk-icon="icon: arrow-right; ratio: 0.8" aria-hidden="true"></span>
+                  </a>
+                  <a routerLink="/service-contact" class="mega-footer-cta" (click)="closeDesktopProducts()">
+                    <span>Talk to Solutions Team</span>
+                    <span uk-icon="icon: arrow-right; ratio: 0.8" aria-hidden="true"></span>
+                  </a>
                 </div>
               </div>
-            </li>
+            </div>
+          </li>
 
-            <li>
-              <a routerLink="/solution">Solutions</a>
-            </li>
+          @for (link of mobileNavLinks; track link.label) {
+          <li>
+            @if (link.external) {
+            <a class="desktop-nav-link" [href]="link.href" target="_blank" rel="noopener noreferrer"
+              (click)="closeDesktopProducts()">
+              <span>{{ link.label }}</span>
+              <svg class="desktop-external-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+            } @else {
+            <a class="desktop-nav-link" [routerLink]="link.route" routerLinkActive="is-active"
+              (click)="closeDesktopProducts()">
+              <span>{{ link.label }}</span>
+            </a>
+            }
+          </li>
+          }
+        </ul>
+      </div>
 
-            <li>
-              <a routerLink="/clouds2europe">Clouds2Europe</a>
-            </li>
-
-            <li>
-              <a href="https://partners.angolacables.co.ao/">Partner Program</a>
-            </li>
-
-            <li>
-              <a routerLink="/company" href="#">Company</a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="uk-navbar-right uk-visible@m">
-          <ul class="uk-navbar-nav">
-            <li>
-              <a routerLink="/service-contact" href="#"><button style="
-                    background-color: #6fe0fc;
-                    color: #002561;
-                    border-radius: 40px;
-                    padding: 5px 20px;
-                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-                  " class="uk-button botao-contacto">
-                  Contact Us
-                </button>
-              </a>
-            </li>
-          </ul>
-        </div>
+      <div class="desktop-nav-right">
+        <a routerLink="/service-contact" class="desktop-contact-cta" (click)="closeDesktopProducts()">
+          <span>Contact Us</span>
+          <svg class="desktop-cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
       </div>
     </div>
   </nav>

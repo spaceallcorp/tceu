@@ -38,6 +38,7 @@ export interface MobileNavLink {
 export class MenuComponent implements OnInit, OnDestroy {
 
   isMobileMenuOpen = false;
+  isDesktopProductsOpen = false;
   isProductsExpanded = false;
   expandedCategory: string | null = null;
 
@@ -48,13 +49,13 @@ export class MenuComponent implements OnInit, OnDestroy {
       icon: 'world',
       overviewRoute: '/connectivity',
       items: [
-        { label: 'Dedicated Internet Access', route: '/connectivity', fragment: 'dia' },
-        { label: 'IP Transit', route: '/connectivity', fragment: 'ip' },
-        { label: 'Metro Ethernet', route: '/connectivity', fragment: 'metro' },
-        { label: 'Global Data Center Interconnection', route: '/connectivity', fragment: 'gdc' },
-        { label: 'Wavelength', route: '/connectivity', fragment: 'wave' },
-        { label: 'AC Cloud', route: '/connectivity', fragment: 'acloud' },
-        { label: 'Remote Peering', route: '/connectivity', fragment: 'peering' },
+        { label: 'Dedicated Internet Access', route: '/product/direct_internet_access_dia' },
+        { label: 'IP Transit', route: '/product/ip_transit' },
+        { label: 'Metro Ethernet', route: '/product/metro_ethernet' },
+        { label: 'Global Data Center Interconnection', route: '/product/global_data_center_interconnection_gdi' },
+        { label: 'Wavelength', route: '/product/wavelenght_otn_dwdm' },
+        { label: 'AC Cloud', route: '/product/acloud_connect' },
+        { label: 'Remote Peering', route: '/product/ip_transit' },
       ],
     },
     {
@@ -63,11 +64,10 @@ export class MenuComponent implements OnInit, OnDestroy {
       icon: 'cloud-upload',
       overviewRoute: '/cloud',
       items: [
-        { label: 'Clouds2Europe', route: '/cloud', fragment: 'cloud' },
-        { label: 'Backup2Europe (IaaS)', route: '/cloud', fragment: 'backup' },
-        { label: 'Storage as-a-Service', route: '/cloud', fragment: 'storage' },
-        { label: 'Kubernetes', route: '/cloud', fragment: 'kubernetes' },
-        { label: 'VMWare Alternative', route: '/cloud', fragment: 'vm' },
+        { label: 'Clouds2Europe', route: '/clouds2europe' },
+        { label: 'Backup2Europe (IaaS)', route: '/product/backup2europe' },
+        { label: 'Storage as-a-Service', route: '/product/storage-as-a-service' },
+        { label: 'Kubernetes', route: '/product/managed_kubernetes' },
       ],
     },
     {
@@ -76,11 +76,9 @@ export class MenuComponent implements OnInit, OnDestroy {
       icon: 'server',
       overviewRoute: '/data-center',
       items: [
-        { label: 'Colocation', route: '/data-center', fragment: 'colocation' },
-        { label: 'Cross Connect', route: '/data-center', fragment: 'cross' },
-        { label: 'Campus Connect', route: '/data-center', fragment: 'campus' },
-        { label: 'Remote Hands', route: '/data-center', fragment: 'remote' },
-        { label: 'Professional Services', route: '/data-center', fragment: 'professional' },
+        { label: 'Co-Location', route: '/product/colocation' },
+        { label: 'Managed Services', route: '/product/managed_services' },
+        { label: 'Cross Connect', route: '/product/colocation' },
       ],
     },
     {
@@ -93,8 +91,6 @@ export class MenuComponent implements OnInit, OnDestroy {
         { label: 'Origin Protection', route: '/product/origin_protection_-_anti-ddos' },
         { label: 'Application Protection', route: '/product/application_protection_service' },
         { label: 'DNS Protection', route: '/product/dns_protection_service' },
-        { label: 'Co-Location', route: '/product/colocation' },
-        { label: 'Managed Services', route: '/product/managed_services' },
       ],
     },
   ];
@@ -107,12 +103,20 @@ export class MenuComponent implements OnInit, OnDestroy {
   ];
 
   private readonly onWindowScroll = () => {
+    if (this.isDesktopProductsOpen) {
+      this.isDesktopProductsOpen = false;
+      this.cdr.markForCheck();
+    }
     const openDrops = document.querySelectorAll('.uk-navbar-dropdown.uk-open');
     openDrops.forEach(drop => drop.classList.remove('uk-open'));
   };
 
   private readonly onDocumentClick = (event: Event) => {
     const target = event.target as HTMLElement;
+    if (this.isDesktopProductsOpen && !target.closest('.desktop-products-wrap')) {
+      this.isDesktopProductsOpen = false;
+      this.cdr.markForCheck();
+    }
     if (target.closest('.uk-navbar-dropdown a')) {
       this.closeDropdowns();
     }
@@ -124,7 +128,17 @@ export class MenuComponent implements OnInit, OnDestroy {
     });
   }
 
+  toggleDesktopProducts(event?: Event): void {
+    event?.stopPropagation();
+    this.isDesktopProductsOpen = !this.isDesktopProductsOpen;
+  }
+
+  closeDesktopProducts(): void {
+    this.isDesktopProductsOpen = false;
+  }
+
   openMobileMenu(): void {
+    this.isDesktopProductsOpen = false;
     this.isMobileMenuOpen = true;
     this.syncMobileMenuContext();
     this.setBodyScrollLock(true);
@@ -159,6 +173,7 @@ export class MenuComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.escape')
   onEscapeKey(): void {
+    this.closeDesktopProducts();
     this.closeMobileMenu();
   }
 
@@ -166,6 +181,9 @@ export class MenuComponent implements OnInit, OnDestroy {
   onWindowResize(): void {
     if (this.isMobileMenuOpen && window.innerWidth > 1200) {
       this.closeMobileMenu();
+    }
+    if (this.isDesktopProductsOpen && window.innerWidth <= 1200) {
+      this.closeDesktopProducts();
     }
   }
 
