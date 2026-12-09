@@ -1,52 +1,125 @@
-<div class="uk-container uk-margin-top">
-    @if (noticias$ | async; as noticias) {
-        <div class="uk-flex uk-flex-center">
-            <div class="uk-grid uk-child-width-1-1@s uk-child-width-1-3@m uk-grid-medium uk-grid-match" uk-grid>
-                @for (noticia of noticias | slice:0:3 ; track noticia.id) {
-                    <div>
-                        <div class="uk-card uk-flex uk-flex-column uk-height-1-1 uk-border-rounded uk-text-left"
-                             style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-radius: 30px;">
-                             
-                            <!-- Featured Image -->
-                            <div *ngIf="noticia.imageUrl" class="uk-card-media-top">
-                                <img [src]="noticia.imageUrl" alt="Imagem de destaque" 
-                                     style="border-top-left-radius: 20px; border-top-right-radius: 20px; width: 100%; height: 150px; object-fit: cover;" />
-                            </div>
-
-                            <div class="uk-flex-1"
-                                 style="background: #022561; padding: 25px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;">
-
-                                <a style="color: #1A1A1A;" target="_blank" href="{{ noticia.noticiaUrl }}">
-                                    <p style="color: #fff !important; min-height: 60px; font-weight:600" class="titulo-noticia"
-                                       [innerHTML]="noticia.title | truncate:50"></p>
-                                </a>
-
-                                <p class="uk-text-meta uk-margin-remove-top uk-text-left"
-                                   style="font-size: 0.5rem; margin-bottom: 5px;">
-                                    {{ noticia.createdAt?.toDate() | date: 'dd/MM/yyyy ' }}
-                                </p>
-
-                                <div class="uk-child-width-expand@s uk-margin-top" uk-grid>
-                                    <div>
-                                        <p style="font-size: .8rem; color: #ffffff7a;" class="uk-text-left">
-                                            {{ noticia.author }}
-                                        </p>
-                                    </div>
-                                    <div>
-                                        <a style="color: #fff; font-size: 0.95rem;" href="{{ noticia.noticiaUrl }}" target="_blank">
-                                            <p class="botao-azul-2">Read more</p>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<div class="nl-shell">
+  @if (noticias$ | async; as noticias) {
+    @if (noticias.length > 0) {
+      <div class="nl-grid">
+        @for (noticia of noticias | slice: 0:3; track noticia.id; let isFirst = $first) {
+          <article class="nl-card" [class.nl-card-lead]="isFirst">
+            @if (noticia.noticiaUrl) {
+              <a
+                [href]="noticia.noticiaUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="nl-media"
+                [attr.aria-label]="'Read article: ' + (getPlainText(noticia.title) || 'TelCables news')"
+              >
+                @if (noticia.imageUrl) {
+                  <img
+                    class="nl-img"
+                    [src]="noticia.imageUrl"
+                    [alt]="getPlainText(noticia.title) || 'TelCables news article'"
+                    loading="lazy"
+                  />
+                } @else {
+                  <div class="nl-media-fallback" aria-hidden="true">
+                    <span uk-icon="icon: file-text; ratio: 1.7"></span>
+                  </div>
                 }
+                <div class="nl-media-overlay" aria-hidden="true"></div>
+                @if (toDate(noticia.createdAt); as publishedDate) {
+                  <span class="nl-date-pill">
+                    <span uk-icon="icon: calendar; ratio: 0.72" aria-hidden="true"></span>
+                    <time [attr.datetime]="publishedDate.toISOString()">{{ publishedDate | date: 'dd MMM yyyy' }}</time>
+                  </span>
+                }
+              </a>
+            } @else {
+              <div class="nl-media">
+                @if (noticia.imageUrl) {
+                  <img
+                    class="nl-img"
+                    [src]="noticia.imageUrl"
+                    [alt]="getPlainText(noticia.title) || 'TelCables news article'"
+                    loading="lazy"
+                  />
+                } @else {
+                  <div class="nl-media-fallback" aria-hidden="true">
+                    <span uk-icon="icon: file-text; ratio: 1.7"></span>
+                  </div>
+                }
+                <div class="nl-media-overlay" aria-hidden="true"></div>
+                @if (toDate(noticia.createdAt); as publishedDate) {
+                  <span class="nl-date-pill">
+                    <span uk-icon="icon: calendar; ratio: 0.72" aria-hidden="true"></span>
+                    <time [attr.datetime]="publishedDate.toISOString()">{{ publishedDate | date: 'dd MMM yyyy' }}</time>
+                  </span>
+                }
+              </div>
+            }
+
+            <div class="nl-body">
+              <div class="nl-meta">
+                <span class="nl-meta-dot" aria-hidden="true"></span>
+                <span class="nl-author">{{ noticia.author?.trim() || 'TelCables News' }}</span>
+              </div>
+
+              @if (getPlainText(noticia.title); as cleanTitle) {
+                <h3 class="nl-title">
+                  @if (noticia.noticiaUrl) {
+                    <a [href]="noticia.noticiaUrl" target="_blank" rel="noopener noreferrer">{{ cleanTitle }}</a>
+                  } @else {
+                    <span>{{ cleanTitle }}</span>
+                  }
+                </h3>
+              }
+
+              @if (getPlainText(noticia.content); as excerpt) {
+                <p class="nl-excerpt">{{ excerpt }}</p>
+              }
+
+              <div class="nl-footer">
+                @if (noticia.noticiaUrl) {
+                  <a
+                    [href]="noticia.noticiaUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="nl-cta"
+                    [attr.aria-label]="'Read more about ' + (getPlainText(noticia.title) || 'this story')"
+                  >
+                    <span>Read more</span>
+                    <span class="nl-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.88" aria-hidden="true"></span>
+                  </a>
+                } @else {
+                  <span class="nl-cta-muted">
+                    <span>Story summary</span>
+                  </span>
+                }
+              </div>
             </div>
-        </div>
+          </article>
+        }
+      </div>
     } @else {
-        <div class="uk-flex uk-flex-center uk-margin-large-top">
-            <div uk-spinner></div>
-        </div>
+      <div class="nl-empty" role="status">
+        <span class="nl-empty-icon" uk-icon="icon: file-text; ratio: 1.3" aria-hidden="true"></span>
+        <h4 class="nl-empty-title">No News Published Yet</h4>
+        <p class="nl-empty-text">
+          There are no news stories available right now. Check back soon for press releases and industry updates.
+        </p>
+      </div>
     }
+  } @else {
+    <div class="nl-grid" aria-busy="true" aria-label="Loading latest news">
+      @for (item of [1, 2, 3]; track item; let isFirst = $first) {
+        <div class="nl-card nl-skeleton" [class.nl-card-lead]="isFirst">
+          <div class="nl-skeleton-media"></div>
+          <div class="nl-body">
+            <div class="nl-skeleton-line nl-skeleton-sm"></div>
+            <div class="nl-skeleton-line nl-skeleton-lg"></div>
+            <div class="nl-skeleton-line nl-skeleton-md"></div>
+            <div class="nl-skeleton-btn"></div>
+          </div>
+        </div>
+      }
+    </div>
+  }
 </div>

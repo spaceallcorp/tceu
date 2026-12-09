@@ -1,54 +1,65 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AsyncPipe, DatePipe, SlicePipe } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
+import { map } from 'rxjs/operators';
 import { NoticiaService } from '../../services/noticia.service';
-import { AsyncPipe, CommonModule, DatePipe, NgFor, NgIf } from '@angular/common';
-import { TruncatePipe } from '../../pipes/truncate.pipe';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { RouterLink } from "@angular/router";
-import { map } from 'rxjs/operators'; // ✅ Import necessário para ordenar o Observable
 
 @Component({
   selector: 'app-noticias-listar',
   imports: [
     AsyncPipe,
-    CommonModule,
     DatePipe,
-    TruncatePipe,
-    TranslatePipe,
-    NgIf,
-    RouterLink
+    SlicePipe
   ],
   templateUrl: './noticias-listar.component.html',
   styleUrl: './noticias-listar.component.css'
 })
-export class NoticiasListarComponent implements OnInit {
-
-  safeContent: SafeHtml = '';
+export class NoticiasListarComponent {
   private noticiaService = inject(NoticiaService);
-  
-  // ✅ Ordena as notícias por data (mais recentes primeiro)
+
   noticias$ = this.noticiaService.getNoticias().pipe(
     map(noticias =>
-      noticias.sort((a, b) =>
-        b.createdAt.toDate() - a.createdAt.toDate()
-      )
+      [...noticias].sort((a, b) => {
+        const timeB = this.toDate(b.createdAt)?.getTime() ?? 0;
+        const timeA = this.toDate(a.createdAt)?.getTime() ?? 0;
+        return timeB - timeA;
+      })
     )
   );
 
-  constructor(
-    private translate: TranslateService,
-    private sanitizer: DomSanitizer
-  ) {}
+  constructor(private translate: TranslateService) {}
 
   useLanguage(language: string): void {
     this.translate.use(language);
   }
 
-  ngOnInit() {
-    this.noticias$.subscribe(noticias => {
-      if (noticias.length > 0) {
-        this.safeContent = this.sanitizer.bypassSecurityTrustHtml(noticias[0].content);
-      }
-    });
+  toDate(value: any): Date | null {
+    if (!value) return null;
+    if (typeof value?.toDate === 'function') {
+      return value.toDate();
+    }
+    if (value instanceof Date) {
+      return isNaN(value.getTime()) ? null : value;
+    }
+    const parsed = new Date(value);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  getPlainText(html?: string): string {
+    if (!html) return '';
+    return html
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;|&apos;/gi, "'")
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&rsquo;|&lsquo;/gi, "'")
+      .replace(/&ldquo;|&rdquo;/gi, '"')
+      .replace(/&ndash;/gi, '–')
+      .replace(/&mdash;/gi, '—')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 }

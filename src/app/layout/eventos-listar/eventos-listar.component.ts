@@ -1,9 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AsyncPipe, CommonModule } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
 import { EventoService } from '../../services/evento.service';
-import { AsyncPipe, CommonModule, DatePipe, NgFor, NgIf } from '@angular/common';
-import {  TranslateService } from '@ngx-translate/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-
 
 @Component({
   selector: 'app-eventos-listar',
@@ -14,32 +12,22 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
   templateUrl: './eventos-listar.component.html',
   styleUrl: './eventos-listar.component.css'
 })
-export class EventosListarComponent implements OnInit {
-
-
-  safeContent: SafeHtml = '';
+export class EventosListarComponent {
   private eventoService = inject(EventoService);
   eventos$ = this.eventoService.getEventos();
 
-  constructor(
-    private translate: TranslateService,
-    private sanitizer: DomSanitizer
-  ) { }
+  constructor(private translate: TranslateService) {}
 
   useLanguage(language: string): void {
     this.translate.use(language);
   }
 
-  ngOnInit() {
-    this.eventos$.subscribe(eventos => {
-      if (eventos.length > 0) {
-        this.safeContent = this.sanitizer.bypassSecurityTrustHtml(eventos[0].content);
-      }
-    });
+  getPlainExcerpt(html?: string): string {
+    if (!html) return '';
+    return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
-
- async onDelete(id: string) {
+  async onDelete(id: string) {
     if (confirm('Tem certeza que deseja excluir este evento?')) {
       try {
         await this.eventoService.deleteEvento(id);
@@ -49,5 +37,4 @@ export class EventosListarComponent implements OnInit {
       }
     }
   }
-
 }

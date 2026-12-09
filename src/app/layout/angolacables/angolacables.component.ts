@@ -74,12 +74,26 @@ export class AngolacablesComponent implements OnInit, AfterViewInit, OnDestroy {
       key: string;
       icon: string;
       fallbackImage: string;
+      fallbackDescription?: string;
+      fallbackMetrics?: { title: string; value: string }[];
+      fallbackFeatures?: string[];
       match: (id: string, name: string) => boolean;
     }[] = [
       {
         key: 'ip-transit',
         icon: 'world',
         fallbackImage: 'img/ip-transit.jpg',
+        fallbackDescription:
+          'Carrier-grade BGP IP Transit enabling global IP reachability, dedicated ASN advertising, and scalable capacity across our subsea and terrestrial backbone.',
+        fallbackMetrics: [
+          { value: '2+ Tbps', title: 'IP Network Capacity' },
+          { value: '99.95%', title: 'Global SLA Uptime' },
+        ],
+        fallbackFeatures: [
+          'Full IPv4 & IPv6 BGP routing over AS37468',
+          '23rd most interconnected network globally (CAIDA)',
+          'Low-latency subsea routes with 24/7 European NOC',
+        ],
         match: (id, name) =>
           id === 'ip_transit' ||
           id === 'ip_transit_service' ||
@@ -125,15 +139,41 @@ export class AngolacablesComponent implements OnInit, AfterViewInit, OnDestroy {
           });
 
           if (found) {
+            const apiMetrics = Array.isArray(found.metrics)
+              ? found.metrics.filter((m) => m && (m.value || m.title))
+              : [];
+            const mergedMetrics = [...apiMetrics];
+            if (spec.fallbackMetrics) {
+              for (const fm of spec.fallbackMetrics) {
+                if (mergedMetrics.length >= 2) break;
+                if (!mergedMetrics.some((m) => m.title?.toLowerCase() === fm.title.toLowerCase())) {
+                  mergedMetrics.push(fm);
+                }
+              }
+            }
+
+            const apiFeatures = Array.isArray(found.features)
+              ? found.features.map((f) => String(f ?? '').trim()).filter(Boolean)
+              : [];
+            const mergedFeatures = [...apiFeatures];
+            if (spec.fallbackFeatures) {
+              for (const ff of spec.fallbackFeatures) {
+                if (mergedFeatures.length >= 3) break;
+                if (!mergedFeatures.some((f) => f.toLowerCase() === ff.toLowerCase())) {
+                  mergedFeatures.push(ff);
+                }
+              }
+            }
+
             matched.push({
               id: String(found.id),
               name: found.name,
-              description: found.description || '',
+              description: found.description || spec.fallbackDescription || '',
               category: found.productCategory || 'Connectivity',
               image: found.coverUrl || found.featuredImageUrl || spec.fallbackImage,
               icon: spec.icon,
-              metrics: Array.isArray(found.metrics) ? found.metrics.slice(0, 2) : [],
-              features: Array.isArray(found.features) ? found.features.slice(0, 3) : [],
+              metrics: mergedMetrics.slice(0, 2),
+              features: mergedFeatures.slice(0, 3),
               ctaLabel: 'Explore Service',
             });
           }

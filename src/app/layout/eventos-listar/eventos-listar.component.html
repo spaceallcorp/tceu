@@ -1,43 +1,85 @@
-<div class="eventos-wrapper-bg">
-
-  <div class="uk-container uk-margin-top">
-    @if (eventos$ | async; as eventos) {
+<div class="ev-shell">
+  @if (eventos$ | async; as eventos) {
     @if (eventos.length > 0) {
-    <div class="uk-grid uk-child-width-1-1@m uk-grid-large uk-flex-center uk-text-center uk-light" uk-grid>
       @for (evento of eventos | slice: 0:1; track evento.id) {
-      <div class="uk-width-1-1 event-image-col uk-transition-toggle" tabindex="0">
-        <div class="uk-panel uk-text-center event-panel">
-          <img class="border-2 event-featured-img" [src]="evento.imageUrl" alt="Imagem do evento" />
-          <div class="overlay">
-            @if (evento.eventoUrl) {
-            <a [href]="evento.eventoUrl" target="_blank" rel="noopener" class="details-link">
-              <p class="uk-transition-slide-bottom-small uk-button-default uk-button uk-border-pill details-btn">
-                Details
-              </p>
+        <article class="ev-card">
+          @if (evento.eventoUrl) {
+            <a [href]="evento.eventoUrl" target="_blank" rel="noopener noreferrer" class="ev-media"
+              [attr.aria-label]="'View details for ' + (evento.title || 'upcoming event')">
+              <img class="ev-img" [src]="evento.imageUrl" [alt]="evento.title || 'Upcoming event banner'" loading="lazy" />
+              <div class="ev-media-overlay" aria-hidden="true"></div>
+              <span class="ev-status-pill">
+                <span class="ev-status-dot" aria-hidden="true"></span>
+                <span>Featured Event</span>
+              </span>
             </a>
-            } @else {
-            <p class="uk-transition-slide-bottom-small uk-button-default uk-button uk-border-pill details-btn">
-              Details
-            </p>
-            }
-          </div>
-        </div>
-      </div>
-      }
-    </div>
-    } @else {
-    <div class="uk-text-center uk-margin-large-top uk-margin-large-bottom">
-      <p style="color:#979797 !important" class="uk-text-large uk-margin-large-top uk-margin-large-bottom">
-        There are no scheduled events! We will update as soon as we have news.
-      </p>
-    </div>
-    }
-    } @else {
-    <!-- Optional loading state if needed -->
-    <div class="uk-text-center">
-      <div uk-spinner></div>
-    </div>
-    }
-  </div>
+          } @else {
+            <div class="ev-media">
+              <img class="ev-img" [src]="evento.imageUrl" [alt]="evento.title || 'Upcoming event banner'" loading="lazy" />
+              <div class="ev-media-overlay" aria-hidden="true"></div>
+              <span class="ev-status-pill">
+                <span class="ev-status-dot" aria-hidden="true"></span>
+                <span>Featured Event</span>
+              </span>
+            </div>
+          }
 
+          <div class="ev-body">
+            @if (evento.organizacao) {
+              <p class="ev-org">
+                <span uk-icon="icon: location; ratio: 0.78" aria-hidden="true"></span>
+                <span>{{ evento.organizacao }}</span>
+              </p>
+            }
+
+            @if (evento.title) {
+              <h3 class="ev-title">
+                @if (evento.eventoUrl) {
+                  <a [href]="evento.eventoUrl" target="_blank" rel="noopener noreferrer">{{ evento.title }}</a>
+                } @else {
+                  <span>{{ evento.title }}</span>
+                }
+              </h3>
+            }
+
+            @if (getPlainExcerpt(evento.content); as excerpt) {
+              <p class="ev-excerpt">{{ excerpt }}</p>
+            }
+
+            <div class="ev-footer">
+              @if (evento.eventoUrl) {
+                <a [href]="evento.eventoUrl" target="_blank" rel="noopener noreferrer" class="ev-cta">
+                  <span>View Event Details</span>
+                  <span class="ev-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                </a>
+              } @else {
+                <span class="ev-cta-muted">
+                  <span uk-icon="icon: calendar; ratio: 0.85" aria-hidden="true"></span>
+                  <span>More details coming soon</span>
+                </span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    } @else {
+      <div class="ev-empty" role="status">
+        <span class="ev-empty-icon" uk-icon="icon: calendar; ratio: 1.3" aria-hidden="true"></span>
+        <h4 class="ev-empty-title">No Scheduled Events</h4>
+        <p class="ev-empty-text">
+          There are no upcoming events right now. Check back soon for conferences and industry updates.
+        </p>
+      </div>
+    }
+  } @else {
+    <div class="ev-card ev-skeleton" aria-busy="true" aria-label="Loading upcoming events">
+      <div class="ev-skeleton-media"></div>
+      <div class="ev-body">
+        <div class="ev-skeleton-line ev-skeleton-sm"></div>
+        <div class="ev-skeleton-line ev-skeleton-lg"></div>
+        <div class="ev-skeleton-line"></div>
+        <div class="ev-skeleton-btn"></div>
+      </div>
+    </div>
+  }
 </div>
