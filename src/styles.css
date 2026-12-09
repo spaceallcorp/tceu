@@ -1,16 +1,48 @@
 /* You can add global styles to this file, and also import other style files */
-body, a, p, h1, h2, h3, h4, li, ul {
-  
-    font-family: "Poppins", sans-serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-    
-
-
-}   
-
 html {
   scroll-behavior: smooth;
+}
+
+html,
+body,
+a,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+ul,
+button,
+input,
+optgroup,
+select,
+textarea,
+.uk-h1,
+.uk-h2,
+.uk-h3,
+.uk-h4,
+.uk-h5,
+.uk-h6,
+.uk-heading-small,
+.uk-heading-medium,
+.uk-heading-large,
+.uk-heading-xlarge,
+.uk-heading-2xlarge,
+.uk-heading-3xlarge,
+.uk-logo,
+.uk-navbar-nav > li > a,
+.uk-navbar-item,
+.uk-navbar-toggle,
+.uk-button,
+.uk-input,
+.uk-select,
+.uk-textarea {
+  font-family: "Poppins", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
 }
 .border {
     border-radius: 30px;

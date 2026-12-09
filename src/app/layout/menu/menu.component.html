@@ -1,84 +1,50 @@
 <div class="uk-position-relative">
-  <nav class="uk-navbar-container">
+  <nav class="uk-navbar-container uk-visible@m">
     <div class="uk-container">
       <div
-        uk-navbar="dropbar: true; dropbar-anchor: !.uk-navbar-container; target-y: !.uk-navbar-container; delay-hide: 0; delay-show: 0"
-      >
+        uk-navbar="dropbar: true; dropbar-anchor: !.uk-navbar-container; target-y: !.uk-navbar-container; delay-hide: 0; delay-show: 0">
         <div class="uk-navbar-left">
           <ul class="uk-navbar-nav">
             <li class="uk-logo">
               <a href="#inicio" uk-scroll="offset: 100" class="texto">
-                <img
-                  class="uk-border-rounded"
-                  style="height: auto; width: 180px"
-                  src="/img/telcableseuropa-logotipo-azul.png"
-                />
+                <img class="uk-border-rounded" style="height: auto; width: 180px"
+                  src="/img/telcableseuropa-logotipo-azul.png" />
               </a>
             </li>
           </ul>
 
           <ul class="uk-navbar-nav uk-text-left uk-visible@m">
             <li>
-              <a
-                href="#"
-                class="uk-navbar-toggle"
-                uk-toggle="target: #products-dropdown"
-                >Products</a
-              >
-              <div
-                id="products-dropdown"
-                class="uk-navbar-dropdown uk-navbar-dropdown-width-4"
-                hidden
-              >
+              <a class="uk-navbar-toggle" uk-toggle="target: #products-dropdown">Products</a>
+              <div id="products-dropdown" class="uk-navbar-dropdown uk-navbar-dropdown-width-4" hidden>
                 <div class="uk-drop-grid uk-child-width-1-4" uk-grid>
                   <div>
                     <ul class="uk-nav uk-navbar-dropdown-nav">
                       <li class="uk-padding-bottom-small uk-nav-header">
-                        <a routerLink="/connectivity"
-                          ><b
-                            ><span
-                              class="uk-margin-small-right"
-                              uk-icon="world"
-                            ></span>
-                            CONNECTIVITY</b
-                          ></a
-                        >
+                        <a routerLink="/connectivity"><b><span class="uk-margin-small-right" uk-icon="world"></span>
+                            CONNECTIVITY</b></a>
                       </li>
                       <li>
-                        <a [routerLink]="['/connectivity']" fragment="dia"
-                          >Dedicated Internet Access</a
-                        >
+                        <a routerLink="/product/direct_internet_access_dia">Dedicated Internet Access</a>
                       </li>
                       <li>
-                        <a [routerLink]="['/connectivity']" fragment="ip"
-                          >IP Transit</a
-                        >
+                        <a routerLink="/product/ip_transit">IP Transit</a>
                       </li>
                       <li>
-                        <a [routerLink]="['/connectivity']" fragment="metro"
-                          >Metro Ethernet</a
-                        >
+                        <a routerLink="/product/metro_ethernet">Metro Ethernet</a>
                       </li>
                       <li>
-                        <a [routerLink]="['/connectivity']" fragment="gdc"
-                          >Global <br />Data Center<br />
-                          Interconnection</a
-                        >
+                        <a routerLink="/product/global_data_center_interconnection_gdi">Global <br />Data Center<br />
+                          Interconnection</a>
                       </li>
                       <li>
-                        <a [routerLink]="['/connectivity']" fragment="wave"
-                          >Wavelength</a
-                        >
+                        <a routerLink="/product/wavelenght_otn_dwdm">Wavelength</a>
                       </li>
                       <li>
-                        <a [routerLink]="['/connectivity']" fragment="acloud"
-                          >AC Cloud</a
-                        >
+                        <a routerLink="/product/acloud_connect">AC Cloud</a>
                       </li>
                       <li>
-                        <a [routerLink]="['/connectivity']" fragment="peering"
-                          >Remote Peering</a
-                        >
+                        <a routerLink="/product/ip_transit">Remote Peering</a>
                       </li>
                     </ul>
                   </div>
@@ -87,125 +53,94 @@
                     <ul class="uk-nav uk-navbar-dropdown-nav">
                       <li class="uk-nav-header">
                         <a routerLink="/cloud">
-                          <b
-                            ><span
-                              class="uk-margin-small-right"
-                              uk-icon="cloud-upload"
-                            ></span>
+                          <b><span class="uk-margin-small-right" uk-icon="cloud-upload"></span>
                             CLOUD
                           </b>
                         </a>
                       </li>
                       <li class="uk-active">
-                        <a [routerLink]="['/cloud']" fragment="cloud"
-                          >Clouds2Europe
+                        <a routerLink="/clouds2europe">Clouds2Europe
                         </a>
                       </li>
-                      <li class="uk-active">
-                        <a [routerLink]="['/cloud']" fragment="backup"
-                          >Backup2Europe (IaaS)
-                        </a>
-                      </li>
-
-                      <li class="uk-active">
-                        <a [routerLink]="['/cloud']" fragment="storage"
-                          >Storage as-a-Service
+                      <li class=" uk-active">
+                        <a routerLink="/product/backup2europe">Backup2Europe (IaaS)
                         </a>
                       </li>
 
                       <li class="uk-active">
-                        <a [routerLink]="['/cloud']" fragment="kubernetes"
-                          >Kubernetes
+                        <a routerLink="/product/storage-as-a-service">Storage as-a-Service
                         </a>
                       </li>
 
+                      <li class="uk-active">
+                        <a routerLink="/product/managed_kubernetes">Kubernetes
+                        </a>
+                      </li>
+                      <!-- 
                       <li class="uk-active">
                         <a [routerLink]="['/cloud']" fragment="vm">
                           VMWare Alternative
                         </a>
-                      </li>
+                      </li> -->
                     </ul>
                   </div>
 
                   <div>
                     <ul class="uk-nav uk-navbar-dropdown-nav">
                       <li class="uk-nav-header">
-                        <a routerLink="/data-center"
-                          ><b
-                            ><span
-                              class="uk-margin-small-right"
-                              uk-icon="server"
-                            ></span>
+                        <a routerLink="/data-center"><b><span class="uk-margin-small-right" uk-icon="server"></span>
                             DATA CENTER
                           </b>
                         </a>
                       </li>
 
+                      <li class="uk-margin-small-top"> <a routerLink="/product/colocation">>
+                          Co-Location
+                        </a> </li>
+                      <li class=""> <a routerLink="/product/managed_services">> Managed
+                          Services</a> </li>
+
                       <li class="uk-active">
-                        <a [routerLink]="['/data-center']" fragment="colocation"
-                          >Colocation
+                        <a routerLink="/product/colocation">Cross Connect
                         </a>
                       </li>
+                      <!-- 
                       <li class="uk-active">
-                        <a [routerLink]="['/data-center']" fragment="cross"
-                          >Cross Connect
+                        <a routerLink="/product/colocation" >Campus Connect
                         </a>
                       </li>
 
-                      <li class="uk-active">
-                        <a [routerLink]="['/data-center']" fragment="campus"
-                          >Campus Connect
-                        </a>
-                      </li>
+                      -->
 
+                      <!-- 
                       <li class="uk-active">
-                        <a [routerLink]="['/data-center']" fragment="remote"
-                          >Remote Hands
-                        </a>
-                      </li>
-
-                      <li class="uk-active">
-                        <a
-                          [routerLink]="['/data-center']"
-                          fragment="professional"
-                        >
+                        <a [routerLink]="['/data-center']" fragment="professional">
                           Professional Services
                         </a>
-                      </li>
+                      </li>-->
                     </ul>
                   </div>
 
                   <div>
                     <ul class="uk-nav uk-navbar-dropdown-nav">
                       <li class="uk-nav-header">
-                        <a routerLink="/security"
-                          ><b
-                            ><span
-                              class="uk-margin-small-right"
-                              uk-icon="lock"
-                            ></span>
+                        <a routerLink="/security"><b><span class="uk-margin-small-right" uk-icon="lock"></span>
                             SECURITY
-                          </b></a
-                        >
+                          </b></a>
                       </li>
 
-                    <li class=""> <a routerLink="/product/cleanpipe_-_anti-ddos">> Clean Pipe -
-                                                    Anti-DDoS
-                                                </a> </li>
-                                            <li class=""> <a routerLink="/product/origin_protection_-_anti-ddos">>
-                                                    Origin Protection
-                                                </a> </li>
-                                            <li class=""> <a routerLink="/product/application_protection_service">>
-                                                    Aplication Protection
-                                                </a> </li>
-                                            <li class=""> <a routerLink="/product/dns_protection_service">> DNS
-                                                    Protection
-                                                </a> </li>
-                                            <li class="uk-margin-small-top"> <a routerLink="/product/colocation">>
-                                                    Co-Location
-                                                </a> </li>
-                                            <li class=""> <a routerLink="/product/managed_services">> Managed
-                                                    Services</a> </li>
+                      <li class=""> <a routerLink="/product/cleanpipe_-_anti-ddos">> Clean Pipe -
+                          Anti-DDoS
+                        </a> </li>
+                      <li class=""> <a routerLink="/product/origin_protection_-_anti-ddos">>
+                          Origin Protection
+                        </a> </li>
+                      <li class=""> <a routerLink="/product/application_protection_service">>
+                          Aplication Protection
+                        </a> </li>
+                      <li class=""> <a routerLink="/product/dns_protection_service">> DNS
+                          Protection
+                        </a> </li>
 
                     </ul>
                   </div>
@@ -218,7 +153,7 @@
             </li>
 
             <li>
-              <a href="https://clouds2europe.com/">Clouds2Europe</a>
+              <a routerLink="/clouds2europe">Clouds2Europe</a>
             </li>
 
             <li>
@@ -234,17 +169,13 @@
         <div class="uk-navbar-right uk-visible@m">
           <ul class="uk-navbar-nav">
             <li>
-              <a routerLink="/service-contact" href="#"
-                ><button
-                  style="
+              <a routerLink="/service-contact" href="#"><button style="
                     background-color: #6fe0fc;
                     color: #002561;
                     border-radius: 40px;
                     padding: 5px 20px;
                     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-                  "
-                  class="uk-button botao-contacto"
-                >
+                  " class="uk-button botao-contacto">
                   Contact Us
                 </button>
               </a>
@@ -255,113 +186,163 @@
     </div>
   </nav>
 
-  <!-- Mobile Navigation (hidden on medium+ screens) -->
+  <!-- Mobile Navigation & Slide-Over Drawer (visible below 1200px) -->
   <div class="uk-hidden@m">
-    <nav class="uk-navbar-container">
-      <div class="uk-container">
-        <div uk-navbar>
-          <div class="uk-navbar-left">
-            <ul class="uk-navbar-nav">
-              <li>
-                <a href="#inicio" uk-scroll="offset: 100" class="texto">
-                  <img
-                    class="uk-border-rounded"
-                    style="height: auto; width: 100px"
-                    src="/img/telcableseuropa-logotipo-azul.png"
-                  />
-                </a>
-              </li>
-            </ul>
-          </div>
+    <nav class="uk-navbar-container mobile-navbar-container" aria-label="Mobile navigation bar">
+      <div class="uk-container mobile-navbar-inner">
+        <a routerLink="/" class="mobile-brand-link" aria-label="TelCables Europe Home" (click)="closeMobileMenu()">
+          <img class="mobile-brand-logo uk-border-rounded" src="/img/telcableseuropa-logotipo-azul.png"
+            alt="TelCables Europe" />
+        </a>
 
-          <div style="margin-right: 2px" class="uk-navbar-right">
-            <ul class="uk-navbar-nav">
-              <li>
-                <div class="uk-container">
-                  <div class="uk-navbar-left">
-                    <a
-                      class="uk-navbar-toggle"
-                      uk-navbar-toggle-icon
-                      href="#"
-                      uk-toggle="target: #offcanvas-nav"
-                    ></a>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <button type="button" class="mobile-menu-toggle" [class.is-open]="isMobileMenuOpen"
+          aria-label="Open navigation menu" aria-controls="offcanvas-nav" [attr.aria-expanded]="isMobileMenuOpen"
+          (click)="toggleMobileMenu()">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
       </div>
     </nav>
-  </div>
 
-  <!-- Mobile Offcanvas Menu -->
-  <div id="offcanvas-nav" uk-offcanvas="overlay: true">
-    <div class="uk-offcanvas-bar">
-      <ul class="uk-nav uk-nav-default uk-margin-medium-left">
-        <li>
-          <a href="#inicio" uk-scroll="offset: 100" class="texto">
-            <img
-              class="uk-border-rounded"
-              style="height: auto; width: 250px"
-              src="/img/telcableseuropa-logotipo-brancoeazul.png"
-            />
-          </a>
-        </li>
+    <!-- Mobile Drawer Backdrop -->
+    <div class="mobile-drawer-backdrop" [class.is-open]="isMobileMenuOpen" [attr.aria-hidden]="!isMobileMenuOpen"
+      (click)="closeMobileMenu()"></div>
 
-        <li><a routerLink="/company">About Us</a></li>
+    <!-- Mobile Slide-Over Drawer -->
+    <aside id="offcanvas-nav" class="mobile-drawer" [class.is-open]="isMobileMenuOpen" role="dialog" aria-modal="true"
+      aria-label="Mobile navigation" [attr.aria-hidden]="!isMobileMenuOpen"
+      [attr.inert]="!isMobileMenuOpen ? '' : null">
+      <!-- Sticky Header -->
+      <div class="mobile-drawer-header">
+        <a routerLink="/" class="mobile-drawer-logo-link" aria-label="TelCables Europe Home"
+          (click)="closeMobileMenu()">
+          <img class="mobile-drawer-logo uk-border-rounded" src="/img/telcableseuropa-logotipo-brancoeazul.png"
+            alt="TelCables Europe" />
+        </a>
 
-        <li class="uk-parent uk-margin-top">
-          <a
-            style="color: #ffffff85 !important; font-weight: normal !important"
-          >
-            {{ "servicos" | translate }}
-          </a>
-          <ul class="uk-nav-sub">
-            <li>
-              <a routerLink="/connectivity">{{
-                "connectivity.mobile" | translate
-              }}</a>
-            </li>
-            <li>
-              <a routerLink="/cloud">{{ "cloud.mobile" | translate }}</a>
-            </li>
-            <li>
-              <a routerLink="/security">{{ "security.mobile" | translate }}</a>
-            </li>
-            <li>
-              <a routerLink="/data-center">{{
-                "menu-datacenter" | translate
-              }}</a>
-            </li>
-          </ul>
-        </li>
+        <button type="button" class="mobile-drawer-close" aria-label="Close navigation menu"
+          (click)="closeMobileMenu()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
 
-        <li class="uk-margin-medium-top">
-          <a target="_blank" href="https://clouds2europe.com/">Cloud2Europe</a>
-        </li>
+      <!-- Scrollable Navigation Body -->
+      <nav class="mobile-drawer-body" aria-label="Main mobile navigation">
+        <ul class="mobile-nav-list">
+          <!-- Products Accordion (mirrors desktop Products mega-menu) -->
+          <li class="mobile-nav-item mobile-nav-item--products">
+            <button type="button" class="mobile-nav-link mobile-accordion-trigger"
+              [class.is-expanded]="isProductsExpanded" aria-controls="mobile-products-panel"
+              [attr.aria-expanded]="isProductsExpanded" (click)="toggleProductsSection()">
+              <span>Products</span>
+              <svg class="mobile-chevron" [class.is-rotated]="isProductsExpanded" width="18" height="18"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
 
-        
-            <li>
-              <a routerLink="/solution">Solutions</a>
-            </li>
+            <div id="mobile-products-panel" class="mobile-collapse" [class.is-expanded]="isProductsExpanded">
+              <div class="mobile-collapse-inner">
+                <div class="mobile-categories">
+                  @for (category of mobileProductCategories; track category.id) {
+                  <div class="mobile-category" [class.is-expanded]="expandedCategory === category.id">
+                    <button type="button" class="mobile-category-trigger"
+                      [attr.aria-controls]="'mobile-cat-' + category.id"
+                      [attr.aria-expanded]="expandedCategory === category.id" (click)="toggleCategory(category.id)">
+                      <span class="mobile-category-title">
+                        <span class="mobile-category-icon" [attr.uk-icon]="'icon: ' + category.icon + '; ratio: 0.9'"
+                          aria-hidden="true"></span>
+                        <span>{{ category.title }}</span>
+                      </span>
+                      <svg class="mobile-chevron mobile-chevron--sm"
+                        [class.is-rotated]="expandedCategory === category.id" width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
 
-        <li class="">
-          <a target="_blank" href="https://lg.angolacables.co.ao/"
-            >Network Looking Glass</a
-          >
-        </li>
-        <li class="">
-          <a target="_blank" href="https://partners.angolacables.co.ao/">{{
-            "menu-parceiros" | translate
-          }}</a>
-        </li>
+                    <div [id]="'mobile-cat-' + category.id" class="mobile-collapse"
+                      [class.is-expanded]="expandedCategory === category.id">
+                      <div class="mobile-collapse-inner">
+                        <ul class="mobile-subnav-list">
+                          <li>
+                            <a class="mobile-subnav-overview" [routerLink]="category.overviewRoute"
+                              routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
+                              (click)="closeMobileMenu()">
+                              <span>All {{ category.title }}</span>
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                              </svg>
+                            </a>
+                          </li>
+                          @for (item of category.items; track item.label) {
+                          <li>
+                            <a class="mobile-subnav-link" [routerLink]="item.route" [fragment]="item.fragment"
+                              routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: !item.fragment }"
+                              (click)="closeMobileMenu()">
+                              {{ item.label }}
+                            </a>
+                          </li>
+                          }
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </li>
 
-        <li class="uk-margin-top">
-          <a routerLink="/service-contact">{{ "contato" | translate }}</a>
-        </li>
-      </ul>
-    </div>
+          <!-- Top-level Links (exact desktop order) -->
+          @for (link of mobileNavLinks; track link.label) {
+          <li class="mobile-nav-item">
+            @if (link.external) {
+            <a class="mobile-nav-link" [href]="link.href" target="_blank" rel="noopener noreferrer"
+              (click)="closeMobileMenu()">
+              <span>{{ link.label }}</span>
+              <svg class="mobile-external-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+            } @else {
+            <a class="mobile-nav-link" [routerLink]="link.route" routerLinkActive="is-active"
+              (click)="closeMobileMenu()">
+              <span>{{ link.label }}</span>
+            </a>
+            }
+          </li>
+          }
+        </ul>
+      </nav>
+
+      <!-- Sticky Footer CTA (mirrors desktop Contact Us button) -->
+      <div class="mobile-drawer-footer">
+        <a routerLink="/service-contact" class="mobile-contact-cta" (click)="closeMobileMenu()">
+          <span>Contact Us</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </aside>
   </div>
   <!-- Search Modal (shared across all screen sizes) -->
 
@@ -370,12 +351,7 @@
       <button class="uk-modal-close-default" type="button" uk-close></button>
       <form class="uk-search uk-search-medium">
         <span uk-search-icon></span>
-        <input
-          class="uk-search-input"
-          type="search"
-          placeholder="Search"
-          aria-label="Search"
-        />
+        <input class="uk-search-input" type="search" placeholder="Search" aria-label="Search" />
       </form>
     </div>
   </div>

@@ -1,0 +1,290 @@
+<app-menu></app-menu>
+
+<!-- Hero -->
+<section class="c2e-hero uk-margin-large-top">
+    <div class="c2e-hero-glow" aria-hidden="true"></div>
+    <div class="uk-container uk-position-relative">
+        <div class="uk-grid-large uk-flex-middle" uk-grid>
+            <div class="uk-width-1-2@m">
+                <div class="c2e-brand">
+                    <img src="img/clouds2europe/clouds2europe-logo.png" alt="Clouds2Europe" width="327" height="218">
+                    <span>by TelCables Europe</span>
+                </div>
+                <h1 class="c2e-title">Compute, Storage and Network ready for AI. <br> With Zero Egress Charges</h1>
+
+                <div class="c2e-actions">
+                    <a routerLink="/service-contact" class="uk-button uk-button-primary uk-border-pill c2e-btn">
+                        Talk to our team
+                    </a>
+                    <a routerLink="/clouds2europe" fragment="fabrics"
+                        class="uk-button uk-button-default uk-border-pill c2e-btn c2e-btn-ghost">
+                        See the Bundles
+                    </a>
+                </div>
+                <ul class="c2e-trust">
+                    <li><span uk-icon="icon: check; ratio: 0.8"></span> Zero egress</li>
+                    <li><span uk-icon="icon: check; ratio: 0.8"></span> Sovereign by design</li>
+                    <li><span uk-icon="icon: check; ratio: 0.8"></span> No migration required</li>
+                </ul>
+            </div>
+            <div class="uk-width-1-2@m uk-text-center">
+                <img src="img/zero_egress_telcables.png" alt="Clouds2Europe 3D logo" class="c2e-hero-art" width="800"
+                    height="509">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Network figures -->
+<section class="c2e-stats">
+    <div class="c2e-stats-glow" aria-hidden="true">
+        <svg class="c2e-cables" viewBox="0 0 1200 200" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="c2eCableGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0b3d70" stop-opacity="0" />
+                    <stop offset="20%" stop-color="#0f4c85" stop-opacity="0.22" />
+                    <stop offset="50%" stop-color="#1969a6" stop-opacity="0.34" />
+                    <stop offset="80%" stop-color="#0f4c85" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#0b3d70" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <g *ngFor="let c of cables">
+                <path class="c2e-cable-base"
+                    [attr.d]="'M-40 ' + c.y + ' C 200 ' + (c.y - 18) + ', 420 ' + (c.y + 18) + ', 620 ' + c.y + ' S 980 ' + (c.y - 14) + ', 1240 ' + c.y"
+                    [style.opacity]="c.opacity" />
+                <path class="c2e-cable-flow"
+                    [attr.d]="'M-40 ' + c.y + ' C 200 ' + (c.y - 18) + ', 420 ' + (c.y + 18) + ', 620 ' + c.y + ' S 980 ' + (c.y - 14) + ', 1240 ' + c.y"
+                    [style.opacity]="c.opacity + 0.12" [style.animationDuration.s]="c.speed" />
+            </g>
+        </svg>
+        <span class="c2e-drop" *ngFor="let d of drops" [style.left.%]="d.left" [style.top.%]="d.y"
+            [style.animationDelay.s]="d.delay" [style.animationDuration.s]="d.duration" [style.--len.px]="d.len"
+            [style.--size.px]="d.size" [style.--drift.px]="d.drift" [style.opacity]="d.opacity"></span>
+    </div>
+    <div class="uk-container uk-position-relative">
+        <p class="c2e-stats-eyebrow">Built on a carrier-grade European backbone</p>
+        <div class="uk-grid-small uk-grid-match c2e-stats-grid" uk-grid>
+            <div class="uk-width-1-2@s uk-width-1-4@m" *ngFor="let s of stats; let i = index">
+                <div class="c2e-stat-card" [class.c2e-stat-card-featured]="i === 0">
+                    <span class="c2e-stat-icon" [attr.uk-icon]="'icon: ' + s.icon + '; ratio: 1.1'"
+                        aria-hidden="true"></span>
+                    <p class="c2e-stat">
+                        <strong class="c2e-stat-value">{{ formatValue(s) }} <small *ngIf="s.suffix">{{ s.suffix
+                                }}</small></strong>
+                        <span class="c2e-stat-label">{{ s.label }}</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Certifications -->
+<section class="c2e-certs">
+    <div class="uk-container">
+        <div class="c2e-certs-header uk-text-center">
+            <p class="c2e-eyebrow">Trust &amp; compliance</p>
+            <h2 class="c2e-h2">Certified &amp; Compliant</h2>
+            <p class="c2e-sub c2e-certs-sub">
+                Independently audited infrastructure meeting international security, privacy and operational standards.
+            </p>
+        </div>
+        <div class="c2e-certs-card" uk-scrollspy="cls: uk-animation-fade; delay: 80; repeat: false">
+            <img src="https://www.clouds2africa.com/selos.png" alt="Cloud certifications and compliance seals"
+                class="c2e-certs-img" width="1200" height="400" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- Service selection / quote -->
+<div id="quote">
+    <app-quote-order></app-quote-order>
+</div>
+
+<!-- Fabrics -->
+<div class="uk-container c2e-section" id="fabrics">
+    <div class="uk-text-center c2e-intro">
+        <p class="c2e-eyebrow">Prebundled sovereign solutions</p>
+        <h2 class="c2e-h2">What are you building?</h2>
+        <p class="c2e-sub">
+            Pick the fabric that fits your workload. Each one combines compute, storage and
+            network in a single stack — with zero egress, on European infrastructure.
+        </p>
+    </div>
+
+    <div class="uk-child-width-1-1 uk-child-width-1-2@m uk-child-width-1-4@l uk-grid-small uk-grid-match c2e-cards"
+        uk-grid>
+        <div>
+            <article class="c2e-card">
+                <div class="c2e-card-media">
+                    <img src="img/clouds2europe/ai.jpg" alt="Sovereign AI Fabric" width="900" height="577"
+                        loading="lazy">
+                </div>
+                <div class="c2e-card-body">
+                    <h3 class="c2e-card-title"> AI Applications </h3>
+                    <p class="c2e-card-desc">
+                        Train LLMs and run ML workloads across clouds and regions, without paying to
+                        access your own data.
+                    </p>
+                    <div class="c2e-card-block">
+                        <p class="c2e-card-label">What you get</p>
+                        <ul class="c2e-card-list">
+                            <li>AWS-compatible petabyte object storage</li>
+                            <li>Multi-cloud managed Kubernetes</li>
+                            <li>Dedicated backbone, zero egress</li>
+                        </ul>
+                    </div>
+                    <p class="c2e-card-highlight"><span uk-icon="icon: bolt; ratio: 0.75"></span>Keep your GPUs. No
+                        migration required.</p>
+                    <a routerLink="/product/sovereign_neutral_ai_fabric" class="c2e-card-link">
+                        Explore AI Bundles
+                        <span uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </article>
+        </div>
+        <div>
+            <article class="c2e-card">
+                <div class="c2e-card-media">
+                    <img src="img/clouds2europe/paas.jpg" alt="Sovereign PaaS Fabric" width="900" height="469"
+                        loading="lazy">
+                </div>
+                <div class="c2e-card-body">
+                    <h3 class="c2e-card-title">PaaS / SaaS</h3>
+                    <p class="c2e-card-desc">
+                        Run customer workloads with predictable costs and no hidden fees for moving
+                        data between services or regions.
+                    </p>
+                    <div class="c2e-card-block">
+                        <p class="c2e-card-label">What you get</p>
+                        <ul class="c2e-card-list">
+                            <li>Bulk AWS-compatible compute</li>
+                            <li>Zero-egress storage</li>
+                            <li>Multi-cloud managed Kubernetes</li>
+                        </ul>
+                    </div>
+                    <p class="c2e-card-highlight"><span uk-icon="icon: bolt; ratio: 0.75"></span>Keep your cloud. Add a
+                        sovereign data layer.</p>
+                    <a routerLink="/product/sovereign_paas_fabric" class="c2e-card-link">
+                        Explore PaaS/SaaS Bundles
+                        <span uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </article>
+        </div>
+        <div>
+            <article class="c2e-card">
+                <div class="c2e-card-media">
+                    <img src="img/clouds2europe/telco.jpg" alt="Sovereign Telco Fabric" width="900" height="506"
+                        loading="lazy">
+                </div>
+                <div class="c2e-card-body">
+                    <h3 class="c2e-card-title">Telco core networks</h3>
+                    <p class="c2e-card-desc">
+                        Deploy virtualised 4G/5G cores (VNF/CNF) on sovereign European infrastructure,
+                        built for low latency.
+                    </p>
+                    <div class="c2e-card-block">
+                        <p class="c2e-card-label">What you get</p>
+                        <ul class="c2e-card-list">
+                            <li>Low-latency compute &amp; storage</li>
+                            <li>Zero-egress backbone</li>
+                            <li>Managed Kubernetes for CNFs</li>
+                        </ul>
+                    </div>
+                    <p class="c2e-card-highlight"><span uk-icon="icon: bolt; ratio: 0.75"></span>Keep your RAN partners.
+                        Use our backbone.</p>
+                    <a routerLink="/product/sovereign_telco_fabric" class="c2e-card-link">
+                        Explore Telco Bundle
+                        <span uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </article>
+        </div>
+        <div>
+            <article class="c2e-card">
+                <div class="c2e-card-media">
+                    <img src="img/clouds2europe/network.jpg" alt="Sovereign NaaS Fabric" width="900" height="506"
+                        loading="lazy">
+                </div>
+                <div class="c2e-card-body">
+                    <h3 class="c2e-card-title">Network services</h3>
+                    <p class="c2e-card-desc">
+                        Deliver SASE, SD-WAN and managed firewall services from carrier-grade edge
+                        locations across Europe.
+                    </p>
+                    <div class="c2e-card-block">
+                        <p class="c2e-card-label">What you get</p>
+                        <ul class="c2e-card-list">
+                            <li>Edge compute</li>
+                            <li>Multi-cloud managed Kubernetes</li>
+                            <li>Carrier-grade backbone</li>
+                        </ul>
+                    </div>
+                    <p class="c2e-card-highlight"><span uk-icon="icon: bolt; ratio: 0.75"></span>No hidden data-movement
+                        costs.</p>
+                    <a routerLink="/service-contact" class="c2e-card-link">
+                        Talk to our team
+                        <span uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </div>
+</div>
+
+<!-- The zero-egress difference -->
+<section class="c2e-why">
+    <div class="uk-container">
+        <div class="uk-grid-large uk-flex-middle" uk-grid>
+            <div class="uk-width-1-2@m">
+                <div class="c2e-anim-card">
+                    <img src="img/clouds2europe/c2e.png" alt="Clouds2Europe connectivity animation" width="508"
+                        height="336" loading="lazy">
+                </div>
+            </div>
+            <div class="uk-width-1-2@m">
+                <p class="c2e-eyebrow">The zero-egress difference</p>
+                <h2 class="c2e-h2 c2e-h2-left">Your data should not be<br>a recurring cost</h2>
+                <p class="c2e-text">
+                    Egress fees turn the data you already own into a tax on growth. Clouds2Europe keeps
+                    storage, compute and transport in one sovereign stack — European by design, with a
+                    private carrier-grade backbone and no charge for accessing your data.
+                </p>
+                <ul class="c2e-list">
+                    <li>AWS-compatible object storage and bulk compute</li>
+                    <li>Multi-cloud managed Kubernetes</li>
+                    <li>88,000 km backbone with 30+ PoPs across 3 continents</li>
+                    <li>Keep your GPUs and existing cloud — add a sovereign data layer</li>
+                    <li>Optional end-to-end data protection at rest and in transit</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="c2e-cta">
+    <div class="uk-container">
+        <div class="c2e-cta-inner uk-text-center"
+            uk-scrollspy="cls: uk-animation-slide-bottom-small; delay: 60; repeat: false">
+            <div class="c2e-cta-grid" aria-hidden="true"></div>
+            <div class="c2e-cta-content"
+                uk-scrollspy="target: > *; cls: uk-animation-slide-bottom-small; delay: 110; repeat: false">
+                <h2 class="c2e-h2 c2e-h2-light">Ready to stop paying for egress?</h2>
+                <p class="c2e-cta-text">
+                    Tell us about your AI, platform, telco or network workloads and our team will come back
+                    with the right fabric.
+                </p>
+                <a routerLink="/service-contact"
+                    class="uk-button uk-button-default uk-border-pill c2e-btn c2e-btn-light">
+                    <span>Get in touch</span>
+                    <span class="c2e-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<app-rodape></app-rodape>

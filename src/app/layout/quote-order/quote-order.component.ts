@@ -31,11 +31,12 @@ export class QuoteOrderComponent implements OnInit, AfterViewInit {
   selectedImage: string | null = null;
   selectedImageDesc: string | null = null;
 
-  selectedService: ServiceType | null = null;
+  // Default to Compute so the configurator is ready on load.
+  selectedService: ServiceType | null = 'compute';
   selectedServiceDetail: ServiceDetail | null = null;
 
   // Which tab (category) is currently active: 0=Connectivity, 1=Cloud, 2=Security, 3=DataCenter
-  activeTabIndex = 0;
+  activeTabIndex = 1;
 
   // Unified configuration model — covers ALL service types
   configData = {
@@ -46,7 +47,7 @@ export class QuoteOrderComponent implements OnInit, AfterViewInit {
     capacity: '10 Gbps',
     technologyProtocol: '',
     // Cloud
-    cloudRegion: 'Lisbon DC1 (Europe South)',
+    cloudRegion: 'Europe South',
     cloudSizing: '',
     cloudArchitecture: '',
     // Security
@@ -109,7 +110,11 @@ export class QuoteOrderComponent implements OnInit, AfterViewInit {
 
   constructor(private translate: TranslateService) { }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    // Preselect Compute defaults (no scroll on load).
+    this.configData.cloudArchitecture = 'General Purpose (SSD)';
+    this.configData.cloudSizing = '64 vCPU / 256 GB RAM';
+  }
 
   selectService(service: ServiceType): void {
 
@@ -117,6 +122,9 @@ export class QuoteOrderComponent implements OnInit, AfterViewInit {
 
 
     this.selectedService = this.selectedService === service ? null : service;
+    if (this.selectedService) {
+      this.activeTabIndex = this.serviceTabMap[this.selectedService];
+    }
     this.submitSuccess = false;
     this.submitError = null;
 
@@ -126,10 +134,22 @@ export class QuoteOrderComponent implements OnInit, AfterViewInit {
       case 'dia': this.configData.technologyProtocol = 'Dedicated Fiber (Single Homed)'; break;
       case 'peering': this.configData.technologyProtocol = 'DE-CIX Frankfurt'; break;
       case 'gdi': this.configData.technologyProtocol = 'Protected DWDM (Optical Wavelength)'; break;
-      case 'compute': this.configData.cloudArchitecture = 'General Purpose (SSD)'; break;
-      case 'storage': this.configData.cloudArchitecture = 'S3 Object Storage (NVMe/HDD)'; break;
-      case 'backup': this.configData.cloudArchitecture = 'Veeam Cloud Connect Integration'; break;
-      case 'gpu': this.configData.cloudArchitecture = 'NVIDIA L40S (Inference & Graphics)'; break;
+      case 'compute':
+        this.configData.cloudArchitecture = 'General Purpose (SSD)';
+        this.configData.cloudSizing = '64 vCPU / 256 GB RAM';
+        break;
+      case 'storage':
+        this.configData.cloudArchitecture = 'S3 Object Storage (NVMe/HDD)';
+        this.configData.cloudSizing = '50 TB Tier';
+        break;
+      case 'backup':
+        this.configData.cloudArchitecture = 'Veeam Cloud Connect Integration';
+        this.configData.cloudSizing = '25 TB Quota';
+        break;
+      case 'gpu':
+        this.configData.cloudArchitecture = 'NVIDIA L40S (Inference & Graphics)';
+        this.configData.cloudSizing = '8x GPU Node (Single HGX / Server)';
+        break;
       case 'clean-pipe': this.configData.securityMode = 'Always-On BGP Announce'; break;
       case 'origin-protection': this.configData.securityMode = 'Encrypted GRE Tunnel Pair'; break;
       case 'app-protection': this.configData.securityMode = 'Cloud WAF + Bot Management'; break;
@@ -291,7 +311,7 @@ export class QuoteOrderComponent implements OnInit, AfterViewInit {
     this.configData = {
       locationA: '', locationB: '', primaryLocation: '',
       capacity: '10 Gbps', technologyProtocol: '',
-      cloudRegion: 'Lisbon DC1 (Europe South)',
+      cloudRegion: 'Europe South',
       cloudSizing: '', cloudArchitecture: '',
       securityTarget: '', securityVolume: '', securityMode: '',
       dcTarget: '', dcSizing: '', dcRedundancy: ''

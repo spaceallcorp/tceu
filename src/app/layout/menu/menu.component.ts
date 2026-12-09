@@ -1,29 +1,198 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '@auth0/auth0-angular';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { ChangeDetectorRef } from '@angular/core';
 
 declare var UIkit: any; // add at the top of your component .ts file
 
+export interface MobileProductItem {
+  label: string;
+  route: string;
+  fragment?: string;
+}
+
+export interface MobileProductCategory {
+  id: string;
+  title: string;
+  icon: string;
+  overviewRoute: string;
+  items: MobileProductItem[];
+}
+
+export interface MobileNavLink {
+  label: string;
+  route?: string;
+  href?: string;
+  external?: boolean;
+}
 
 @Component({
   selector: 'app-menu',
-  imports: [RouterLink, CommonModule, TranslateModule,],
+  imports: [RouterLink, RouterLinkActive, CommonModule, TranslateModule],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.css'
 })
-export class MenuComponent implements OnInit {
+export class MenuComponent implements OnInit, OnDestroy {
 
- // Close dropdowns on scroll
+  isMobileMenuOpen = false;
+  isProductsExpanded = false;
+  expandedCategory: string | null = null;
+
+  readonly mobileProductCategories: MobileProductCategory[] = [
+    {
+      id: 'connectivity',
+      title: 'Connectivity',
+      icon: 'world',
+      overviewRoute: '/connectivity',
+      items: [
+        { label: 'Dedicated Internet Access', route: '/connectivity', fragment: 'dia' },
+        { label: 'IP Transit', route: '/connectivity', fragment: 'ip' },
+        { label: 'Metro Ethernet', route: '/connectivity', fragment: 'metro' },
+        { label: 'Global Data Center Interconnection', route: '/connectivity', fragment: 'gdc' },
+        { label: 'Wavelength', route: '/connectivity', fragment: 'wave' },
+        { label: 'AC Cloud', route: '/connectivity', fragment: 'acloud' },
+        { label: 'Remote Peering', route: '/connectivity', fragment: 'peering' },
+      ],
+    },
+    {
+      id: 'cloud',
+      title: 'Cloud',
+      icon: 'cloud-upload',
+      overviewRoute: '/cloud',
+      items: [
+        { label: 'Clouds2Europe', route: '/cloud', fragment: 'cloud' },
+        { label: 'Backup2Europe (IaaS)', route: '/cloud', fragment: 'backup' },
+        { label: 'Storage as-a-Service', route: '/cloud', fragment: 'storage' },
+        { label: 'Kubernetes', route: '/cloud', fragment: 'kubernetes' },
+        { label: 'VMWare Alternative', route: '/cloud', fragment: 'vm' },
+      ],
+    },
+    {
+      id: 'data-center',
+      title: 'Data Center',
+      icon: 'server',
+      overviewRoute: '/data-center',
+      items: [
+        { label: 'Colocation', route: '/data-center', fragment: 'colocation' },
+        { label: 'Cross Connect', route: '/data-center', fragment: 'cross' },
+        { label: 'Campus Connect', route: '/data-center', fragment: 'campus' },
+        { label: 'Remote Hands', route: '/data-center', fragment: 'remote' },
+        { label: 'Professional Services', route: '/data-center', fragment: 'professional' },
+      ],
+    },
+    {
+      id: 'security',
+      title: 'Security',
+      icon: 'lock',
+      overviewRoute: '/security',
+      items: [
+        { label: 'Clean Pipe - Anti-DDoS', route: '/product/cleanpipe_-_anti-ddos' },
+        { label: 'Origin Protection', route: '/product/origin_protection_-_anti-ddos' },
+        { label: 'Application Protection', route: '/product/application_protection_service' },
+        { label: 'DNS Protection', route: '/product/dns_protection_service' },
+        { label: 'Co-Location', route: '/product/colocation' },
+        { label: 'Managed Services', route: '/product/managed_services' },
+      ],
+    },
+  ];
+
+  readonly mobileNavLinks: MobileNavLink[] = [
+    { label: 'Solutions', route: '/solution' },
+    { label: 'Clouds2Europe', route: '/clouds2europe' },
+    { label: 'Partner Program', href: 'https://partners.angolacables.co.ao/', external: true },
+    { label: 'Company', route: '/company' },
+  ];
+
+  private readonly onWindowScroll = () => {
+    const openDrops = document.querySelectorAll('.uk-navbar-dropdown.uk-open');
+    openDrops.forEach(drop => drop.classList.remove('uk-open'));
+  };
+
+  private readonly onDocumentClick = (event: Event) => {
+    const target = event.target as HTMLElement;
+    if (target.closest('.uk-navbar-dropdown a')) {
+      this.closeDropdowns();
+    }
+  };
 
   private preloadFlags() {
     ['usa', 'en', 'fr'].forEach(flag => {
       new Image().src = `/img/bandeiras/${flag}.png`;
     });
+  }
+
+  openMobileMenu(): void {
+    this.isMobileMenuOpen = true;
+    this.syncMobileMenuContext();
+    this.setBodyScrollLock(true);
+  }
+
+  closeMobileMenu(): void {
+    if (!this.isMobileMenuOpen) {
+      return;
+    }
+    this.isMobileMenuOpen = false;
+    this.setBodyScrollLock(false);
+  }
+
+  toggleMobileMenu(): void {
+    if (this.isMobileMenuOpen) {
+      this.closeMobileMenu();
+    } else {
+      this.openMobileMenu();
+    }
+  }
+
+  toggleProductsSection(): void {
+    this.isProductsExpanded = !this.isProductsExpanded;
+    if (!this.isProductsExpanded) {
+      this.expandedCategory = null;
+    }
+  }
+
+  toggleCategory(categoryId: string): void {
+    this.expandedCategory = this.expandedCategory === categoryId ? null : categoryId;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    this.closeMobileMenu();
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (this.isMobileMenuOpen && window.innerWidth > 1200) {
+      this.closeMobileMenu();
+    }
+  }
+
+  private syncMobileMenuContext(): void {
+    const currentUrl = this.router.url.split('#')[0].split('?')[0];
+    if (currentUrl.startsWith('/connectivity')) {
+      this.isProductsExpanded = true;
+      this.expandedCategory = 'connectivity';
+    } else if (currentUrl.startsWith('/cloud')) {
+      this.isProductsExpanded = true;
+      this.expandedCategory = 'cloud';
+    } else if (currentUrl.startsWith('/data-center')) {
+      this.isProductsExpanded = true;
+      this.expandedCategory = 'data-center';
+    } else if (currentUrl.startsWith('/security') || currentUrl.startsWith('/product/')) {
+      this.isProductsExpanded = true;
+      this.expandedCategory = 'security';
+    } else {
+      this.isProductsExpanded = false;
+      this.expandedCategory = null;
+    }
+  }
+
+  private setBodyScrollLock(locked: boolean): void {
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = locked ? 'hidden' : '';
+    }
   }
 
 closeDropdowns(): void {
@@ -56,19 +225,11 @@ closeDropdowns(): void {
   ngOnInit(): void {
     this.preloadFlags();
 
-     // Close dropdowns on scroll
-  window.addEventListener('scroll', () => {
-    const openDrops = document.querySelectorAll('.uk-navbar-dropdown.uk-open');
-    openDrops.forEach(drop => drop.classList.remove('uk-open'));
-  });
+    // Close dropdowns on scroll
+    window.addEventListener('scroll', this.onWindowScroll, { passive: true });
 
     // Close dropdowns on click inside
-  document.addEventListener('click', (event: Event) => {
-    const target = event.target as HTMLElement;
-    if (target.closest('.uk-navbar-dropdown a')) {
-      this.closeDropdowns();
-    }
-  });
+    document.addEventListener('click', this.onDocumentClick);
   
     this.auth.isAuthenticated$.subscribe(isAuthenticated => {
       if (isAuthenticated) {
@@ -78,6 +239,12 @@ closeDropdowns(): void {
         console.log('Usuário Não Autenticado');
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.setBodyScrollLock(false);
+    window.removeEventListener('scroll', this.onWindowScroll);
+    document.removeEventListener('click', this.onDocumentClick);
   }
 
   useLanguage(language: string): void {

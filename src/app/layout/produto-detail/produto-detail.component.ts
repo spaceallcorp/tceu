@@ -47,8 +47,8 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     // 1. Título da página
     this.subscriptions.add(
       this.route.data.subscribe(data => {
-        this.productName = data['productName'] || 'Produto';
-        this.titleService.setTitle(`${this.productName} - TelCables South Africa`);
+        this.productName = data['productName'] || 'Product';
+        this.titleService.setTitle(`${this.productName} | TelCables Europe`);
         this.cdr.markForCheck();
       })
     );

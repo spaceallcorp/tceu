@@ -15,24 +15,32 @@ import { PrivacypolicyComponent } from './paginas/privacypolicy/privacypolicy.co
 import { TermsandconditionsComponent } from './paginas/termsandconditions/termsandconditions.component';
 import { ProductDetailComponent } from './layout/produto-detail/produto-detail.component';
 import { productResolver } from './resolvers/product.resolvers';
+import { Clouds2europeComponent } from './paginas/clouds2europe/clouds2europe.component';
 
 
 export const routes: Routes = [
-  { path: '', component: InicioComponent },
-  { path: 'inicio', component: InicioComponent },
-  { path: 'company', component: AcercaComponent },
+  { path: '', component: InicioComponent, title: 'TelCables Europe | by Angola Cables' },
+  { path: 'inicio', component: InicioComponent, title: 'TelCables Europe | by Angola Cables' },
+  { path: 'company', component: AcercaComponent, title: 'Company | TelCables Europe' },
 
-  { path: 'datacenter', component: DatacenterComponent },
-  { path: 'eventos', component: EventosAcComponent },
-  { path: 'solutions', component: BlogComponent },
-  { path: 'connectivity', component: ConectividadeComponent },
-  { path: 'cloud', component: CloudservicesComponent },
-  { path: 'data-center', component: DatacentersevicesComponent },
-  { path: 'security', component: SegurancaComponent },
-  { path: 'contact', component: ContactoComponent },
-  { path: 'datacenter', component: DatacentersevicesComponent },
+  { path: 'datacenter', component: DatacenterComponent, title: 'Data Center | TelCables Europe' },
+  { path: 'eventos', component: EventosAcComponent, title: 'Events | TelCables Europe' },
+  { path: 'solutions', component: BlogComponent, title: 'Solutions | TelCables Europe' },
+  { path: 'connectivity', component: ConectividadeComponent, title: 'Connectivity | TelCables Europe' },
+  { path: 'cloud', component: CloudservicesComponent, title: 'Cloud Services | TelCables Europe' },
+  { path: 'data-center', component: DatacentersevicesComponent, title: 'Data Center | TelCables Europe' },
+  { path: 'security', component: SegurancaComponent, title: 'Security | TelCables Europe' },
+  { path: 'contact', component: ContactoComponent, title: 'Contact | TelCables Europe' },
+  { path: 'datacenter', component: DatacentersevicesComponent, title: 'Data Center | TelCables Europe' },
 
-  { path: 'service-contact', component: ServiceFormComponent },
+
+  {
+    path: 'clouds2europe',
+    component: Clouds2europeComponent,
+    title: 'Clouds2Europe | TelCables Europe'
+  },
+
+  { path: 'service-contact', component: ServiceFormComponent, title: 'Service Contact | TelCables Europe' },
 
 
   {
@@ -62,6 +70,7 @@ export const routes: Routes = [
       import('./paginas/solutions/solutions.component').then(
         (m) => m.SolutionsComponent,
       ),
+    title: 'Solutions | TelCables Europe'
   },
 
   {
@@ -72,7 +81,7 @@ export const routes: Routes = [
       ),
     title: 'Cookie Policy | TelCables Europe'
   },
-// Produtos (rota com parâmetro)
+  // Produtos (rota com parâmetro)
   {
     path: 'product/:id',
     component: ProductDetailComponent,
@@ -81,8 +90,23 @@ export const routes: Routes = [
       productName: productResolver
     },
 
-    title: 'Produtos - TelCables South Africa'
-  
+    title: 'Product | TelCables Europe'
+
+
+
+  },
+
+  // Produtos Cloud (rota com parâmetro)
+  {
+    path: 'iaas/:id',
+    component: ProductDetailComponent,
+
+    resolve: {
+      productName: productResolver
+    },
+
+    title: 'Product | TelCables Europe'
+
 
 
   },
@@ -93,13 +117,17 @@ export const routes: Routes = [
       import('./paginas/noticias/noticias.component').then(
         (m) => m.NoticiasComponent,
       ),
+    title: 'News | TelCables Europe'
   },
   {
     path: 'solution/:id',
     loadComponent: () =>
       import('./layout/artigo/artigo.component').then((m) => m.ArtigoComponent),
+    title: 'Solution | TelCables Europe'
   },
 
 
 
+  // Unknown URLs go back to the home page instead of rendering an empty shell
+  { path: '**', redirectTo: '' },
 ];

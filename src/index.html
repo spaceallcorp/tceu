@@ -1,91 +1,102 @@
 <!doctype html>
-<html lang="pt">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <title>TelCables Europe | by Angola Cables</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon"
-    href="https://angolacables.co.ao/wp-content/uploads/2022/06/cropped-fav-32x32.png">
 
-  <!-- UIkit CSS -->
+  <meta name="description"
+    content="TelCables Europe, by Angola Cables: neutral, connected and global. Submarine, metro and cloud connectivity, data centre and security solutions, from Lisbon to the world.">
+  <link rel="canonical" href="https://telcables.pt/">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TelCables Europe">
+  <meta property="og:title" content="TelCables Europe | by Angola Cables">
+  <meta property="og:description"
+    content="Neutral, connected and global. Submarine, metro and cloud connectivity, data centre and security solutions from Lisbon, Europe's front door to the Atlantic.">
+  <meta property="og:url" content="https://telcables.pt/">
+  <meta property="og:image" content="https://telcables.pt/img/cloud-telcableseurope.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TelCables Europe | by Angola Cables">
+  <meta name="twitter:description"
+    content="Neutral, connected and global. Submarine, metro and cloud connectivity, data centre and security solutions from Lisbon.">
+  <meta name="twitter:image" content="https://telcables.pt/img/cloud-telcableseurope.jpg">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- UIkit (local copy, version 3.21.17) -->
   <link rel="stylesheet" href="/css/uikit.min.css" />
-  <script src="/js/uikit.min.js"></script>
-  <script src="/js/uikit-icons.min.js"></script>
+  <script defer src="/js/uikit.min.js"></script>
+  <script defer src="/js/uikit-icons.min.js"></script>
 
-  <!-- UIkit CSS CDN-->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/css/uikit.min.css" />
+  <!-- Google tag (gtag.js) with Consent Mode v2 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K8T8EDVSTZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
 
-<!-- Google tag (gtag.js) with Consent Mode v2 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K8T8EDVSTZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-
-  // Default Consent Mode v2: deny non-essential storage until user consents
-  (function() {
-    var analyticsGranted = 'denied';
-    var marketingGranted = 'denied';
-    var functionalGranted = 'denied';
-    try {
-      var match = document.cookie.match(/(?:^|;\s*)cookie-consent=([^;]*)/);
-      if (match && match[1]) {
-        var saved = JSON.parse(decodeURIComponent(match[1]));
-        if (saved) {
-          analyticsGranted = saved.analiticos ? 'granted' : 'denied';
-          marketingGranted = saved.marketing ? 'granted' : 'denied';
-          functionalGranted = saved.personalizacao ? 'granted' : 'denied';
+    // Default Consent Mode v2: deny non-essential storage until user consents
+    (function () {
+      var analyticsGranted = 'denied';
+      var marketingGranted = 'denied';
+      var functionalGranted = 'denied';
+      try {
+        var match = document.cookie.match(/(?:^|;\s*)cookie-consent=([^;]*)/);
+        if (match && match[1]) {
+          var saved = JSON.parse(decodeURIComponent(match[1]));
+          if (saved) {
+            analyticsGranted = saved.analiticos ? 'granted' : 'denied';
+            marketingGranted = saved.marketing ? 'granted' : 'denied';
+            functionalGranted = saved.personalizacao ? 'granted' : 'denied';
+          }
         }
-      }
-    } catch (e) {}
+      } catch (e) { }
 
-    window['ga-disable-G-K8T8EDVSTZ'] = (analyticsGranted !== 'granted');
+      window['ga-disable-G-K8T8EDVSTZ'] = (analyticsGranted !== 'granted');
 
-    gtag('consent', 'default', {
-      'analytics_storage': analyticsGranted,
-      'ad_storage': marketingGranted,
-      'ad_user_data': marketingGranted,
-      'ad_personalization': marketingGranted,
-      'functionality_storage': functionalGranted,
-      'personalization_storage': functionalGranted,
-      'security_storage': 'granted',
-      'wait_for_update': 500
-    });
-  })();
+      gtag('consent', 'default', {
+        'analytics_storage': analyticsGranted,
+        'ad_storage': marketingGranted,
+        'ad_user_data': marketingGranted,
+        'ad_personalization': marketingGranted,
+        'functionality_storage': functionalGranted,
+        'personalization_storage': functionalGranted,
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    })();
 
-  gtag('js', new Date());
-  gtag('config', 'G-K8T8EDVSTZ', { 'anonymize_ip': true });
-</script>
+    gtag('js', new Date());
+    gtag('config', 'G-K8T8EDVSTZ', { 'anonymize_ip': true });
+  </script>
 
-  <meta name="description" content="Neutral | Connected | Global">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="keywords"
-    content="TelCables Europe, TelCables, TCEU, TelCables, Angola Cables ">
-  <link rel="icon" type="image/png" href="favicon.ico">
-
+  <!-- Fonts: one request for all families, only the weights the site uses -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
-  <!-- Fonte para render as bandeirs / emojis -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Color+Emoji&display=swap">
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
-
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-    rel="stylesheet">
-
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TelCables Europe",
+    "url": "https://telcables.pt/",
+    "logo": "https://telcables.pt/img/telcableseuropa-logotipo-azul.png",
+    "description": "TelCables Europe, by Angola Cables, provides submarine, metro and cloud connectivity, data centre and security solutions from Lisbon.",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Angola Cables"
+    }
+  }
+  </script>
 </head>
 
 <body>
   <app-root></app-root>
-
-
-  <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/js/uikit.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/js/uikit-icons.min.js"></script>
 </body>
 
 </html>
