@@ -65,84 +65,99 @@
   </div>
 </section>
 
-<!-- Highlighted Connectivity Services (IP Transit, Remote Peering & IPLC) -->
+<!-- Highlighted Connectivity Services (IP Transit, Remote Peering, IPLC & Shields2Europe) -->
 @if (isLoadingHighlights || highlightedProducts.length > 0) {
 <section class="conn-highlights-section">
-  <div class="uk-container">
+  <div class="uk-container uk-container-large">
     <div class="conn-highlights-header uk-text-center">
 
-      <h2 class="title1 conn-heading">We Excel in Core Connectivity Services</h2>
+      <h2 class="title1 conn-heading">We Excel in Core Connectivity and Security Services</h2>
       <p class="conn-subtitle">
-        Carrier-grade international connectivity delivered directly over our subsea and terrestrial
-        backbone.
+        Carrier-grade international connectivity and multi-layered security delivered directly over our subsea and
+        terrestrial backbone.
       </p>
     </div>
 
     @if (isLoadingHighlights) {
-    <div class="uk-child-width-1-3@m uk-grid-medium uk-grid-match" uk-grid aria-busy="true"
-      aria-label="Loading connectivity services">
-      @for (placeholder of [1, 2, 3]; track placeholder) {
-      <div>
-        <div class="conn-card conn-skeleton">
-          <div class="conn-skeleton-media"></div>
-          <div class="conn-card-body">
-            <div class="conn-skeleton-line conn-skeleton-title"></div>
-            <div class="conn-skeleton-line"></div>
-            <div class="conn-skeleton-line conn-skeleton-short"></div>
-          </div>
+    <div class="conn-highlights-grid" aria-busy="true" aria-label="Loading connectivity and security services">
+      @for (placeholder of [1, 2, 3, 4]; track placeholder) {
+      <div class="conn-card conn-skeleton">
+        <div class="conn-skeleton-media"></div>
+        <div class="conn-card-body">
+          <div class="conn-skeleton-line conn-skeleton-title"></div>
+          <div class="conn-skeleton-line"></div>
+          <div class="conn-skeleton-line conn-skeleton-short"></div>
         </div>
       </div>
       }
     </div>
     } @else {
-    <div class="uk-child-width-1-3@m uk-grid-medium uk-grid-match" uk-grid>
+    <div class="conn-highlights-grid">
       @for (product of highlightedProducts; track product.id) {
-      <div>
-        <article class="conn-card">
-          <a [routerLink]="['/product', product.id]" class="conn-card-media"
-            [attr.aria-label]="'View details for ' + product.name">
-            <img [src]="product.image" [alt]="product.name" loading="lazy">
-            <div class="conn-card-media-overlay" aria-hidden="true"></div>
-            <span class="conn-card-badge">{{ product.category }}</span>
-            <span class="conn-card-icon" [attr.uk-icon]="'icon: ' + product.icon + '; ratio: 0.95'"
-              aria-hidden="true"></span>
-          </a>
-
-          <div class="conn-card-body">
-            <h3 class="conn-card-title">
-              <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
-            </h3>
-
-            @if (product.description) {
-            <p class="conn-card-desc">{{ product.description }}</p>
+      <article class="conn-card">
+        <a [routerLink]="product.route" class="conn-card-media" [attr.aria-label]="'View details for ' + product.name">
+          <img [src]="product.image" [alt]="product.name" loading="lazy">
+          <div class="conn-card-media-overlay" aria-hidden="true"></div>
+          <span class="conn-card-badge">{{ product.category }}</span>
+          <span class="conn-card-icon" aria-hidden="true">
+            @if (product.icon === 'shield') {
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            } @else {
+            <span [attr.uk-icon]="'icon: ' + product.icon + '; ratio: 0.95'"></span>
             }
+          </span>
+        </a>
 
-            @if (product.metrics.length > 0) {
-            <div class="conn-metrics">
-              @for (metric of product.metrics; track $index) {
-              <div class="conn-metric-pill">
-                <strong>{{ metric.value }}</strong>
-                <span>{{ metric.title }}</span>
-              </div>
-              }
+        <div class="conn-card-body">
+          <h3 class="conn-card-title">
+            <a [routerLink]="product.route">{{ product.name }}</a>
+          </h3>
+
+          @if (product.description) {
+          <p class="conn-card-desc">{{ product.description }}</p>
+          }
+
+          @if (product.metrics.length > 0) {
+          <div class="conn-metrics">
+            @for (metric of product.metrics; track $index) {
+            <div class="conn-metric-pill">
+              <strong>{{ metric.value }}</strong>
+              <span>{{ metric.title }}</span>
             </div>
             }
-
-            @if (product.features.length > 0) {
-            <ul class="conn-features">
-              @for (feature of product.features; track feature) {
-              <li>{{ feature }}</li>
-              }
-            </ul>
-            }
-
-            <a [routerLink]="['/product', product.id]" class="conn-card-cta">
-              <span>{{ product.ctaLabel }}</span>
-              <span class="conn-card-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
-            </a>
           </div>
-        </article>
-      </div>
+          }
+
+          @if (product.subServices && product.subServices.length > 0) {
+          <ul class="conn-features conn-subservices">
+            @for (sub of product.subServices; track sub.label) {
+            <li>
+              <a [routerLink]="sub.route" class="conn-subservice-link">
+                <span>{{ sub.label }}</span>
+                <span class="conn-subservice-chevron" uk-icon="icon: chevron-right; ratio: 0.78"
+                  aria-hidden="true"></span>
+              </a>
+            </li>
+            }
+          </ul>
+          } @else if (product.features.length > 0) {
+          <ul class="conn-features">
+            @for (feature of product.features; track feature) {
+            <li>{{ feature }}</li>
+            }
+          </ul>
+          }
+
+          <a [routerLink]="product.route" class="conn-card-cta">
+            <span>{{ product.ctaLabel }}</span>
+            <span class="conn-card-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
       }
     </div>
     }

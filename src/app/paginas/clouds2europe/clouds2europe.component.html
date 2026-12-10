@@ -2,8 +2,23 @@
 
 <!-- Hero -->
 <section class="c2e-hero uk-margin-large-top">
-    <div class="c2e-hero-glow" aria-hidden="true"></div>
-    <div class="uk-container uk-position-relative">
+    <div class="c2e-hero-glass-bg" aria-hidden="true">
+        <div class="c2e-hero-spotlight"></div>
+        <div class="c2e-glass-layer" *ngFor="let p of glassPieces"
+            [style.left.%]="p.x" [style.top.%]="p.y" [style.--depth]="p.depth">
+            <span class="c2e-glass-shard"
+                [class.c2e-glass-prism]="p.variant === 'prism'"
+                [class.c2e-glass-slab]="p.variant === 'slab'"
+                [class.c2e-glass-accent]="p.variant === 'accent'"
+                [class.c2e-glass-deep]="p.variant === 'deep'"
+                [style.width.px]="p.w" [style.height.px]="p.h"
+                [style.borderRadius.px]="p.r"
+                [style.--rot.deg]="p.rot"
+                [style.animationDuration.s]="p.dur"
+                [style.animationDelay.s]="p.delay"></span>
+        </div>
+    </div>
+    <div class="uk-container uk-position-relative c2e-hero-content">
         <div class="uk-grid-large uk-flex-middle" uk-grid>
             <div class="uk-width-1-2@m">
                 <div class="c2e-brand">
@@ -28,8 +43,11 @@
                 </ul>
             </div>
             <div class="uk-width-1-2@m uk-text-center">
-                <img src="img/zero_egress_telcables.png" alt="Clouds2Europe 3D logo" class="c2e-hero-art" width="800"
-                    height="509">
+                <div class="c2e-hero-art-stage">
+                    <div class="c2e-hero-art-halo" aria-hidden="true"></div>
+                    <img src="img/zero_egress_telcables.png" alt="Clouds2Europe 3D logo" class="c2e-hero-art" width="800"
+                        height="509">
+                </div>
             </div>
         </div>
     </div>

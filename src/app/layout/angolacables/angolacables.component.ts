@@ -24,8 +24,10 @@ export interface HighlightedConnectivityProduct {
   category: string;
   image: string;
   icon: string;
+  route: string[];
   metrics: { title: string; value: string }[];
   features: string[];
+  subServices?: { label: string; route: string[] }[];
   ctaLabel: string;
 }
 
@@ -172,12 +174,52 @@ export class AngolacablesComponent implements OnInit, AfterViewInit, OnDestroy {
               category: found.productCategory || 'Connectivity',
               image: found.coverUrl || found.featuredImageUrl || spec.fallbackImage,
               icon: spec.icon,
+              route: ['/product', String(found.id)],
               metrics: mergedMetrics.slice(0, 2),
               features: mergedFeatures.slice(0, 3),
               ctaLabel: 'Explore Service',
             });
           }
         }
+
+        const shieldServiceDefs = [
+          { id: 'cleanpipe_-_anti-ddos', label: 'Clean Pipe - Anti-DDoS' },
+          { id: 'origin_protection_-_anti-ddos', label: 'Origin Protection' },
+          { id: 'application_protection_service', label: 'Application Protection' },
+          { id: 'dns_protection_service', label: 'DNS Protection' },
+        ];
+
+        const matchedShieldProducts = shieldServiceDefs
+          .map((def) =>
+            products.find((p) => String(p.id ?? '').toLowerCase().trim() === def.id)
+          )
+          .filter((p): p is Produto => Boolean(p));
+
+        const shieldCover =
+          matchedShieldProducts.find((p) => p.coverUrl)?.coverUrl ||
+          matchedShieldProducts.find((p) => p.featuredImageUrl)?.featuredImageUrl ||
+          'img/servicos/seguranca.jpeg';
+
+        matched.push({
+          id: 'shields2europe',
+          name: 'Shields2Europe',
+          description:
+            'Comprehensive security pack safeguarding your network perimeter, cloud origins, web applications, and DNS infrastructure from DDoS and cyber threats.',
+          category: 'Security Pack',
+          image: shieldCover,
+          icon: 'shield',
+          route: ['/security'],
+          metrics: [
+            { value: '4 Layers', title: 'Security Suite' },
+            { value: '24/7', title: 'DDoS Mitigation' },
+          ],
+          features: [],
+          subServices: shieldServiceDefs.map((def) => ({
+            label: def.label,
+            route: ['/product', def.id],
+          })),
+          ctaLabel: 'Explore Security Suite',
+        });
 
         this.highlightedProducts = matched;
         this.isLoadingHighlights = false;
