@@ -1,528 +1,377 @@
 <app-menu></app-menu>
-<div class="fundo-cabecalho">
-  <div class="gradiente-texto-cabecalho">
-    <div class="conteudo-cabecalho uk-margin-medium-top">
-      <div class="uk-container uk-margin-large-bottom">
-        <h4 class="" style="color:white; font-size: 1.1rem;">{{ 'contacto_titulo_pagina' | translate }}</h4>
-        <h1 style="color:rgba(39, 200, 227, 1); font-weight: 800; margin-top: 20px; font-size: 2.43rem;">
-          For service providers and partners
-        </h1>
+
+<!-- Hero Banner -->
+<section class="sf-hero">
+  <div class="sf-hero-overlay" aria-hidden="true"></div>
+  <div class="sf-hero-glow" aria-hidden="true"></div>
+  <div class="uk-container sf-hero-inner">
+    <!-- 
+    <span class="sf-hero-badge">
+      <span class="sf-hero-dot" aria-hidden="true"></span>
+      <span>{{ 'contacto_titulo_pagina' | translate }}</span>
+    </span> -->
+    <h1 class="sf-hero-title">For service providers and partners</h1>
+    <p class="sf-hero-subtitle">
+      Connect with our European engineering and commercial teams to design carrier-grade connectivity,
+      sovereign cloud, and DDoS security solutions tailored to your network.
+    </p>
+    <div class="sf-hero-pills">
+      <span><span uk-icon="icon: clock; ratio: 0.8" aria-hidden="true"></span> Response within 24 business hours</span>
+      <span><span uk-icon="icon: world; ratio: 0.8" aria-hidden="true"></span> Europe, Africa &amp; Americas
+        reach</span>
+      <span><span uk-icon="icon: lock; ratio: 0.8" aria-hidden="true"></span> Carrier-grade SLA</span>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="sf-page">
+  <div class="uk-container">
+    <div class="sf-layout">
+      <!-- Form Card -->
+      <div class="sf-card">
+        <form [formGroup]="serviceContact" (ngSubmit)="submitForm($event)" class="sf-form" novalidate>
+
+          <!-- Step 1: Inquiry Type -->
+          <div class="sf-section">
+            <div class="sf-section-head">
+              <span class="sf-step-badge">01</span>
+              <div>
+                <h2 class="sf-section-title">{{ 'what_you' | translate }}</h2>
+                <p class="sf-section-hint">Choose your profile so we can route your request to the right specialist.</p>
+              </div>
+            </div>
+
+            <div class="sf-profile-grid" role="radiogroup" [attr.aria-label]="'what_you' | translate">
+              <button type="button" class="sf-profile-card"
+                [class.sf-profile-active]="selectedContactType === 'businessLead'"
+                [attr.aria-pressed]="selectedContactType === 'businessLead'"
+                (click)="selectContactType('businessLead')">
+                <span class="sf-profile-copy">
+                  <strong>{{ 'negocio' | translate }}</strong>
+                  <small>Direct connectivity, cloud or security for your organization</small>
+                </span>
+                <span class="sf-profile-check" aria-hidden="true">
+                  <span uk-icon="icon: check; ratio: 0.78"></span>
+                </span>
+              </button>
+
+              <button type="button" class="sf-profile-card"
+                [class.sf-profile-active]="selectedContactType === 'serviceProvider'"
+                [attr.aria-pressed]="selectedContactType === 'serviceProvider'"
+                (click)="selectContactType('serviceProvider')">
+                <span class="sf-profile-copy">
+                  <strong>{{ 'provedor_servico' | translate }}</strong>
+                  <small>Carriers, ISPs, resellers &amp; technology partners</small>
+                </span>
+                <span class="sf-profile-check" aria-hidden="true">
+                  <span uk-icon="icon: check; ratio: 0.78"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Personal Details -->
+          <div class="sf-section">
+            <div class="sf-section-head">
+              <span class="sf-step-badge">02</span>
+              <div>
+                <h2 class="sf-section-title">{{ 'personal_detalhes' | translate }}</h2>
+                <p class="sf-section-hint">Fields marked with <span class="sf-req">*</span> are required.</p>
+              </div>
+            </div>
+
+            <div class="sf-grid-2">
+              <!-- First Name -->
+              <div class="sf-field">
+                <label for="firstName" class="sf-label">
+                  {{ 'primeiro_nome' | translate }} <span class="sf-req">*</span>
+                </label>
+                <div class="sf-input-wrap">
+                  <input id="firstName" formControlName="firstName" type="text" autocomplete="given-name"
+                    class="sf-input sf-input-with-icon" [class.sf-invalid]="hasError('firstName')"
+                    [class.sf-valid]="isValid('firstName')" />
+                </div>
+                <p class="sf-error" *ngIf="hasError('firstName')">
+                  {{ 'campo_obrigatorio' | translate }}
+                </p>
+              </div>
+
+              <!-- Last Name -->
+              <div class="sf-field">
+                <label for="lastName" class="sf-label">
+                  {{ 'ultimo_nome' | translate }} <span class="sf-req">*</span>
+                </label>
+                <div class="sf-input-wrap">
+                  <input id="lastName" formControlName="lastName" type="text" autocomplete="family-name"
+                    class="sf-input sf-input-with-icon" [class.sf-invalid]="hasError('lastName')"
+                    [class.sf-valid]="isValid('lastName')" />
+                </div>
+                <p class="sf-error" *ngIf="hasError('lastName')">
+                  {{ 'campo_obrigatorio' | translate }}
+                </p>
+              </div>
+
+              <!-- Business Email -->
+              <div class="sf-field">
+                <label for="email" class="sf-label">
+                  {{ 'business-email' | translate }} <span class="sf-req">*</span>
+                </label>
+                <div class="sf-input-wrap">
+                  <input id="email" formControlName="email" type="email" autocomplete="email"
+                    placeholder="name@company.com" class="sf-input sf-input-with-icon"
+                    [class.sf-invalid]="hasError('email')" [class.sf-valid]="isValid('email')" />
+                </div>
+                <p class="sf-error" *ngIf="hasError('email')">
+                  <ng-container *ngIf="serviceContact.get('email')?.errors?.['required']">
+                    {{ 'campo_obrigatorio' | translate }}
+                  </ng-container>
+                  <ng-container *ngIf="!serviceContact.get('email')?.errors?.['required']">
+                    {{ 'formato_invalido_email' | translate }}
+                  </ng-container>
+                </p>
+              </div>
+
+              <!-- Phone -->
+              <div class="sf-field">
+                <label for="phone" class="sf-label">
+                  {{ 'telefone' | translate }} <span class="sf-req">*</span>
+                </label>
+                <div class="sf-input-wrap">
+                  <input id="phone" formControlName="phone" type="tel" autocomplete="tel" placeholder="+351 210 000 000"
+                    class="sf-input sf-input-with-icon" [class.sf-invalid]="hasError('phone')"
+                    [class.sf-valid]="isValid('phone')" />
+                </div>
+                <p class="sf-error" *ngIf="hasError('phone')">
+                  <ng-container *ngIf="serviceContact.get('phone')?.errors?.['required']">
+                    {{ 'campo_obrigatorio' | translate }}
+                  </ng-container>
+                  <ng-container *ngIf="serviceContact.get('phone')?.errors?.['pattern']">
+                    Please enter a valid phone number (9–15 digits).
+                  </ng-container>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Business Details -->
+          <div class="sf-section sf-animate-in" *ngIf="selectedContactType === 'businessLead'">
+            <div class="sf-section-head">
+              <span class="sf-step-badge">03</span>
+              <div>
+                <h2 class="sf-section-title">{{ 'indicador_detalhes' | translate }}</h2>
+                <p class="sf-section-hint">Tell us about your organization and how we can help.</p>
+              </div>
+            </div>
+
+            <div class="sf-field">
+              <label for="potCliente" class="sf-label">{{ 'nome_potencial_cliente' | translate }}</label>
+              <div class="sf-input-wrap">
+                <input id="potCliente" formControlName="potCliente" type="text" autocomplete="organization"
+                  placeholder="Company or organization name" class="sf-input sf-input-with-icon" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Service Provider Details -->
+          <div class="sf-section sf-animate-in" *ngIf="selectedContactType === 'serviceProvider'">
+            <div class="sf-section-head">
+              <span class="sf-step-badge">03</span>
+              <div>
+                <h2 class="sf-section-title">{{ 'serviceprovider_details' | translate }}</h2>
+                <p class="sf-section-hint">Share your company details and the services you want to partner on.</p>
+              </div>
+            </div>
+
+            <div class="sf-grid-2">
+              <div class="sf-field">
+                <label for="nomeEmpresa" class="sf-label">{{ 'nome_empresa_revendedor' | translate }}</label>
+                <div class="sf-input-wrap">
+                  <span class="sf-input-icon" uk-icon="icon: home; ratio: 0.85" aria-hidden="true"></span>
+                  <input id="nomeEmpresa" formControlName="nomeEmpresa" type="text" autocomplete="organization"
+                    placeholder="Provider or partner name" class="sf-input sf-input-with-icon" />
+                </div>
+              </div>
+
+              <div class="sf-field">
+                <label for="paisForm" class="sf-label">{{ 'pais_sede_empresa' | translate }}</label>
+                <div class="sf-select-wrap">
+                  <select id="paisForm" formControlName="paisForm" class="sf-input sf-select">
+                    <option value="">Select a country...</option>
+                    <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Services of Interest -->
+            <div class="sf-field sf-field-spaced">
+              <span class="sf-label">
+                {{ 'servico_interesse_revender' | translate }} <span class="sf-req">*</span>
+              </span>
+              <div class="sf-chips-grid">
+                <label class="sf-chip" *ngFor="let service of servicesList"
+                  [class.sf-chip-selected]="isServiceSelected(service.label)">
+                  <input type="checkbox" [value]="service.label" [checked]="isServiceSelected(service.label)"
+                    (change)="onCheckboxChange($event)" />
+                  <span class="sf-chip-icon" [attr.uk-icon]="'icon: ' + service.icon + '; ratio: 0.82'"
+                    aria-hidden="true"></span>
+                  <span class="sf-chip-label">{{ service.label | translate }}</span>
+                  <span class="sf-chip-check" uk-icon="icon: check; ratio: 0.72" aria-hidden="true"></span>
+                </label>
+              </div>
+              <p class="sf-error" *ngIf="servicoInteresse.invalid && servicoInteresse.touched">
+                Please select at least one service of interest.
+              </p>
+            </div>
+
+            <!-- Existing Angola Cables Customer -->
+            <div class="sf-field sf-field-spaced">
+              <span class="sf-label">{{ 'cliente_angola_cables' | translate }}</span>
+              <div class="sf-segmented" role="radiogroup" [attr.aria-label]="'cliente_angola_cables' | translate">
+                <label class="sf-seg-option"
+                  [class.sf-seg-active]="serviceContact.get('clienteAngolaCables')?.value === 'Yes'">
+                  <input type="radio" formControlName="clienteAngolaCables" value="Yes" />
+                  <span>{{ 'sim' | translate }}</span>
+                </label>
+                <label class="sf-seg-option"
+                  [class.sf-seg-active]="serviceContact.get('clienteAngolaCables')?.value === 'No'">
+                  <input type="radio" formControlName="clienteAngolaCables" value="No" />
+                  <span>{{ 'nao' | translate }}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="sf-section sf-section-message">
+            <div class="sf-field">
+              <div class="sf-label-row">
+                <label for="sfMessage" class="sf-label">
+                  {{ 'mensagem_label' | translate }} <span class="sf-req">*</span>
+                </label>
+                <span class="sf-char-hint">Min. 10 characters</span>
+              </div>
+              <textarea id="sfMessage" class="sf-input sf-textarea" [class.sf-invalid]="hasError('message')"
+                [class.sf-valid]="isValid('message')" formControlName="message" rows="5"
+                placeholder="Tell us about your capacity requirements, locations, timeline, or partnership goals..."></textarea>
+              <p class="sf-error" *ngIf="hasError('message')">
+                {{ 'mensagem_required' | translate }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Submit Bar -->
+          <div class="sf-submit-bar">
+            <p class="sf-privacy-note">
+              <span uk-icon="icon: lock; ratio: 0.78" aria-hidden="true"></span>
+              <span>Handled confidentially. Read our <a routerlink="/privacypolicy"> Privacy Policy </a> </span>
+            </p>
+            <button type="submit" class="sf-submit-btn" [disabled]="isSubmitting">
+              <ng-container *ngIf="!isSubmitting">
+                <span>{{ 'solicitar' | translate }}</span>
+                <span class="sf-submit-arrow" uk-icon="icon: arrow-right; ratio: 0.92" aria-hidden="true"></span>
+              </ng-container>
+              <span *ngIf="isSubmitting" uk-spinner="ratio: 0.7"></span>
+            </button>
+          </div>
+        </form>
       </div>
+
+      <!-- Aside Context Panel -->
+      <aside class="sf-aside">
+        <div class="sf-aside-navy">
+          <span class="sf-aside-eyebrow">TelCables Europe</span>
+          <h3 class="sf-aside-title">Built for Carriers, Enterprises &amp; AI Workloads</h3>
+          <p class="sf-aside-desc">
+            Powered by Angola Cables' subsea and terrestrial network, we connect Europe directly to high-growth markets
+            with carrier-grade reliability.
+          </p>
+          <ul class="sf-aside-list">
+            <li>
+              <span uk-icon="icon: check; ratio: 0.82" aria-hidden="true"></span>
+              <span><strong>2+ Tbps</strong> global IP network capacity over AS37468</span>
+            </li>
+            <li>
+              <span uk-icon="icon: check; ratio: 0.82" aria-hidden="true"></span>
+              <span><strong>Zero-egress</strong> sovereign European cloud fabrics</span>
+            </li>
+            <li>
+              <span uk-icon="icon: check; ratio: 0.82" aria-hidden="true"></span>
+              <span><strong>Shields2Europe</strong> always-on DDoS, WAF &amp; DNS defense</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sf-aside-info">
+          <h4 class="sf-aside-info-title">What happens next?</h4>
+          <ol class="sf-next-steps">
+            <li>
+              <span class="sf-next-num">1</span>
+              <span>A dedicated solutions architect reviews your inquiry.</span>
+            </li>
+            <li>
+              <span class="sf-next-num">2</span>
+              <span>We reach out within 24 business hours to align on requirements.</span>
+            </li>
+            <li>
+              <span class="sf-next-num">3</span>
+              <span>You receive a tailored architecture &amp; commercial proposal.</span>
+            </li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Modals -->
+<div id="loading-modal" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body sf-modal uk-text-center">
+    <div class="sf-modal-spinner" uk-spinner="ratio: 1.8"></div>
+    <p class="sf-modal-text uk-margin-top">{{ 'enviando' | translate }}</p>
+  </div>
+</div>
+
+<div id="success-modal" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body sf-modal">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+    <div class="sf-modal-icon sf-modal-icon-success" aria-hidden="true">
+      <span uk-icon="icon: check; ratio: 1.3"></span>
+    </div>
+    <h2 class="sf-modal-title">{{ 'sucesso' | translate }}</h2>
+    <p class="sf-modal-text">{{ 'registro_sucesso' | translate }}</p>
+    <p class="sf-modal-meta">{{ 'contatado_em_breve' | translate }}</p>
+    <div class="sf-modal-actions">
+      <button class="sf-modal-btn uk-modal-close" type="button">{{ 'ok' | translate }}</button>
     </div>
   </div>
 </div>
 
-<div class="fundo-artigo">
-  <div class="uk-container">
-    <div class="uk-container uk-margin-medium-top uk-margin-large-bottom">
-      <div class="uk-margin-small-top uk-container">
-        <div>
-          <form [formGroup]="serviceContact" (ngSubmit)="submitForm($event)"
-            class="uk-form-stacked uk-padding fundo-form">
-            <!-- Personal Details Section -->
-            <div class="uk-width-1-1 uk-margin-medium-bottom">
-              <h3 class="uk-heading-divider"><b> {{ 'personal_detalhes' | translate }} </b></h3>
-            </div>
-
-            <div class="uk-grid-small" uk-grid>
-              <!-- First Name -->
-              <div class="uk-width-1-2@s">
-                <div class="uk-margin">
-                  <label for="firstName" class="uk-form-label"><b> {{ 'primeiro_nome' | translate }} </b></label>
-                  <input id="firstName" formControlName="firstName" type="text" class="uk-input" />
-                </div>
-              </div>
-
-              <!-- Last Name -->
-              <div class="uk-width-1-2@s">
-                <div class="uk-margin">
-                  <label for="lastName" class="uk-form-label"><b> {{ 'ultimo_nome' | translate }}</b></label>
-                  <input id="lastName" formControlName="lastName" type="text" class="uk-input" />
-                </div>
-              </div>
-
-              <!-- Email -->
-              <div class="uk-width-1-2@s">
-                <div class="uk-margin">
-                  <label for="email" class="uk-form-label"><b> {{'business-email' | translate}} </b></label>
-                  <input id="email" formControlName="email" type="email" class="uk-input"
-                    [ngClass]="{'uk-form-danger': serviceContact.get('email')?.invalid && (serviceContact.get('email')?.dirty || serviceContact.get('email')?.touched),
-                         'uk-form-success': serviceContact.get('email')?.valid && (serviceContact.get('email')?.dirty || serviceContact.get('email')?.touched)}" />
-
-                  <div
-                    *ngIf="serviceContact.get('email')?.invalid && (serviceContact.get('email')?.dirty || serviceContact.get('email')?.touched)"
-                    class="uk-text-danger">
-                    <ng-container *ngIf="serviceContact.get('email')?.errors?.['required']">
-                      {{ 'campo_obrigatorio' | translate }} </ng-container>
-                    <ng-container *ngIf="serviceContact.get('email')?.errors?.['pattern']">
-                      {{ 'formato_invalido_email' | translate }} </ng-container>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Phone -->
-              <div class="uk-width-1-2@s">
-                <div class="uk-margin">
-                  <label for="phone" class="uk-form-label"> <b> {{'telefone' | translate}} </b> </label>
-                  <input id="phone" formControlName="phone" type="text" class="uk-input"
-                    [ngClass]="{'uk-form-danger': serviceContact.get('phone')?.invalid && (serviceContact.get('phone')?.dirty || serviceContact.get('phone')?.touched),
-                                'uk-form-success': serviceContact.get('phone')?.valid && (serviceContact.get('phone')?.dirty || serviceContact.get('phone')?.touched)}" />
-
-                  <div
-                    *ngIf="serviceContact.get('phone')?.invalid && (serviceContact.get('phone')?.dirty || serviceContact.get('phone')?.touched)"
-                    class="uk-text-danger">
-                    <ng-container *ngIf="serviceContact.get('phone')?.errors?.['required']">
-                      {{ 'campo_obrigatorio' | translate }} </ng-container>
-                    <ng-container *ngIf="serviceContact.get('phone')?.errors?.['pattern']">
-                      {{ 'formato_invalido_email' | translate }} </ng-container>
-                  </div>
-                </div>
-              </div>
-
-              <!-- What are you? -->
-              <div class="uk-width-1-1">
-                <div class="uk-margin">
-                  <label class="uk-form-label uk-margin-small-top uk-margin-medium-bottom">
-                    <b>{{ 'what_you' | translate}}</b>
-                  </label>
-
-                  <div class="uk-form-controls uk-flex uk-flex-wrap">
-                    <!-- Business Lead Button -->
-                    <button type="button"
-                      class="uk-button botao-service uk-button-default uk-border-rounded uk-margin-small-top uk-margin-small-right"
-                      [class.uk-button-primary]="serviceContact.get('contactType')?.value === 'businessLead'"
-                      (click)="serviceContact.get('contactType')?.setValue('businessLead')">
-                      {{ 'negocio' | translate }}
-                    </button>
-
-                    <!-- Service Provider Button -->
-                    <button type="button"
-                      class="uk-button botao-service uk-button-default uk-border-rounde uk-margin-small-top uk-margin-small-right"
-                      [class.uk-button-primary]="serviceContact.get('contactType')?.value === 'serviceProvider'"
-                      (click)="serviceContact.get('contactType')?.setValue('serviceProvider')">
-                      {{ 'provedor_servico' | translate }}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Business Indicator Details (conditional) -->
-              <div *ngIf="selectedContactType === 'businessLead'" class="uk-margin-large-top uk-width-1-1 uk-grid-small"
-                uk-grid>
-                <div class="uk-width-1-1">
-                  <h3 class="uk-heading-divider"><b> {{ 'indicador_detalhes' | translate }} </b></h3>
-                </div>
-
-                <div class="uk-width-1-2@s">
-                  <div class="uk-margin">
-                    <label for="potCliente" class="uk-form-label"><b> {{'nome_potencial_cliente' | translate }}
-                      </b></label>
-                    <input id="potCliente" formControlName="potCliente" type="text" class="uk-input" />
-                  </div>
-                </div>
-
-              
-
-                <!-- Message -->
-                <div class="uk-width-1-1">
-                  <label class="uk-form-label" style="color: #1B1B1B; border-radius: 12px; font-weight: 600;">
-                    {{ 'mensagem_label' | translate }}
-                  </label>
-                  <textarea class="uk-textarea input-mensagem"
-                    [class.uk-form-danger]="serviceContact.get('message')?.invalid && serviceContact.get('message')?.touched"
-                    formControlName="message" rows="5" aria-label="Message"></textarea>
-                  <small class="uk-text-danger"
-                    *ngIf="serviceContact.get('message')?.invalid && serviceContact.get('message')?.touched">
-                    {{ 'mensagem_required' | translate }}
-                  </small>
-                </div>
-
-                <!-- Submit Button -->
-                <div class="uk-width-1-1">
-                  <div class="uk-margin-medium-top uk-margin uk-grid-small uk-child-width-auto uk-grid">
-                  </div>
-                  <button type="submit"
-                    class="uk-button botao-service uk-button-default uk-border-rounded uk-margin-small-right"
-                    [disabled]="isSubmitting">
-                    <span *ngIf="!isSubmitting">{{'solicitar' | translate}}</span>
-                    <span *ngIf="isSubmitting" uk-spinner></span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Service Provider Details (conditional) -->
-              <div *ngIf="selectedContactType === 'serviceProvider'"
-                class="uk-margin-large-top uk-width-1-1 uk-grid-small" uk-grid>
-                <div class="uk-width-1-1">
-                  <h3 class="uk-heading-divider">
-                    <b> {{'serviceprovider_details' | translate}} </b>
-                  </h3>
-                </div>
-
-                <!-- Company Name -->
-                <div class="uk-width-1-2@s">
-                  <div class="uk-margin">
-                    <label for="nomeEmpresa" class="uk-form-label"><b> {{'nome_empresa_revendedor' | translate }}
-                      </b></label>
-                    <input id="nomeEmpresa" formControlName="nomeEmpresa" type="text" class="uk-input" />
-                  </div>
-                </div>
-
-                <!-- Country -->
-                <div class="uk-width-1-2@s">
-                  <div class="uk-margin">
-                    <label class="uk-border-rounded uk-form-label" for="paisForm">
-                      <b>{{ 'pais_sede_empresa' | translate}}</b>
-                    </label>
-                    <div class="uk-form-controls">
-                      <select class="uk-select uk-form-width-medium" id="paisForm" formControlName="paisForm">
-                        <option value=""></option>
-                        <option value="Afghanistan">Afghanistan</option>
-                        <option value="Albania">Albania</option>
-                        <option value="Germany">Germany</option>
-                        <option value="Andorra">Andorra</option>
-                        <option value="Angola">Angola</option>
-                        <option value="Anguilla">Anguilla</option>
-                        <option value="Antarctica">Antarctica</option>
-                        <option value="Antigua and Barbuda">Antigua and Barbuda</option>
-                        <option value="Argentina">Argentina</option>
-                        <option value="Armenia">Armenia</option>
-                        <option value="Aruba">Aruba</option>
-                        <option value="Australia">Australia</option>
-                        <option value="Austria">Austria</option>
-                        <option value="Azerbaijan">Azerbaijan</option>
-                        <option value="Bahamas">Bahamas</option>
-                        <option value="Bahrain">Bahrain</option>
-                        <option value="Bangladesh">Bangladesh</option>
-                        <option value="Barbados">Barbados</option>
-                        <option value="Belgium">Belgium</option>
-                        <option value="Belize">Belize</option>
-                        <option value="Benin">Benin</option>
-                        <option value="Bermuda">Bermuda</option>
-                        <option value="Bhutan">Bhutan</option>
-                        <option value="Bolivia">Bolivia</option>
-                        <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
-                        <option value="Botswana">Botswana</option>
-                        <option value="Brazil">Brazil</option>
-                        <option value="Brunei">Brunei</option>
-                        <option value="Bulgaria">Bulgaria</option>
-                        <option value="Burkina Faso">Burkina Faso</option>
-                        <option value="Burundi">Burundi</option>
-                        <option value="Cambodia">Cambodia</option>
-                        <option value="Cameroon">Cameroon</option>
-                        <option value="Canada">Canada</option>
-                        <option value="Cape Verde">Cape Verde</option>
-                        <option value="Cayman Islands">Cayman Islands</option>
-                        <option value="Central African Republic">Central African Republic</option>
-                        <option value="Chad">Chad</option>
-                        <option value="Chile">Chile</option>
-                        <option value="China">China</option>
-                        <option value="Cyprus">Cyprus</option>
-                        <option value="Vatican City">Vatican City</option>
-                        <option value="Colombia">Colombia</option>
-                        <option value="Comoros">Comoros</option>
-                        <option value="Congo">Congo</option>
-                        <option value="Democratic Republic of the Congo">Democratic Republic of the Congo</option>
-                        <option value="South Korea">South Korea</option>
-                        <option value="North Korea">North Korea</option>
-                        <option value="Ivory Coast">Ivory Coast</option>
-                        <option value="Costa Rica">Costa Rica</option>
-                        <option value="Croatia">Croatia</option>
-                        <option value="Cuba">Cuba</option>
-                        <option value="Curaçao">Curaçao</option>
-
-                        <option value="Denmark">Denmark</option>
-                        <option value="Djibouti">Djibouti</option>
-                        <option value="Dominica">Dominica</option>
-                        <option value="Egypt">Egypt</option>
-                        <option value="El Salvador">El Salvador</option>
-                        <option value="United Arab Emirates">United Arab Emirates</option>
-                        <option value="Ecuador">Ecuador</option>
-                        <option value="Eritrea">Eritrea</option>
-                        <option value="Slovakia">Slovakia</option>
-                        <option value="Slovenia">Slovenia</option>
-                        <option value="Spain">Spain</option>
-                        <option value="United States">United States</option>
-                        <option value="Estonia">Estonia</option>
-                        <option value="Ethiopia">Ethiopia</option>
-                        <option value="Philippines">Philippines</option>
-                        <option value="Finland">Finland</option>
-                        <option value="Fiji">Fiji</option>
-                        <option value="France">France</option>
-                        <option value="Gabon">Gabon</option>
-                        <option value="Gambia">Gambia</option>
-                        <option value="Georgia">Georgia</option>
-                        <option value="Ghana">Ghana</option>
-                        <option value="Gibraltar">Gibraltar</option>
-                        <option value="Greece">Greece</option>
-                        <option value="Grenada">Grenada</option>
-                        <option value="Guadeloupe">Guadeloupe</option>
-                        <option value="Guam">Guam</option>
-                        <option value="Guatemala">Guatemala</option>
-                        <option value="Guernsey">Guernsey</option>
-                        <option value="Guinea">Guinea</option>
-                        <option value="Guinea-Bissau">Guinea-Bissau</option>
-                        <option value="Equatorial Guinea">Equatorial Guinea</option>
-                        <option value="Guyana">Guyana</option>
-                        <option value="French Guiana">French Guiana</option>
-                        <option value="India">India</option>
-                        <option value="Indonesia">Indonesia</option>
-                        <option value="Iran">Iran</option>
-                        <option value="Iraq">Iraq</option>
-                        <option value="Ireland">Ireland</option>
-                        <option value="Iceland">Iceland</option>
-                        <option value="Israel">Israel</option>
-                        <option value="Italy">Italy</option>
-                        <option value="Jamaica">Jamaica</option>
-                        <option value="Japan">Japan</option>
-                        <option value="Jersey">Jersey</option>
-                        <option value="Jordan">Jordan</option>
-                        <option value="Kazakhstan">Kazakhstan</option>
-                        <option value="Kenya">Kenya</option>
-                        <option value="Kyrgyzstan">Kyrgyzstan</option>
-                        <option value="Kuwait">Kuwait</option>
-                        <option value="Laos">Laos</option>
-                        <option value="Lesotho">Lesotho</option>
-                        <option value="Latvia">Latvia</option>
-                        <option value="Lebanon">Lebanon</option>
-                        <option value="Liberia">Liberia</option>
-                        <option value="Libya">Libya</option>
-                        <option value="Liechtenstein">Liechtenstein</option>
-                        <option value="Lithuania">Lithuania</option>
-                        <option value="Luxembourg">Luxembourg</option>
-
-                        <option value="Macau">Macau</option>
-                        <option value="North Macedonia">North Macedonia</option>
-                        <option value="Madagascar">Madagascar</option>
-                        <option value="Malawi">Malawi</option>
-                        <option value="Malaysia">Malaysia</option>
-                        <option value="Maldives">Maldives</option>
-                        <option value="Mali">Mali</option>
-                        <option value="Malta">Malta</option>
-                        <option value="Morocco">Morocco</option>
-                        <option value="Marshall Islands">Marshall Islands</option>
-                        <option value="Martinique">Martinique</option>
-                        <option value="Mauritania">Mauritania</option>
-                        <option value="Mauritius">Mauritius</option>
-                        <option value="Mayotte">Mayotte</option>
-                        <option value="Mexico">Mexico</option>
-                        <option value="Micronesia">Micronesia</option>
-                        <option value="Moldova">Moldova</option>
-                        <option value="Monaco">Monaco</option>
-                        <option value="Mongolia">Mongolia</option>
-                        <option value="Montenegro">Montenegro</option>
-                        <option value="Montserrat">Montserrat</option>
-                        <option value="Mozambique">Mozambique</option>
-                        <option value="Namibia">Namibia</option>
-                        <option value="Nauru">Nauru</option>
-                        <option value="Nepal">Nepal</option>
-                        <option value="Nicaragua">Nicaragua</option>
-                        <option value="Niger">Niger</option>
-                        <option value="Nigeria">Nigeria</option>
-                        <option value="Niue">Niue</option>
-                        <option value="Norfolk Island">Norfolk Island</option>
-                        <option value="Norway">Norway</option>
-                        <option value="Oman">Oman</option>
-                        <option value="Pakistan">Pakistan</option>
-                        <option value="Palau">Palau</option>
-                        <option value="Palestine">Palestine</option>
-                        <option value="Panama">Panama</option>
-                        <option value="Papua New Guinea">Papua New Guinea</option>
-                        <option value="Paraguay">Paraguay</option>
-                        <option value="Peru">Peru</option>
-                        <option value="Pitcairn Islands">Pitcairn Islands</option>
-                        <option value="Poland">Poland</option>
-                        <option value="Portugal">Portugal</option>
-
-                        <option value="Qatar">Qatar</option>
-                        <option value="Réunion">Réunion</option>
-                        <option value="Romania">Romania</option>
-                        <option value="Russia">Russia</option>
-                        <option value="Rwanda">Rwanda</option>
-                        <option value="Saint Barthélemy">Saint Barthélemy</option>
-                        <option value="Saint Helena">Saint Helena</option>
-                        <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
-                        <option value="Saint Lucia">Saint Lucia</option>
-                        <option value="Saint Martin">Saint Martin</option>
-                        <option value="Saint Pierre and Miquelon">Saint Pierre and Miquelon</option>
-                        <option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option>
-                        <option value="Samoa">Samoa</option>
-                        <option value="San Marino">San Marino</option>
-                        <option value="São Tomé and Príncipe">São Tomé and Príncipe</option>
-                        <option value="Saudi Arabia">Saudi Arabia</option>
-                        <option value="Senegal">Senegal</option>
-                        <option value="Serbia">Serbia</option>
-                        <option value="Seychelles">Seychelles</option>
-                        <option value="Sierra Leone">Sierra Leone</option>
-                        <option value="Singapore">Singapore</option>
-                        <option value="Sint Maarten">Sint Maarten</option>
-                        <option value="Slovakia">Slovakia</option>
-                        <option value="Slovenia">Slovenia</option>
-                        <option value="Solomon Islands">Solomon Islands</option>
-                        <option value="Somalia">Somalia</option>
-                        <option value="South Africa">South Africa</option>
-                        <option value="South Georgia and the South Sandwich Islands">South Georgia and the South
-                          Sandwich
-                          Islands</option>
-                        <option value="South Sudan">South Sudan</option>
-                        <option value="Spain">Spain</option>
-                        <option value="Sri Lanka">Sri Lanka</option>
-                        <option value="Sudan">Sudan</option>
-                        <option value="Suriname">Suriname</option>
-                        <option value="Sweden">Sweden</option>
-                        <option value="Switzerland">Switzerland</option>
-                        <option value="Syria">Syria</option>
-                        <option value="Taiwan">Taiwan</option>
-                        <option value="Tajikistan">Tajikistan</option>
-                        <option value="Tanzania">Tanzania</option>
-                        <option value="Thailand">Thailand</option>
-                        <option value="Timor-Leste">Timor-Leste</option>
-                        <option value="Togo">Togo</option>
-                        <option value="Tokelau">Tokelau</option>
-                        <option value="Tonga">Tonga</option>
-                        <option value="Trinidad and Tobago">Trinidad and Tobago</option>
-                        <option value="Tunisia">Tunisia</option>
-                        <option value="Turkey">Turkey</option>
-                        <option value="Turkmenistan">Turkmenistan</option>
-                        <option value="Turks and Caicos Islands">Turks and Caicos Islands</option>
-                        <option value="Tuvalu">Tuvalu</option>
-                        <option value="Uganda">Uganda</option>
-                        <option value="Ukraine">Ukraine</option>
-                        <option value="United Arab Emirates">United Arab Emirates</option>
-                        <option value="United Kingdom">United Kingdom</option>
-                        <option value="United States">United States</option>
-                        <option value="Uruguay">Uruguay</option>
-                        <option value="Uzbekistan">Uzbekistan</option>
-                        <option value="Vanuatu">Vanuatu</option>
-                        <option value="Venezuela">Venezuela</option>
-                        <option value="Vietnam">Vietnam</option>
-                        <option value="Wallis and Futuna">Wallis and Futuna</option>
-                        <option value="Western Sahara">Western Sahara</option>
-                        <option value="Yemen">Yemen</option>
-                        <option value="Zambia">Zambia</option>
-                        <option value="Zimbabwe">Zimbabwe</option>
-                        <!-- Other country options -->
-                      </select>
-                    </div>
-                  </div>
-                </div>
-
-
-
-                <div class="uk-width-1-1">
-  <label for="servicoInteresse" class="uk-form-label">
-    <b>{{ 'servico_interesse_revender' | translate }}</b>
-  </label>
-  <div class="uk-margin uk-grid-small uk-child-width-auto uk-grid">
-    <label *ngFor="let service of servicesList">
-      <input
-        class="uk-checkbox"
-        type="checkbox"
-        [value]="service.label"
-        (change)="onCheckboxChange($event)" />
-      {{ service.label | translate }}
-    </label>
+<div id="error-modal" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body sf-modal">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+    <div class="sf-modal-icon sf-modal-icon-danger" aria-hidden="true">
+      <span uk-icon="icon: close; ratio: 1.3"></span>
+    </div>
+    <h2 class="sf-modal-title">{{ 'erro' | translate }}</h2>
+    <p class="sf-modal-text">{{ 'envio_falhou' | translate }}</p>
+    <div class="sf-modal-actions">
+      <button class="sf-modal-btn uk-modal-close" type="button">{{ 'ok' | translate }}</button>
+    </div>
   </div>
 </div>
 
-               
-
-                <!-- Angola Cables Customer -->
-                <div class="uk-width-1-1 uk-margin-medium-top">
-                  <div class="uk-width-1-2@s modern-radio-group">
-                    <label class="uk-form-label">
-                      <b>{{ 'cliente_angola_cables' | translate }}</b>
-                    </label>
-
-                    <div class="radio-options">
-                      <label class="modern-radio">
-                        <input class="uk-radio" type="radio" formControlName="clienteAngolaCables" value="Yes">
-                        <span>{{ 'sim' | translate }}</span>
-                      </label>
-
-                      <label class="modern-radio">
-                        <input class="uk-radio" type="radio" formControlName="clienteAngolaCables" value="No">
-                        <span>{{ 'nao' | translate }}</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Message -->
-                <div class="uk-width-1-1">
-                  <label class="uk-form-label" style="color: #1B1B1B; border-radius: 12px; font-weight: 600;">
-                    {{ 'mensagem_label' | translate }}
-                  </label>
-                  <textarea class="uk-textarea input-mensagem"
-                    [class.uk-form-danger]="serviceContact.get('message')?.invalid && serviceContact.get('message')?.touched"
-                    formControlName="message" rows="5" aria-label="Message"></textarea>
-                  <small class="uk-text-danger"
-                    *ngIf="serviceContact.get('message')?.invalid && serviceContact.get('message')?.touched">
-                    {{ 'mensagem_required' | translate }}
-                  </small>
-                </div>
-
-                <!-- Submit Button -->
-                <div class="uk-width-1-1">
-                  <button type="submit" class="uk-button botao-service uk-button-default uk-margin-small-right"
-                    [disabled]="isSubmitting">
-                    <span *ngIf="!isSubmitting">{{'solicitar' | translate}}</span>
-                    <span *ngIf="isSubmitting" uk-spinner></span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      <!-- Modals (unchanged) -->
-      <div id="loading-modal" uk-modal>
-        <div class="uk-modal-dialog uk-modal-body uk-text-center">
-          <div uk-spinner="ratio: 2"></div>
-          <p class="uk-margin-top">{{ 'enviando' | translate }}</p>
-        </div>
-      </div>
-
-      <div id="success-modal" uk-modal>
-        <div class="uk-modal-dialog uk-modal-body">
-          <button class="uk-modal-close-default" type="button" uk-close></button>
-          <h2 class="uk-modal-title">{{ 'sucesso' | translate }}</h2>
-          <p>{{ 'registro_sucesso' | translate }} 🎉</p>
-          <p class="uk-text-meta">{{ 'contatado_em_breve' | translate }}</p>
-          <div class="uk-text-right">
-            <button class="uk-button uk-button-default uk-border-rounded uk-modal-close" type="button">
-              {{ 'ok' | translate }}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div id="error-modal" uk-modal>
-        <div class="uk-modal-dialog uk-modal-body">
-          <button class="uk-modal-close-default" type="button" uk-close></button>
-          <h2 class="uk-modal-title">{{ 'erro' | translate }}</h2>
-          <p>{{ 'envio_falhou' | translate }}</p>
-          <div class="uk-text-right">
-            <button class="uk-button uk-button-default uk-border-rounded uk-modal-close" type="button">
-              {{ 'ok' | translate }}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div id="validation-modal" uk-modal>
-        <div class="uk-modal-dialog uk-modal-body">
-          <button class="uk-modal-close-default" type="button" uk-close></button>
-          <h2 class="uk-modal-title">{{ 'erro_validacao' | translate }}</h2>
-          <p>{{ 'preencha_corretamente' | translate }}</p>
-          <div class="uk-text-right">
-            <button class="uk-button uk-button-default uk-border-rounded uk-modal-close" type="button">
-              {{ 'ok' | translate }}
-            </button>
-          </div>
-        </div>
-      </div>
+<div id="validation-modal" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body sf-modal">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+    <div class="sf-modal-icon sf-modal-icon-warn" aria-hidden="true">
+      <span uk-icon="icon: warning; ratio: 1.3"></span>
+    </div>
+    <h2 class="sf-modal-title">{{ 'erro_validacao' | translate }}</h2>
+    <p class="sf-modal-text">{{ 'preencha_corretamente' | translate }}</p>
+    <div class="sf-modal-actions">
+      <button class="sf-modal-btn uk-modal-close" type="button">{{ 'ok' | translate }}</button>
     </div>
   </div>
 </div>

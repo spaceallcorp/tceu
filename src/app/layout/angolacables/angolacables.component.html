@@ -94,7 +94,7 @@
     } @else {
     <div class="conn-highlights-grid">
       @for (product of highlightedProducts; track product.id) {
-      <article class="conn-card">
+      <article class="conn-card" [class.conn-card-shield]="product.id === 'shields2europe'">
         <a [routerLink]="product.route" class="conn-card-media" [attr.aria-label]="'View details for ' + product.name">
           <img [src]="product.image" [alt]="product.name" loading="lazy">
           <div class="conn-card-media-overlay" aria-hidden="true"></div>
