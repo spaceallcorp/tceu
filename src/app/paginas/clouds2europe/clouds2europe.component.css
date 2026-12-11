@@ -5,139 +5,13 @@
    ============================================================ */
 
 .c2e-hero {
-    --hx: 0;
-    --hy: 0;
-    --mx: 72%;
-    --my: 38%;
     position: relative;
     overflow: hidden;
     padding: 72px 0 88px;
     color: #fff;
     background:
-        radial-gradient(960px 480px at 85% 12%, rgba(67, 211, 250, 0.28), transparent 60%),
-        radial-gradient(640px 420px at 12% 88%, rgba(20, 128, 214, 0.26), transparent 62%),
-        linear-gradient(150deg, #011b4a 0%, #022561 48%, #0a4a95 100%);
-}
-
-.c2e-hero-glass-bg {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.c2e-hero-spotlight {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        520px circle at var(--mx) var(--my),
-        rgba(67, 211, 250, 0.24) 0%,
-        rgba(40, 193, 253, 0.08) 42%,
-        transparent 72%
-    );
-    opacity: 0.72;
-    transition: opacity 0.35s ease;
-}
-
-.c2e-hero.c2e-hero-interactive .c2e-hero-spotlight {
-    opacity: 1;
-}
-
-.c2e-glass-layer {
-    position: absolute;
-    will-change: transform;
-    transform: translate3d(
-        calc(var(--hx) * var(--depth, 0.6) * 34px),
-        calc(var(--hy) * var(--depth, 0.6) * 24px),
-        0
-    );
-}
-
-.c2e-glass-shard {
-    --scale: 1;
-    display: block;
-    position: relative;
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(111, 224, 252, 0.08) 52%,
-        rgba(255, 255, 255, 0.02) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.34),
-        inset 0 -1px 0 rgba(67, 211, 250, 0.14),
-        0 16px 38px rgba(1, 14, 42, 0.28);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transform: scale(var(--scale)) rotate(var(--rot, 0deg));
-    animation: c2eGlassFloat ease-in-out infinite;
-    will-change: transform;
-}
-
-.c2e-glass-shard::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 46%);
-    pointer-events: none;
-}
-
-.c2e-glass-prism {
-    background: linear-gradient(
-        140deg,
-        rgba(111, 224, 252, 0.16) 0%,
-        rgba(255, 255, 255, 0.06) 55%,
-        rgba(2, 37, 97, 0.12) 100%
-    );
-    border-color: rgba(111, 224, 252, 0.28);
-}
-
-.c2e-glass-slab {
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.11) 0%,
-        rgba(67, 211, 250, 0.05) 100%
-    );
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.c2e-glass-accent {
-    background: linear-gradient(
-        135deg,
-        rgba(67, 211, 250, 0.24) 0%,
-        rgba(255, 255, 255, 0.08) 100%
-    );
-    border-color: rgba(111, 224, 252, 0.4);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        0 14px 32px rgba(1, 16, 48, 0.3),
-        0 0 24px rgba(67, 211, 250, 0.14);
-}
-
-.c2e-glass-deep {
-    opacity: 0.45;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border-color: rgba(255, 255, 255, 0.12);
-}
-
-@keyframes c2eGlassFloat {
-    0%,
-    100% {
-        transform: translate3d(0, 0, 0) scale(var(--scale, 1)) rotate(var(--rot, 0deg));
-    }
-
-    50% {
-        transform: translate3d(0, -14px, 0) scale(var(--scale, 1)) rotate(calc(var(--rot, 0deg) + 3.5deg));
-    }
-}
-
-.c2e-hero-content {
-    z-index: 1;
+        radial-gradient(1100px 520px at 85% 10%, rgba(67, 211, 250, 0.28), transparent 60%),
+        linear-gradient(150deg, #022561 0%, #043273 55%, #0a4a95 100%);
 }
 
 .c2e-brand {
@@ -229,35 +103,11 @@
     color: #43d3fa;
 }
 
-.c2e-hero-art-stage {
-    position: relative;
-    display: inline-block;
+.c2e-hero-art {
     max-width: 540px;
     width: 100%;
-    margin-top: 24px;
-    will-change: transform;
-    transform:
-        perspective(1000px)
-        rotateX(calc(var(--hy) * -6deg))
-        rotateY(calc(var(--hx) * 7deg))
-        translate3d(calc(var(--hx) * 10px), calc(var(--hy) * 8px), 0);
-}
-
-.c2e-hero-art-halo {
-    position: absolute;
-    inset: 10% 8%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(67, 211, 250, 0.32) 0%, rgba(10, 74, 149, 0.08) 55%, transparent 74%);
-    filter: blur(26px);
-    pointer-events: none;
-    transform: translate3d(calc(var(--hx) * -14px), calc(var(--hy) * -10px), 0);
-}
-
-.c2e-hero-art {
-    position: relative;
-    z-index: 1;
-    width: 100%;
     height: auto;
+    margin-top: 24px;
     border-radius: 24px;
     will-change: transform, filter;
     animation: c2eHeroLevitate 5.5s ease-in-out infinite;
@@ -401,17 +251,6 @@
     100% {
         transform: translate3d(115vw, -50%, 0);
         opacity: 0;
-    }
-}
-
-@media (max-width: 767px) {
-    .c2e-glass-shard {
-        --scale: 0.72;
-        opacity: 0.65;
-    }
-
-    .c2e-glass-deep {
-        display: none;
     }
 }
 
@@ -943,19 +782,12 @@
 @media (prefers-reduced-motion: reduce) {
     .c2e-drop,
     .c2e-cable-flow,
-    .c2e-glass-shard,
     .c2e-hero-art,
     .c2e-anim-card img,
     .c2e-cta-inner::before,
     .c2e-cta-inner::after,
     .c2e-cta-grid {
         animation: none;
-    }
-
-    .c2e-glass-layer,
-    .c2e-hero-art-stage,
-    .c2e-hero-art-halo {
-        transform: none;
     }
 
     .c2e-drop {
