@@ -1,41 +1,131 @@
 import {
-  Component,
-  EventEmitter,
-  inject,
-  Output,
   AfterViewInit,
+  Component,
   OnDestroy,
-  ViewChild,
+  inject,
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { RodapeComponent } from '../../layout/rodape/rodape.component';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { Ad2Component } from '../../layout/ad2/ad2.component';
-import { Subscription } from 'rxjs';
 
-declare const UIkit: any;
+export interface CloudProduct {
+  id: string;
+  name: string;
+  category: string;
+  route: string;
+  tagline: string;
+  description: string;
+  features: string[];
+  idealFor: string[];
+  highlight: string;
+  icon: 'clouds2europe' | 'backup' | 'storage' | 'kubernetes';
+}
+
+export interface CloudStat {
+  value: string;
+  label: string;
+}
+
 @Component({
   selector: 'app-cloudservices',
   imports: [
     MenuComponent,
     RodapeComponent,
     Ad2Component,
-    TranslatePipe,
-    RouterLink
+    RouterLink,
   ],
   templateUrl: './cloudservices.component.html',
-  styleUrl: './cloudservices.component.css'
+  styleUrl: './cloudservices.component.css',
 })
-export class CloudservicesComponent   implements AfterViewInit, OnDestroy {
-  @ViewChild('servicesTabs') servicesTabs: any;
-  @Output() tabSelected = new EventEmitter<number>();
-
+export class CloudservicesComponent implements AfterViewInit, OnDestroy {
   private translate = inject(TranslateService);
   private route = inject(ActivatedRoute);
-
-  private switcher: any;
   private fragmentSub?: Subscription;
+
+  readonly stats: CloudStat[] = [
+    { value: 'Zero Egress', label: 'No Hidden Data-Transfer Fees' },
+    { value: 'GDPR Ready', label: 'Sovereign European Infrastructure' },
+    { value: '24/7/365', label: 'Carrier-Grade Cloud Operations' },
+    { value: 'Multi-Cloud', label: 'Open APIs & Hybrid Portability' },
+  ];
+
+  readonly cloudProducts: CloudProduct[] = [
+    {
+      id: 'cloud',
+      name: 'Clouds2Europe',
+      category: 'Sovereign Cloud · Compute, Storage & AI',
+      route: '/clouds2europe',
+      tagline: 'Flexible, GDPR-compliant European cloud with zero egress charges.',
+      description:
+        'Run compute, AI, and mission-critical enterprise workloads on sovereign European infrastructure hosted in carrier-neutral data centers with low latency.',
+      features: [
+        'Fully managed compute instances and AI-ready fabrics',
+        'GDPR-compliant sovereign European cloud regions',
+        'Zero egress fees across our carrier-grade backbone',
+        'Elastic resource scaling and API-based provisioning',
+      ],
+      idealFor: ['Technology', 'Finance', 'Public Sector', 'Startups'],
+      highlight: 'Keep full data sovereignty in Europe without paying recurring egress fees.',
+      icon: 'clouds2europe',
+    },
+    {
+      id: 'backup',
+      name: 'Backup2Europe (IaaS)',
+      category: 'Resilience · Backup & Disaster Recovery',
+      route: '/product/backup2europe',
+      tagline: 'Automated, immutable enterprise backup and rapid disaster recovery.',
+      description:
+        'Protect critical VMs, databases, and workloads with encrypted, geo-redundant backups hosted in secure European facilities for guaranteed business continuity.',
+      features: [
+        'Automated incremental and ransomware-resilient backups',
+        'Geo-redundant European data center storage',
+        'Fast granular recovery and strict restore SLAs',
+        'End-to-end encryption with zero hardware maintenance',
+      ],
+      idealFor: ['Enterprises', 'Finance', 'Education', 'Healthcare'],
+      highlight: 'Recover rapidly from outages or ransomware with immutable European backups.',
+      icon: 'backup',
+    },
+    {
+      id: 'storage',
+      name: 'Storage as-a-Service',
+      category: 'Data Layer · Object, Block & File',
+      route: '/product/storage-as-a-service',
+      tagline: 'Elastic S3-compatible storage with zero ingress, egress, or IOPS fees.',
+      description:
+        'Scale object, high-IOPS block, and distributed file storage securely and predictably — without maintaining physical storage arrays or paying surprise transfer charges.',
+      features: [
+        'Elastic S3-compatible object, block, and file storage',
+        'No ingress, egress, or IOPS surcharges',
+        'Built-in encryption at rest and high durability',
+        'Cost-effective storage tiers for active and archive data',
+      ],
+      idealFor: ['Technology', 'Finance', 'Public Sector', 'Manufacturing'],
+      highlight: 'Access and move your own data freely with predictable European pricing.',
+      icon: 'storage',
+    },
+    {
+      id: 'kubernetes',
+      name: 'Kubernetes',
+      category: 'Cloud-Native · Managed Containers',
+      route: '/product/managed_kubernetes',
+      tagline: 'Production-ready managed Kubernetes clusters built for multi-cloud scale.',
+      description:
+        'Deploy, scale, and operate containerized applications effortlessly with automated upgrades, high-availability control planes, and seamless hybrid portability.',
+      features: [
+        'Automated cluster provisioning and lifecycle upgrades',
+        'High-availability control planes with built-in monitoring',
+        'Hybrid and multi-cloud workload portability',
+        'Auto-scaling and integrated ingress for cloud-native apps',
+      ],
+      idealFor: ['DevOps', 'SaaS Providers', 'Finance', 'Telecom'],
+      highlight: 'Focus on shipping applications while our cloud engineers operate your clusters.',
+      icon: 'kubernetes',
+    },
+  ];
 
   constructor() {
     this.translate.setDefaultLang('pt');
@@ -43,86 +133,28 @@ export class CloudservicesComponent   implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    // Delay ensures UIkit elements are rendered
-    setTimeout(() => {
-      this.switcher = UIkit.switcher('.component-nav');
-
-      // Watch for URL fragment changes
-      this.fragmentSub = this.route.fragment.subscribe((fragment) => {
-        if (fragment) this.scrollAndSwitch(fragment);
-      });
-
-      // Handle direct access (URL already has a fragment)
-      const currentFragment = this.route.snapshot.fragment;
-      if (currentFragment) {
-        this.scrollAndSwitch(currentFragment);
-      } else {
-        // Default highlight for first item
-        this.updateActiveNav(0);
+    this.fragmentSub = this.route.fragment.subscribe((fragment) => {
+      if (fragment) {
+        this.scrollToFragment(fragment);
       }
-    }, 100);
+    });
   }
 
   ngOnDestroy(): void {
     this.fragmentSub?.unsubscribe();
   }
 
-  /** Scroll and switch based on URL fragment */
-  private scrollAndSwitch(fragment: string): void {
-    const map: Record<string, number> = {
-      cloud: 0,
-      backup: 1,
-      storage: 2,
-      kubernetes: 3,
-      vm: 4,
-
-    };
-
-    const tabIndex = map[fragment];
-    if (tabIndex !== undefined && this.switcher) {
-      this.switchTab(tabIndex);
-    }
-
-    const target = document.getElementById(fragment);
-    if (target) {
-      const headerOffset = 160; // adjust for your sticky header height
-      const elementPosition =
-        target.getBoundingClientRect().top + window.scrollY;
-      const offsetPosition = elementPosition - headerOffset;
-
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-    }
-  }
-
-  /** Switch UIkit tab and sync active menu state */
-  private switchTab(tabIndex: number): void {
-    if (this.switcher) {
-      this.switcher.show(tabIndex);
-      this.updateActiveNav(tabIndex);
-    }
-  }
-
-  /** Highlight correct sidebar item */
-  private updateActiveNav(tabIndex: number): void {
-    const navItems = document.querySelectorAll('.component-nav li');
-    navItems.forEach((li, index) => {
-      if (index === tabIndex) {
-        li.classList.add('uk-active');
-        li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      } else {
-        li.classList.remove('uk-active');
+  private scrollToFragment(fragment: string): void {
+    setTimeout(() => {
+      const target = document.getElementById(fragment);
+      if (target) {
+        const headerOffset = 110;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top, behavior: 'smooth' });
       }
-    });
+    }, 60);
   }
 
-  /** Called when user clicks a tab manually */
-  selectTab(tabIndex: number, event: Event): void {
-    event.preventDefault();
-    this.tabSelected.emit(tabIndex);
-    this.switchTab(tabIndex);
-  }
-
-  /** Change language */
   useLanguage(language: string): void {
     this.translate.use(language);
   }

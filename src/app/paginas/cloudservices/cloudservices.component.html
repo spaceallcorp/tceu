@@ -1,170 +1,203 @@
 <app-menu></app-menu>
 
-<!-- Header -->
-<div class="fundo-cabecalho">
-  <div class="gradiente-texto-cabecalho">
-    <div class="conteudo-cabecalho uk-margin-medium-top">
-      <div class="uk-container uk-margin-large-bottom">
-        <h1 style="color:#fff; margin-top: 20px; font-weight:800;">Cloud</h1>
-        <h2 style="color:white;">
-          Flexible, scalable, and secure cloud infrastructure and storage services for enterprises.
-        </h2>
+<!-- Hero Section -->
+<section class="cld-hero">
+  <div class="cld-hero-overlay" aria-hidden="true"></div>
+  <div class="uk-container uk-position-relative">
+    <div class="cld-hero-content">
+      <div class="cld-eyebrow-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M7 18h10a4 4 0 0 0 .8-7.92A5.5 5.5 0 0 0 7.1 8.5 4 4 0 0 0 7 18z" />
+        </svg>
+        <span>TelCables Europe · Sovereign Cloud Services</span>
       </div>
-    </div>
-  </div>
-</div>
 
-<!-- Conteúdo Principal -->
-<div class="uk-container uk-margin-large-top">
-  <div class="uk-grid-large uk-grid-match" uk-grid>
+      <h1 class="cld-title">
+        Sovereign, Scalable Cloud Infrastructure Built for Europe
+      </h1>
 
-    <!-- SIDEBAR -->
-    <div class="uk-width-1-4@m uk-margin-small-top">
-      <ul class="sombra uk-nav uk-nav-default uk-card uk-card-body uk-card-small uk-border-rounded component-nav"
-          style="box-shadow:2px 24px 90px rgba(0,53,103,0.559); background:#fff;"
-          uk-switcher="connect: #component-nav; animation: uk-animation-fade">
+      <p class="cld-lead">
+        Deploy compute, immutable backup, elastic storage, and managed Kubernetes on
+        GDPR-compliant European facilities — powered by our carrier-grade backbone with zero egress charges.
+      </p>
+
+      <div class="cld-actions">
+        <a routerLink="/cloud" fragment="cloud-services" class="uk-button uk-border-pill cld-btn cld-btn-primary">
+          Explore Cloud Products
+        </a>
+        <a routerLink="/service-contact" class="uk-button uk-border-pill cld-btn cld-btn-ghost">
+          Talk to a Cloud Architect
+        </a>
+      </div>
+
+      <ul class="cld-trust">
         <li>
-          <a [routerLink]="[]" fragment="cloud" class="uk-text-bold">Clouds2Europe</a>
+          <span class="cld-trust-dot" aria-hidden="true"></span>
+          Zero Egress Charges
         </li>
         <li>
-          <a [routerLink]="[]" fragment="backup" class="uk-text-bold">Backup2Europe</a>
+          <span class="cld-trust-dot" aria-hidden="true"></span>
+          Sovereign European Regions
         </li>
         <li>
-          <a [routerLink]="[]" fragment="storage" class="uk-text-bold">Storage-as-a-Service</a>
-        </li>
-        <li>
-          <a [routerLink]="[]" fragment="kubernetes" class="uk-text-bold">Kubernetes-as-a-Service</a>
-        </li>
-        <li>
-          <a [routerLink]="[]" fragment="vm" class="uk-text-bold">VMWare Alternative</a>
+          <span class="cld-trust-dot" aria-hidden="true"></span>
+          Backup, Storage &amp; Managed K8s
         </li>
       </ul>
     </div>
+  </div>
+</section>
 
-    <!-- CONTEÚDO -->
-    <div class="uk-width-expand@m">
-      <div id="component-nav" class="uk-switcher">
-
-        <!-- Clouds2Europe (kept id 'cloud') -->
-        <div id="cloud" class="uk-card uk-card-default uk-card-body uk-border-rounded uk-box-shadow-small">
-          <h1 style="color:rgba(0,0,78,0.918);" class="uk-margin-bottom">Clouds2Europe</h1>
-          <p>
-            Flexible and secure virtualized infrastructure hosted in European data centers, enabling scalable deployment
-            of enterprise applications with full data compliance and low latency.
-          </p>
-          <ul class="uk-list uk-list-bullet uk-margin-small">
-            <li>Fully managed compute instances</li>
-            <li>GDPR-compliant European cloud regions</li>
-            <li>Elastic resource scaling</li>
-            <li>API-based provisioning</li>
-          </ul>
-          <div class="uk-margin-small-top">
-            Ideal for:
-            <span class="tag">Technology</span>
-            <span class="tag">Finance</span>
-            <span class="tag">Public Sector</span>
-            <span class="tag">Startups</span>
+<!-- Key Metrics Strip -->
+<section class="cld-stats" aria-label="Cloud services highlights">
+  <div class="uk-container">
+    <div class="uk-grid-small uk-grid-match uk-child-width-1-2@s uk-child-width-1-4@m" uk-grid>
+      @for (stat of stats; track stat.label; let i = $index) {
+        <div>
+          <div class="cld-stat-card" [class.cld-stat-card-featured]="i === 0">
+            <strong class="cld-stat-value">{{ stat.value }}</strong>
+            <span class="cld-stat-label">{{ stat.label }}</span>
           </div>
         </div>
+      }
+    </div>
+  </div>
+</section>
 
-        <!-- Backup2Europe (kept id 'backup') -->
-        <div id="backup" class="uk-card uk-card-default uk-card-body uk-border-rounded uk-box-shadow-small">
-          <h1 style="color:rgba(0,0,78,0.918);" class="uk-margin-bottom">Backup2Europe</h1>
-          <p>
-            Enterprise-grade backup and disaster recovery solutions hosted in secure European facilities, ensuring
-            business continuity and data resilience.
-          </p>
-          <ul class="uk-list uk-list-bullet uk-margin-small">
-            <li>Automated incremental backups</li>
-            <li>Geo-redundant data storage</li>
-            <li>Fast recovery and restore</li>
-            <li>No hardware maintenance costs</li>
-          </ul>
-          <div class="uk-margin-small-top">
-            Ideal for:
-            <span class="tag">Enterprises</span>
-            <span class="tag">Finance</span>
-            <span class="tag">Education</span>
-            <span class="tag">Healthcare</span>
-          </div>
+<!-- Cloud Products Showcase -->
+<section id="cloud-services" class="cld-section">
+  <div class="uk-container">
+    <div class="cld-intro uk-text-center">
+      <p class="cld-eyebrow">Cloud Portfolio</p>
+      <h2 class="cld-h2">Four Pillars of Sovereign Enterprise Cloud</h2>
+      <p class="cld-sub">
+        Adopt individual cloud services or combine compute, containers, elastic storage,
+        and disaster recovery in a single predictable European stack.
+      </p>
+    </div>
+
+    <div class="uk-grid-medium uk-grid-match uk-child-width-1-1 uk-child-width-1-2@m" uk-grid>
+      @for (product of cloudProducts; track product.id) {
+        <div [id]="product.id">
+          <article class="cld-card">
+            <div class="cld-card-top">
+              <div class="cld-card-icon" aria-hidden="true">
+                @switch (product.icon) {
+                  @case ('clouds2europe') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M7 18h10a4 4 0 0 0 .8-7.92A5.5 5.5 0 0 0 7.1 8.5 4 4 0 0 0 7 18z" />
+                    </svg>
+                  }
+                  @case ('backup') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12a3 3 0 1 1 3 3m0 0l-1.5-1.5M12 15l1.5-1.5" />
+                    </svg>
+                  }
+                  @case ('storage') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <ellipse cx="12" cy="6" rx="7.5" ry="3" />
+                      <path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" />
+                      <path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" />
+                    </svg>
+                  }
+                  @case ('kubernetes') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <polygon points="12 3 19.8 7.5 19.8 16.5 12 21 4.2 16.5 4.2 7.5" stroke-linejoin="round" />
+                      <circle cx="12" cy="12" r="2.6" />
+                      <path stroke-linecap="round" d="M12 3v6.4M19.8 7.5l-5.5 3.2M19.8 16.5l-5.5-3.2M12 21v-6.4M4.2 16.5l5.5-3.2M4.2 7.5l5.5 3.2" />
+                    </svg>
+                  }
+                }
+              </div>
+              <span class="cld-layer-badge">{{ product.category }}</span>
+            </div>
+
+            <div class="cld-card-body">
+              <h3 class="cld-card-title">
+                <a [routerLink]="product.route">{{ product.name }}</a>
+              </h3>
+              <p class="cld-card-tagline">{{ product.tagline }}</p>
+              <p class="cld-card-desc">{{ product.description }}</p>
+
+              <div class="cld-card-block">
+                <p class="cld-card-label">Key Capabilities</p>
+                <ul class="cld-card-list">
+                  @for (feature of product.features; track feature) {
+                    <li>{{ feature }}</li>
+                  }
+                </ul>
+              </div>
+
+              <div class="cld-tags" aria-label="Ideal for">
+                <span class="cld-tags-label">Ideal for:</span>
+                @for (sector of product.idealFor; track sector) {
+                  <span class="cld-tag">{{ sector }}</span>
+                }
+              </div>
+
+              <p class="cld-card-highlight">{{ product.highlight }}</p>
+
+              <a [routerLink]="product.route" class="cld-card-cta">
+                <span>View {{ product.name }}</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m-5-5l5 5-5 5" />
+                </svg>
+              </a>
+            </div>
+          </article>
         </div>
+      }
+    </div>
+  </div>
+</section>
 
-        <!-- Storage-as-a-Service (kept id 'storage') -->
-        <div id="storage" class="uk-card uk-card-default uk-card-body uk-border-rounded uk-box-shadow-small">
-          <h1 style="color:rgba(0,0,78,0.918);" class="uk-margin-bottom">Storage-as-a-Service</h1>
-          <p>
-            Scalable, flexible storage for enterprises to manage data securely and efficiently — without maintaining
-            physical infrastructure.
-          </p>
-          <ul class="uk-list uk-list-bullet uk-margin-small">
-            <li>Elastic storage capacity</li>
-            <li>No ingress/egress/IOPs charges</li>
-            <li>Business continuity built-in</li>
-            <li>Cost-effective and reliable</li>
-          </ul>
-          <div class="uk-margin-small-top">
-            Ideal for:
-            <span class="tag">Technology</span>
-            <span class="tag">Finance</span>
-            <span class="tag">Public Sector</span>
-            <span class="tag">Manufacturing</span>
-          </div>
-        </div>
+<!-- Sovereign Cloud Stack Flow -->
+<section class="cld-flow-section">
+  <div class="uk-container">
+    <div class="cld-flow-card">
+      <div class="cld-flow-header">
+        <p class="cld-eyebrow">Unified Cloud Stack</p>
+        <h2 class="cld-h2">Built to Work Together Without Egress Lock-In</h2>
+        <p class="cld-sub">
+          Combine sovereign compute, container orchestration, elastic storage, and immutable backup — click any service to explore details.
+        </p>
+      </div>
 
-        <!-- Kubernetes-as-a-Service (kept id 'kubernetes') -->
-        <div id="kubernetes" class="uk-card uk-card-default uk-card-body uk-border-rounded uk-box-shadow-small">
-          <h1 style="color:rgba(0,0,78,0.918);" class="uk-margin-bottom">Kubernetes-as-a-Service</h1>
-          <p>
-            Fully managed Kubernetes clusters for deploying, scaling, and managing containerized applications with
-            simplicity and control.
-          </p>
-          <ul class="uk-list uk-list-bullet uk-margin-small">
-            <li>Automated cluster provisioning</li>
-            <li>Built-in monitoring and alerting</li>
-            <li>Hybrid and multi-cloud support</li>
-            <li>Optimized performance workloads</li>
-          </ul>
-          <div class="uk-margin-small-top">
-            Ideal for:
-            <span class="tag">DevOps</span>
-            <span class="tag">SaaS Providers</span>
-            <span class="tag">Finance</span>
-            <span class="tag">Telecom</span>
-          </div>
-        </div>
+      <div class="cld-flow-steps">
+        <a routerLink="/clouds2europe" class="cld-flow-step">
+          <span class="cld-step-num">01</span>
+          <strong>Clouds2Europe</strong>
+          <span>Sovereign compute &amp; AI fabrics</span>
+        </a>
+        <span class="cld-flow-arrow" aria-hidden="true">→</span>
 
-        <!-- VMware Alternative (kept id 'vm') -->
-        <div id="vm" class="uk-card uk-card-default uk-card-body uk-border-rounded uk-box-shadow-small">
-          <h1 style="color:rgba(0,0,78,0.918);" class="uk-margin-bottom">
-            VMware Alternative – Enterprise Virtualization Platform
-          </h1>
-          <p>
-            High-performance virtualization platform as a cost-effective alternative to VMware environments. Simplify
-            VM management and modernize your infrastructure.
-          </p>
-          <ul class="uk-list uk-list-bullet uk-margin-small">
-            <li>Seamless VM import and migration</li>
-            <li>Live migration and workload balancing</li>
-            <li>Software-defined networking and storage</li>
-            <li>Comprehensive monitoring and automation</li>
-          </ul>
-          <div class="uk-margin-small-top">
-            Ideal for:
-            <span class="tag">Enterprises</span>
-            <span class="tag">Technology</span>
-            <span class="tag">Finance</span>
-            <span class="tag">Public Sector</span>
-          </div>
-        </div>
+        <a routerLink="/product/managed_kubernetes" class="cld-flow-step">
+          <span class="cld-step-num">02</span>
+          <strong>Kubernetes</strong>
+          <span>Managed multi-cloud containers</span>
+        </a>
+        <span class="cld-flow-arrow" aria-hidden="true">→</span>
 
+        <a routerLink="/product/storage-as-a-service" class="cld-flow-step">
+          <span class="cld-step-num">03</span>
+          <strong>Storage as-a-Service</strong>
+          <span>Zero-egress object &amp; block tiers</span>
+        </a>
+        <span class="cld-flow-arrow" aria-hidden="true">→</span>
+
+        <a routerLink="/product/backup2europe" class="cld-flow-step">
+          <span class="cld-step-num">04</span>
+          <strong>Backup2Europe (IaaS)</strong>
+          <span>Immutable DR &amp; rapid recovery</span>
+        </a>
       </div>
     </div>
   </div>
-</div>
-
-<!-- UIkit JS -->
-<script src="https://cdn.jsdelivr.net/npm/uikit@3.16.24/dist/js/uikit.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/uikit@3.16.24/dist/js/uikit-icons.min.js"></script>
+</section>
 
 <app-ad2></app-ad2>
 <app-rodape></app-rodape>
