@@ -1,0 +1,113 @@
+<app-menu></app-menu>
+
+<section class="sr-hero">
+  <div class="sr-hero-overlay" aria-hidden="true"></div>
+  <div class="uk-container uk-position-relative">
+    <div class="sr-hero-inner">
+      <div class="sr-brand-row">
+        <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sr-hero-logo" />
+        <p class="sr-pill">
+          <span class="sr-pill-dot" aria-hidden="true"></span>
+          Threat Intelligence · 2026 Edition
+        </p>
+      </div>
+      <h1 class="sr-title">Shields2Europe Threat Report 2026</h1>
+      <p class="sr-lead">
+        Terabit-scale bursts are now routine — shorter, harder to detect, and capable of disrupting shared infrastructure in seconds. Get the Report for real backbone mitigation data, 2027 forecasts, and our role-by-role defense playbook.
+      </p>
+      <div class="sr-hero-actions">
+        <div class="sr-dl-group">
+          <span class="sr-dl-label">Get the Report</span>
+          <div class="sr-dl-btns">
+            <a class="uk-button uk-border-pill sr-btn sr-btn-primary" [href]="reportPt" download="Shields2Europe_Threat_Report_2026_PT.pdf" (click)="trackDownload('pt','hero')">
+              <span uk-icon="icon: download; ratio: 0.85"></span> Português (PT)
+            </a>
+            <a class="uk-button uk-border-pill sr-btn sr-btn-ghost" [href]="reportEn" download="Shields2Europe_Threat_Report_2026_EN.pdf" (click)="trackDownload('en','hero')">
+              <span uk-icon="icon: download; ratio: 0.85"></span> English (EN)
+            </a>
+          </div>
+        </div>
+      </div>
+      <p class="sr-hero-note">Free Report · Real mitigation telemetry · TelCables Europe</p>
+    </div>
+  </div>
+</section>
+
+<section class="sr-stats" aria-label="Headline report metrics">
+  <div class="uk-container">
+    <div class="uk-grid-small uk-grid-match uk-child-width-1-1 uk-child-width-1-3@s" uk-grid>
+      <div *ngFor="let s of stats">
+        <div class="sr-stat">
+          <strong class="sr-stat-value">{{s.value}}</strong>
+          <span class="sr-stat-label">{{s.label}}</span>
+          <span class="sr-stat-source">{{s.source}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sr-section">
+  <div class="uk-container">
+    <div class="uk-grid-large uk-flex-middle" uk-grid>
+      <div class="uk-width-1-2@m">
+        <img src="img/shields2europe/shields2europe-color.png" alt="Shields2Europe" class="sr-section-logo sr-section-logo-left" />
+        <p class="sr-eyebrow">What you'll unlock</p>
+        <h2 class="sr-h2">Inside the full 2026 report</h2>
+        <p class="sr-sub sr-sub-left">
+          Built from real DDoS telemetry across the TelCables Europe international backbone, the report distils the data, regional exposure, and executive actions your team needs for 2026–2027.
+        </p>
+        <div class="sr-network-media">
+          <img src="img/telcables-europe-mapa.png" alt="TelCables Europe European and global network backbone" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="uk-width-1-2@m">
+        <div class="sr-chapters">
+          <article class="sr-chapter" *ngFor="let item of insideReport">
+            <span class="sr-chapter-num">{{item.chapter}}</span>
+            <div>
+              <h3 class="sr-chapter-title">{{item.title}}</h3>
+              <p class="sr-chapter-text">{{item.teaser}}</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="sr-teaser-lock">
+          <span uk-icon="icon: lock; ratio: 0.9" aria-hidden="true"></span>
+          <span>Complete charts, peak figures, PwC leadership insights &amp; checklists are available exclusively in the full report.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sr-section sr-cta-wrap">
+  <div class="uk-container">
+    <div class="sr-cta">
+      <div class="uk-grid-large uk-flex-middle" uk-grid>
+        <div class="uk-width-expand@m">
+          <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sr-cta-logo" />
+          <p class="sr-eyebrow sr-eyebrow-light">Get the complete edition</p>
+          <h2 class="sr-h2 sr-h2-light">Get the Shields2Europe Threat Report 2026</h2>
+          <p class="sr-cta-text">Access the full telemetry breakdown, regional benchmarks, 2027 forecasts, and actionable NIS2 readiness plan for CEOs, CTOs, CISOs, and network operators.</p>
+        </div>
+        <div class="uk-width-auto@m">
+          <div class="sr-dl-group sr-dl-group-center">
+            <span class="sr-dl-label sr-dl-label-light">Choose your language</span>
+            <div class="sr-dl-btns">
+              <a class="uk-button uk-border-pill sr-btn sr-btn-primary" [href]="reportPt" download="Shields2Europe_Threat_Report_2026_PT.pdf" (click)="trackDownload('pt','cta')">
+                <span uk-icon="icon: download; ratio: 0.85"></span> Português (PT)
+              </a>
+              <a class="uk-button uk-border-pill sr-btn sr-btn-light" [href]="reportEn" download="Shields2Europe_Threat_Report_2026_EN.pdf" (click)="trackDownload('en','cta')">
+                <span uk-icon="icon: download; ratio: 0.85"></span> English (EN)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-rodape></app-rodape>

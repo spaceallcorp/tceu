@@ -1,6 +1,6 @@
 <app-menu></app-menu>
 
-<div *ngIf="post.imageUrl" class="hero-section" [ngStyle]="{'background-image': 'url(' + post.imageUrl + ')'}">
+<div *ngIf="post?.imageUrl" class="hero-section" [ngStyle]="{'background-image': 'url(' + post.imageUrl + ')'}">
   <div class="overlay">
     <div class="uk-container">
       <h2 class="title">
@@ -72,6 +72,18 @@
               <a class="uk-margin-large-top" style="color: rgba(40, 193, 253, 1);" routerLink="/solutions">{{ 'artigo.ver_todos' | translate }}</a>
             </div>
           </ul>
+          } @else {
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px;" aria-busy="true" aria-label="Loading related articles">
+            @for (item of [1, 2, 3]; track item) {
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="sk-dark sk-thumb"></div>
+              <div style="flex:1;">
+                <div class="sk-dark sk-line sk-line-md"></div>
+                <div class="sk-dark sk-line sk-line-sm" style="margin-bottom:0;"></div>
+              </div>
+            </div>
+            }
+          </div>
           }
         </aside>
       </div>
@@ -79,8 +91,39 @@
   </div>
 
   <ng-template #loading>
-    <div class="uk-flex uk-flex-center uk-margin-large-top">
-      <div uk-spinner></div>
+    <div class="sk-hero" aria-hidden="true">
+      <div class="uk-container">
+        <div class="sk-dark sk-title-lg"></div>
+        <div class="sk-dark sk-line sk-line-sm"></div>
+      </div>
+    </div>
+    <div class="fundo-artigo" role="status" aria-busy="true" aria-label="Loading article">
+      <div class="uk-container">
+        <div class="sk-detail-grid">
+          <div>
+            <div class="sk-dark sk-title" style="width:55%;"></div>
+            <div class="sk-dark sk-line"></div>
+            <div class="sk-dark sk-line"></div>
+            <div class="sk-dark sk-line sk-line-md"></div>
+            <div class="sk-dark sk-media" style="height:260px;margin:24px 0;"></div>
+            <div class="sk-dark sk-line"></div>
+            <div class="sk-dark sk-line"></div>
+            <div class="sk-dark sk-line sk-line-sm"></div>
+          </div>
+          <div class="fundo-mais-artigos" style="padding:26px;border-radius:12px;">
+            <div class="sk-dark sk-title" style="width:60%;"></div>
+            @for (item of [1, 2, 3]; track item) {
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;">
+              <div class="sk-dark sk-thumb"></div>
+              <div style="flex:1;">
+                <div class="sk-dark sk-line sk-line-md"></div>
+                <div class="sk-dark sk-line sk-line-sm" style="margin-bottom:0;"></div>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
     </div>
   </ng-template>
 </div>

@@ -6,10 +6,18 @@ import { AngolacablesComponent } from '../../layout/angolacables/angolacables.co
 import { RodapeComponent } from '../../layout/rodape/rodape.component';
 import { SliderComponent } from '../../layout/slider/slider.component';
 import { EventosSListarComponent } from '../../layout/eventos-s-listar/eventos-s-listar.component';
+import { ThreatReportPopupComponent } from '../../layout/threat-report-popup/threat-report-popup.component';
 
 @Component({
   selector: 'app-inicio',
-  imports: [MenuComponent, AngolacablesComponent, EventosSListarComponent, RodapeComponent, SliderComponent ],
+  imports: [
+    MenuComponent,
+    AngolacablesComponent,
+    EventosSListarComponent,
+    RodapeComponent,
+    SliderComponent,
+    ThreatReportPopupComponent,
+  ],
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.css'
 })

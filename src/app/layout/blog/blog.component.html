@@ -56,8 +56,20 @@
       }
     </div>
     } @else {
-    <div class="uk-flex uk-flex-center uk-margin-large-top">
-      <div uk-spinner></div>
+    <div class="uk-grid uk-child-width-1-3@m uk-grid-medium" uk-grid role="status" aria-busy="true"
+      aria-label="Loading articles">
+      @for (item of [1, 2, 3]; track item) {
+      <div>
+        <div class="uk-card uk-card-small uk-border-rounded">
+          <div class="sk" style="height:220px;border-radius:20px;"></div>
+          <div class="uk-card-header">
+            <div class="sk sk-line sk-line-sm" style="height:12px;margin-bottom:10px;"></div>
+            <div class="sk sk-title" style="width:90%;height:20px;margin-bottom:8px;"></div>
+            <div class="sk sk-line sk-line-md" style="margin-bottom:0;"></div>
+          </div>
+        </div>
+      </div>
+      }
     </div>
     }
   </div>

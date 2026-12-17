@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Component,
   OnDestroy,
+  ViewChild,
   inject,
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,6 +11,7 @@ import { Subscription } from 'rxjs';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { RodapeComponent } from '../../layout/rodape/rodape.component';
 import { Ad2Component } from '../../layout/ad2/ad2.component';
+import { ThreatReportPopupComponent } from '../../layout/threat-report-popup/threat-report-popup.component';
 
 export interface SecurityProduct {
   id: string;
@@ -36,11 +38,15 @@ export interface SecurityStat {
     RodapeComponent,
     Ad2Component,
     RouterLink,
+    ThreatReportPopupComponent,
   ],
   templateUrl: './seguranca.component.html',
   styleUrls: ['./seguranca.component.css'],
 })
 export class SegurancaComponent implements AfterViewInit, OnDestroy {
+  @ViewChild(ThreatReportPopupComponent)
+  private threatReportPopup?: ThreatReportPopupComponent;
+
   private translate = inject(TranslateService);
   private route = inject(ActivatedRoute);
   private fragmentSub?: Subscription;
@@ -142,6 +148,25 @@ export class SegurancaComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.fragmentSub?.unsubscribe();
+  }
+
+  openThreatReportPopup(source: string, lang: 'pt' | 'en' = 'pt'): void {
+    this.threatReportPopup?.open(source, lang);
+  }
+
+  trackThreatReportCta(source: string): void {
+    this.trackAnalyticsEvent('threat_report_cta_click', { source, page: '/security' });
+  }
+
+  trackDownload(lang: 'pt' | 'en', source: string): void {
+    this.trackAnalyticsEvent('threat_report_download', { lang, source, page: '/security' });
+  }
+
+  private trackAnalyticsEvent(eventName: string, params: Record<string, any>): void {
+    const w = window as any;
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', eventName, params);
+    }
   }
 
   private scrollToFragment(fragment: string): void {

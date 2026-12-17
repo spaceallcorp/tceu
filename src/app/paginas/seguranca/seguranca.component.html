@@ -1,53 +1,105 @@
 <app-menu></app-menu>
 
-<!-- Hero Section -->
-<section class="sec-hero">
-  <div class="sec-hero-overlay" aria-hidden="true"></div>
-  <div class="uk-container uk-position-relative">
-    <div class="sec-hero-content">
-      <div class="sec-eyebrow-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
-        </svg>
-        <span>Shields2Europe · Carrier-Grade Security Suite</span>
+<!-- Hero / Slideshow -->
+<section class="sec-hero-slider uk-position-relative uk-visible-toggle" tabindex="-1"
+  uk-slideshow="animation: fade; autoplay: true; autoplay-interval: 6000; pause-on-hover: true; ratio: false">
+  <ul class="uk-slideshow-items sec-hero-slideshow-items">
+
+    <!-- Slide 1: Threat Report -->
+    <li>
+      <div class="sec-hero sec-hero-slide sec-hero-slide-report">
+        <div class="sec-hero-overlay sec-hero-overlay-report" aria-hidden="true"></div>
+        <div class="uk-container uk-position-relative">
+          <div class="sec-hero-content">
+            <div class="sec-brand-row">
+              <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-hero-logo" />
+              <div class="sec-eyebrow-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span>Threat Intelligence 2026</span>
+              </div>
+            </div>
+
+            <p class="sec-hero-kicker">New report</p>
+            <h1 class="sec-title">DDoS in 2026: bigger, shorter, harder to see.</h1>
+
+            <p class="sec-lead">
+              Terabit-scale attacks are now routine. See the data, the trends and what to do next — from the Shields2Europe Threat Report 2026.
+            </p>
+
+            <div class="sec-actions sec-actions-wrap">
+              <a routerLink="/security/report" class="uk-button uk-border-pill sec-btn sec-btn-primary" (click)="trackThreatReportCta('hero_slide')">
+                Read the Threat Report
+              </a>
+              <div class="sec-hero-dl">
+                <button type="button" class="sec-hero-dl-link sec-hero-dl-btn" (click)="openThreatReportPopup('hero_slide','pt')">PT</button>
+                <span class="sec-hero-dl-sep" aria-hidden="true">/</span>
+                <button type="button" class="sec-hero-dl-link sec-hero-dl-btn" (click)="openThreatReportPopup('hero_slide','en')">EN</button>
+              </div>
+            </div>
+
+            <ul class="sec-trust">
+              <li><span class="sec-trust-dot" aria-hidden="true"></span>Real mitigation data</li>
+              <li><span class="sec-trust-dot" aria-hidden="true"></span>2027 trends &amp; action plan</li>
+              <li><span class="sec-trust-dot" aria-hidden="true"></span>Free Report (PT / EN)</li>
+            </ul>
+          </div>
+        </div>
       </div>
+    </li>
 
-      <h1 class="sec-title">
-        Multi-Layer Security for Networks, Origins, Applications &amp; DNS
-      </h1>
+    <!-- Slide 2: Security suite -->
+    <li>
+      <div class="sec-hero sec-hero-slide">
+        <div class="sec-hero-overlay" aria-hidden="true"></div>
+        <div class="uk-container uk-position-relative">
+          <div class="sec-hero-content">
+            <div class="sec-brand-row">
+              <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-hero-logo" />
+              <div class="sec-eyebrow-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                </svg>
+                <span>Carrier-Grade Security Suite</span>
+              </div>
+            </div>
 
-      <p class="sec-lead">
-        Protect your European and global digital infrastructure from volumetric DDoS attacks,
-        origin exposure, Layer 7 exploits, and DNS disruptions — built directly into the TelCables Europe backbone.
-      </p>
+            <p class="sec-title sec-title-slide">
+              Multi-Layer Security for Networks, Origins, Applications &amp; DNS
+            </p>
 
-      <div class="sec-actions">
-        <a routerLink="/security" fragment="security-services" class="uk-button uk-border-pill sec-btn sec-btn-primary">
-          Explore Security Products
-        </a>
-        <a routerLink="/service-contact" class="uk-button uk-border-pill sec-btn sec-btn-ghost">
-          Talk to a Security Architect
-        </a>
+            <p class="sec-lead">
+              Protect your European and global digital infrastructure from volumetric DDoS attacks,
+              origin exposure, Layer 7 exploits, and DNS disruptions — built directly into the TelCables Europe backbone.
+            </p>
+
+            <div class="sec-actions">
+              <a routerLink="/security" fragment="security-services" class="uk-button uk-border-pill sec-btn sec-btn-primary">
+                Explore Security Products
+              </a>
+              <a routerLink="/service-contact" class="uk-button uk-border-pill sec-btn sec-btn-ghost">
+                Talk to a Security Architect
+              </a>
+            </div>
+
+            <ul class="sec-trust">
+              <li><span class="sec-trust-dot" aria-hidden="true"></span>Always-On DDoS Mitigation</li>
+              <li><span class="sec-trust-dot" aria-hidden="true"></span>Encrypted Origin Shielding</li>
+              <li><span class="sec-trust-dot" aria-hidden="true"></span>WAF, API &amp; Anycast DNS Defense</li>
+            </ul>
+          </div>
+        </div>
       </div>
+    </li>
 
-      <ul class="sec-trust">
-        <li>
-          <span class="sec-trust-dot" aria-hidden="true"></span>
-          Always-On DDoS Mitigation
-        </li>
-        <li>
-          <span class="sec-trust-dot" aria-hidden="true"></span>
-          Encrypted Origin Shielding
-        </li>
-        <li>
-          <span class="sec-trust-dot" aria-hidden="true"></span>
-          WAF, API &amp; Anycast DNS Defense
-        </li>
-      </ul>
-    </div>
-  </div>
+  </ul>
+
+  <a class="uk-position-center-left uk-position-small sec-slide-nav" href uk-slidenav-previous uk-slideshow-item="previous" aria-label="Previous slide"></a>
+  <a class="uk-position-center-right uk-position-small sec-slide-nav" href uk-slidenav-next uk-slideshow-item="next" aria-label="Next slide"></a>
+  <ul class="uk-slideshow-nav uk-dotnav uk-flex-center sec-slide-dots"></ul>
 </section>
 
 <!-- Key Metrics Strip -->
@@ -70,6 +122,7 @@
 <section id="security-services" class="sec-section">
   <div class="uk-container">
     <div class="sec-intro uk-text-center">
+      <img src="img/shields2europe/shields2europe-color.png" alt="Shields2Europe" class="sec-section-logo" />
       <p class="sec-eyebrow">Shields2Europe Portfolio</p>
       <h2 class="sec-h2">Four Specialized Layers of Cyber Defense</h2>
       <p class="sec-sub">
@@ -159,6 +212,43 @@
   </div>
 </section>
 
+<!-- Shields2Europe Threat Report -->
+<section id="threat-report" class="sec-report-section">
+  <div class="uk-container">
+    <div class="sec-report-card">
+      <div class="uk-grid-large uk-flex-middle" uk-grid>
+        <div class="uk-width-expand@m">
+          <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-report-logo" />
+          <p class="sec-eyebrow sec-eyebrow-light">Shields2Europe Intelligence</p>
+          <h2 class="sec-h2">Shields2Europe Threat Report 2026</h2>
+          <p class="sec-sub sec-report-sub">
+            A practical view of DDoS, DNS and application-layer threats targeting European networks — and how to reduce exposure with layered defense.
+          </p>
+          <ul class="sec-report-points">
+            <li><span class="sec-trust-dot" aria-hidden="true"></span>Attack trends and real-world impact</li>
+            <li><span class="sec-trust-dot" aria-hidden="true"></span>Mitigation guidance by layer</li>
+            <li><span class="sec-trust-dot" aria-hidden="true"></span>What to harden first</li>
+          </ul>
+        </div>
+        <div class="uk-width-auto@m">
+          <div class="sec-report-dl">
+            <span class="sec-report-dl-label">Get the Report</span>
+            <div class="sec-report-dl-btns">
+              <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-primary sec-report-btn" (click)="openThreatReportPopup('security_section','pt')">
+                In Portuguese (PT)
+              </button>
+              <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-ghost sec-report-btn" (click)="openThreatReportPopup('security_section','en')">
+                In English (EN)
+              </button>
+            </div>
+            <a routerLink="/security/report" class="sec-report-link">See report highlights</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Defense-in-Depth Flow -->
 <section class="sec-flow-section">
   <div class="uk-container">
@@ -202,6 +292,9 @@
     </div>
   </div>
 </section>
+
+<!-- Threat Report 3s Ad Launcher & Popup -->
+<app-threat-report-popup page="/security"></app-threat-report-popup>
 
 <app-ad2></app-ad2>
 <app-rodape></app-rodape>

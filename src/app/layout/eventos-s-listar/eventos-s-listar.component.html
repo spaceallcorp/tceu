@@ -58,9 +58,20 @@
     <!-- NADA É EXIBIDO QUANDO NÃO HÁ EVENTOS -->
     }
     } @else {
-    <!-- Loading state - opcional -->
-    <div class="uk-text-center">
-        <div uk-spinner></div>
+    <div class="featured-event-wrapper" role="status" aria-busy="true" aria-label="Loading featured event">
+        <div class="sk sk-title" style="width:200px;margin:0 auto 28px;"></div>
+        <div class="uk-grid-large uk-flex-middle" uk-grid>
+            <div class="uk-width-1-1 uk-width-3-5@m">
+                <div class="sk sk-media" style="height:280px;border-radius:20px;"></div>
+            </div>
+            <div class="uk-width-1-1 uk-width-2-5@m">
+                <div class="sk sk-title" style="width:82%;"></div>
+                <div class="sk sk-line"></div>
+                <div class="sk sk-line"></div>
+                <div class="sk sk-line sk-line-md"></div>
+                <div class="sk sk-btn" style="width:140px;"></div>
+            </div>
+        </div>
     </div>
     }
 </div>

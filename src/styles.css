@@ -71,4 +71,104 @@ textarea,
   text-transform: none;
 }
 
+/* ============================================================
+   Global Skeleton Loaders (shared, CLS-safe, reduced-motion aware)
+   ============================================================ */
+@keyframes skShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sk,
+.sk-dark {
+  display: block;
+  border-radius: 10px;
+  background-size: 200% 100%;
+  animation: skShimmer 1.45s ease-in-out infinite;
+}
+
+.sk {
+  background-image: linear-gradient(90deg, #e7eef6 25%, #f4f8fc 50%, #e7eef6 75%);
+}
+
+.sk-dark {
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 25%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.08) 75%);
+}
+
+.sk-pill { height: 26px; width: 120px; border-radius: 999px; }
+.sk-title { height: 28px; width: 72%; margin-bottom: 14px; border-radius: 8px; }
+.sk-title-lg { height: 42px; width: 62%; margin-bottom: 16px; border-radius: 10px; }
+.sk-line { height: 14px; width: 100%; margin-bottom: 10px; border-radius: 6px; }
+.sk-line-md { width: 82%; }
+.sk-line-sm { width: 48%; }
+.sk-btn { height: 44px; width: 160px; border-radius: 999px; margin-top: 16px; }
+.sk-media { width: 100%; height: 200px; border-radius: 16px; }
+.sk-thumb { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; }
+
+.sk-card {
+  background: #ffffff;
+  border: 1px solid #e3ebf5;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 26px rgba(2, 37, 97, 0.06);
+}
+
+.sk-card-dark {
+  background: #1c1c45;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.sk-hero {
+  margin-top: 67px;
+  padding: 80px 0 64px;
+  background: linear-gradient(135deg, #021842 0%, #053375 100%);
+}
+
+.sk-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 32px;
+  padding: 40px 0 64px;
+}
+
+.sk-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.sk-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+@media (max-width: 959px) {
+  .sk-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .sk-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .sk-metrics-grid,
+  .sk-features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk,
+  .sk-dark {
+    animation: none;
+  }
+}
+
+
 

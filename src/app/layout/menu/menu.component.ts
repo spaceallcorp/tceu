@@ -12,6 +12,7 @@ export interface MobileProductItem {
   label: string;
   route: string;
   fragment?: string;
+  highlight?: boolean;
 }
 
 export interface MobileProductCategory {
@@ -91,6 +92,7 @@ export class MenuComponent implements OnInit, OnDestroy {
         { label: 'Origin Protection', route: '/product/origin_protection_-_anti-ddos' },
         { label: 'Application Protection', route: '/product/application_protection_service' },
         { label: 'DNS Protection', route: '/product/dns_protection_service' },
+        { label: 'Shields2Europe Threat Report', route: '/security/report', highlight: true },
       ],
     },
   ];
@@ -169,6 +171,13 @@ export class MenuComponent implements OnInit, OnDestroy {
 
   toggleCategory(categoryId: string): void {
     this.expandedCategory = this.expandedCategory === categoryId ? null : categoryId;
+  }
+
+  trackThreatReportLink(source: 'desktop_menu' | 'mobile_menu'): void {
+    const w = window as any;
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'threat_report_link_click', { source, page: this.router.url });
+    }
   }
 
   @HostListener('document:keydown.escape')

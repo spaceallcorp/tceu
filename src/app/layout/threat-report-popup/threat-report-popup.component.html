@@ -1,0 +1,73 @@
+<!-- Threat Report 7s Ad Launcher -->
+<div class="trp-launcher" *ngIf="showAdLauncher" role="status" aria-live="polite"
+  (click)="open('ad_launcher')">
+  <div class="trp-launcher-ring" aria-hidden="true">
+    <span>{{ adLauncherCountdown }}</span>
+  </div>
+  <div class="trp-launcher-body">
+    <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="trp-launcher-logo" />
+    <p class="trp-launcher-kicker">Threat Report 2026 Is Here!</p>
+    <p class="trp-launcher-sub">Get the Report in {{ adLauncherCountdown }}s...</p>
+    <div class="trp-launcher-bar" aria-hidden="true"><span></span></div>
+  </div>
+  <button type="button" class="trp-launcher-close" aria-label="Dismiss" (click)="dismissAdLauncher($event)">×</button>
+</div>
+
+<!-- Threat Report popup with dark Gaussian-blurred backdrop -->
+<div class="trp-modal-backdrop" *ngIf="showThreatReportPopup" (click)="close()">
+  <div class="trp-modal" role="dialog" aria-modal="true" aria-label="Get the Shields2Europe Threat Report"
+    (click)="$event.stopPropagation()">
+    <button type="button" class="trp-modal-close" aria-label="Close" (click)="close()">×</button>
+    <div class="trp-modal-banner">
+      <div class="trp-modal-banner-overlay" aria-hidden="true"></div>
+      <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="trp-modal-banner-logo" />
+      <span class="trp-modal-banner-tag">Threat Intelligence 2026</span>
+    </div>
+    <div class="trp-modal-inner">
+      <div class="trp-modal-brand-row">
+        <img src="img/shields2europe/shields2europe-color.png" alt="Shields2Europe" class="trp-modal-logo-color" />
+        <span class="trp-eyebrow">Free Report</span>
+      </div>
+      <h3 class="trp-modal-title">Threat Report 2026 Is Here!</h3>
+      <p class="trp-modal-text">Enter your name and work email to download the report.</p>
+
+      <form (ngSubmit)="submitThreatReportLead()" class="trp-modal-form">
+        <div class="trp-modal-grid">
+          <label class="trp-field">
+            <span>First name</span>
+            <input type="text" name="firstName" [(ngModel)]="threatReportLead.firstName" required autocomplete="given-name" />
+          </label>
+          <label class="trp-field">
+            <span>Last name</span>
+            <input type="text" name="lastName" [(ngModel)]="threatReportLead.lastName" required autocomplete="family-name" />
+          </label>
+        </div>
+        <label class="trp-field">
+          <span>Work email</span>
+          <input type="email" name="email" [(ngModel)]="threatReportLead.email" required autocomplete="email" />
+        </label>
+
+        <div class="trp-field">
+          <span>Report language</span>
+          <div class="trp-lang-pick">
+            <label class="trp-lang-option" [class.is-selected]="selectedReportLang === 'pt'">
+              <input type="radio" name="reportLang" value="pt" [(ngModel)]="selectedReportLang" />
+              <span>Português (PT)</span>
+            </label>
+            <label class="trp-lang-option" [class.is-selected]="selectedReportLang === 'en'">
+              <input type="radio" name="reportLang" value="en" [(ngModel)]="selectedReportLang" />
+              <span>English (EN)</span>
+            </label>
+          </div>
+        </div>
+
+        <p class="trp-modal-error" *ngIf="threatReportError">{{ threatReportError }}</p>
+
+        <button type="submit" class="uk-button uk-border-pill trp-btn-primary trp-modal-submit" [disabled]="threatReportSubmitting">
+          {{ threatReportSubmitting ? 'Preparing download...' : 'Download (' + (selectedReportLang | uppercase) + ')' }}
+        </button>
+        <p class="trp-modal-privacy">We respect your privacy and will not share your information with third parties.</p>
+      </form>
+    </div>
+  </div>
+</div>

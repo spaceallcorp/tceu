@@ -45,6 +45,8 @@ export class ArtigoComponent implements OnInit, OnDestroy {
   }
 
   loadPostById(postId: string): void {
+    this.post = undefined;
+    this.safeContent = '';
     this.blogService.getPostById(postId).subscribe((data) => {
       this.post = data;
       if (this.post?.content) {

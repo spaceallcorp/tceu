@@ -1,0 +1,67 @@
+.sr-hero{position:relative;overflow:hidden;margin-top:67px;padding:76px 0 80px;color:#fff;background:linear-gradient(135deg,rgba(2,24,66,.92) 0%,rgba(4,46,108,.86) 55%,rgba(10,74,143,.80) 100%),url('/img/produtos/seguranca-banner.jpg') center/cover no-repeat}
+.sr-hero-overlay{position:absolute;inset:0;background:radial-gradient(900px 460px at 80% 10%,rgba(67,211,250,.28),transparent 60%),radial-gradient(500px 300px at 10% 80%,rgba(67,211,250,.12),transparent 60%);pointer-events:none}
+.sr-hero-inner{max-width:52rem}
+.sr-brand-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px 18px;margin-bottom:20px}
+.sr-hero-logo{height:46px;width:auto;display:block}
+.sr-section-logo{height:40px;width:auto;display:block;margin:0 auto 14px}
+.sr-section-logo-left{margin:0 0 14px}
+.sr-cta-logo{height:38px;width:auto;display:block;margin-bottom:14px}
+.sr-eyebrow{margin:0 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#1488a2}
+.sr-eyebrow-light{color:#43d3fa}
+.sr-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;margin:0;border-radius:999px;background:rgba(67,211,250,.14);border:1px solid rgba(67,211,250,.4);color:#9ce9fd;font-size:.82rem;font-weight:700;letter-spacing:.04em}
+.sr-pill-dot{width:8px;height:8px;border-radius:50%;background:#43d3fa;box-shadow:0 0 0 4px rgba(67,211,250,.18)}
+.sr-title{margin:0 0 16px;font-size:clamp(2rem,4.4vw,3.3rem);font-weight:800;line-height:1.1;color:#fff}
+.sr-lead{margin:0;max-width:44rem;font-size:1.06rem;line-height:1.72;color:rgba(255,255,255,.88)}
+.sr-hero-actions{margin-top:28px}
+.sr-dl-group{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.sr-dl-label{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.sr-dl-btns{display:flex;flex-wrap:wrap;gap:10px}
+.sr-btn{display:inline-flex;align-items:center;gap:8px;padding:0 24px;height:46px;line-height:44px;font-weight:700;font-size:.9rem;text-transform:none;transition:all .22s ease}
+.sr-btn-primary{background:#43d3fa;border:1px solid #43d3fa;color:#022561}
+.sr-btn-primary:hover{background:#fff;border-color:#fff;color:#022561;transform:translateY(-2px)}
+.sr-btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
+.sr-btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff;transform:translateY(-2px)}
+.sr-btn-light{background:#fff;border:1px solid #fff;color:#022561}
+.sr-btn-light:hover{background:#43d3fa;border-color:#43d3fa;color:#022561;transform:translateY(-2px)}
+.sr-hero-note{margin:16px 0 0;font-size:.8rem;color:rgba(255,255,255,.66)}
+
+.sr-stats{padding:26px 0;background:#f4f8fc;border-bottom:1px solid #e3ebf4}
+.sr-stat{padding:16px 14px;text-align:center}
+.sr-stat-value{display:block;font-size:1.9rem;font-weight:800;color:#022561;line-height:1.1}
+.sr-stat-label{display:block;margin-top:6px;font-size:.86rem;line-height:1.45;color:#3f5672}
+.sr-stat-source{display:block;margin-top:6px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1488a2}
+
+.sr-section{padding:64px 0}
+.sr-h2{margin:0 0 12px;font-size:clamp(1.7rem,3vw,2.45rem);font-weight:800;color:#022561;line-height:1.15}
+.sr-h2-light{color:#fff}
+.sr-sub{margin:0 auto;max-width:42rem;font-size:1rem;line-height:1.72;color:#5a6b85}
+.sr-sub-left{margin:0;max-width:36rem}
+
+.sr-network-media{margin-top:24px;border-radius:20px;overflow:hidden;border:1px solid #dbe8f3;background:#fff;box-shadow:0 12px 30px rgba(2,37,97,.08)}
+.sr-network-media img{display:block;width:100%;height:auto}
+
+.sr-chapters{display:flex;flex-direction:column;gap:14px}
+.sr-chapter{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;background:#fff;border:1px solid #e3ebf4;border-radius:18px;box-shadow:0 8px 22px rgba(2,37,97,.05)}
+.sr-chapter-num{flex:0 0 38px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#e9f8fd;color:#0b7fa8;font-weight:800;font-size:.88rem}
+.sr-chapter-title{margin:0 0 5px;font-size:1.02rem;font-weight:800;color:#022561;line-height:1.25}
+.sr-chapter-text{margin:0;font-size:.9rem;line-height:1.6;color:#4f6580}
+
+.sr-teaser-lock{display:flex;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:14px;background:#edf8fc;border:1px solid #cdebf6;color:#0f4c6e;font-size:.84rem;font-weight:600;line-height:1.5}
+.sr-teaser-lock [uk-icon]{flex-shrink:0;color:#1488a2}
+
+.sr-cta-wrap{padding-top:8px;padding-bottom:76px}
+.sr-cta{padding:42px 38px;border-radius:30px;background:linear-gradient(135deg,rgba(2,37,97,.94) 0%,rgba(6,53,122,.90) 55%,rgba(10,74,143,.86) 100%),url('/img/servicos/seguranca.jpeg') center/cover no-repeat;color:#fff;box-shadow:0 24px 60px rgba(2,37,97,.22)}
+.sr-cta-text{margin:0;max-width:38rem;color:rgba(255,255,255,.86);line-height:1.72;font-size:.98rem}
+.sr-dl-group-center{align-items:flex-start}
+.sr-dl-label-light{color:rgba(255,255,255,.75)}
+
+@media (max-width:959px){
+  .sr-hero{padding:56px 0 60px}
+  .sr-section{padding:48px 0}
+  .sr-cta{padding:32px 24px}
+}
+@media (max-width:639px){
+  .sr-chapter{padding:16px}
+  .sr-dl-group,.sr-dl-btns{flex-direction:column;align-items:stretch}
+  .sr-btn{width:100%;justify-content:center}
+}

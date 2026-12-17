@@ -1,0 +1,449 @@
+/* Threat Report 3s Ad Launcher */
+.trp-launcher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2500;
+  width: min(360px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(2, 24, 66, 0.96), rgba(6, 53, 122, 0.96));
+  border: 1px solid rgba(67, 211, 250, 0.45);
+  box-shadow: 0 18px 46px rgba(1, 10, 28, 0.48);
+  color: #ffffff;
+  cursor: pointer;
+  animation: trpFadeUp 0.28s ease;
+}
+
+.trp-launcher-ring {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #43d3fa;
+  background: rgba(67, 211, 250, 0.12);
+}
+
+.trp-launcher-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(67, 211, 250, 0.22);
+  border-top-color: #43d3fa;
+  animation: trpSpin 0.9s linear infinite;
+}
+
+.trp-launcher-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.trp-launcher-logo {
+  display: block;
+  height: 22px;
+  width: auto;
+  margin-bottom: 5px;
+}
+
+.trp-launcher-kicker {
+  margin: 0 0 2px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #43d3fa;
+  line-height: 1.25;
+}
+
+.trp-launcher-sub {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.trp-launcher-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.trp-launcher-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #43d3fa, #9ce9fd);
+  transform-origin: left;
+  animation: trpLoadBar 7s linear forwards;
+}
+
+.trp-launcher-close {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.trp-launcher-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Dark Gaussian-blurred full-screen backdrop */
+.trp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  box-sizing: border-box;
+  background: rgba(1, 10, 28, 0.82);
+  backdrop-filter: blur(14px) brightness(0.6);
+  -webkit-backdrop-filter: blur(14px) brightness(0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  animation: trpBackdropIn 0.25s ease;
+}
+
+.trp-modal,
+.trp-modal * {
+  box-sizing: border-box;
+}
+
+.trp-modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(67, 211, 250, 0.3);
+  padding: 0;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.6);
+  color: #1d2f49;
+  animation: trpModalIn 0.28s ease;
+}
+
+.trp-modal-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 58px 20px 28px;
+  background-image: url('/img/servicos/seguranca.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-color: #021842;
+  overflow: hidden;
+}
+
+.trp-modal-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(2, 24, 66, 0.92) 0%, rgba(6, 53, 122, 0.82) 100%);
+}
+
+.trp-modal-banner-logo {
+  position: relative;
+  z-index: 1;
+  height: 34px;
+  width: auto;
+}
+
+.trp-modal-banner-tag {
+  position: relative;
+  z-index: 1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(67, 211, 250, 0.18);
+  border: 1px solid rgba(67, 211, 250, 0.45);
+  color: #9ce9fd;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.trp-modal-inner {
+  padding: 24px 30px 26px;
+}
+
+.trp-modal-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.trp-modal-logo-color {
+  height: 26px;
+  width: auto;
+}
+
+.trp-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.trp-modal-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.trp-eyebrow {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1488a2;
+}
+
+.trp-modal-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  font-weight: 800;
+  color: #022561;
+  line-height: 1.2;
+}
+
+.trp-modal-text {
+  margin: 0 0 20px;
+  color: #4b5f78;
+  line-height: 1.6;
+}
+
+.trp-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.trp-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.trp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #223a59;
+}
+
+.trp-field input[type="text"],
+.trp-field input[type="email"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid #ccdae8;
+  padding: 0 14px;
+  font-size: 0.95rem;
+  color: #10233d;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.trp-field input[type="text"]:focus,
+.trp-field input[type="email"]:focus {
+  border-color: #43d3fa;
+  box-shadow: 0 0 0 3px rgba(67, 211, 250, 0.18);
+}
+
+.trp-lang-pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.trp-lang-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid #ccdae8;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #223a59;
+  background: #ffffff;
+}
+
+.trp-lang-option input {
+  margin: 0;
+}
+
+.trp-lang-option.is-selected {
+  border-color: #43d3fa;
+  background: #f0fbff;
+  color: #022561;
+  box-shadow: 0 0 0 3px rgba(67, 211, 250, 0.14);
+}
+
+.trp-modal-error {
+  margin: 0;
+  color: #c0392b;
+  font-size: 0.86rem;
+}
+
+.trp-btn-primary {
+  height: 46px;
+  line-height: 44px;
+  padding: 0 26px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-transform: none;
+  background: #43d3fa;
+  border: 1px solid #43d3fa;
+  color: #022561;
+  transition: all 0.22s ease;
+}
+
+.trp-btn-primary:hover {
+  background: #022561;
+  border-color: #022561;
+  color: #ffffff;
+}
+
+.trp-modal-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.trp-modal-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.trp-modal-privacy {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: #6b7f96;
+  text-align: center;
+}
+
+@keyframes trpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes trpLoadBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes trpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trpBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes trpModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .trp-modal-backdrop {
+    padding: 12px;
+  }
+  .trp-modal {
+    border-radius: 20px;
+    max-height: calc(100dvh - 24px);
+  }
+  .trp-modal-banner {
+    padding: 16px 52px 16px 18px;
+    flex-wrap: wrap;
+  }
+  .trp-modal-banner-logo {
+    height: 28px;
+  }
+  .trp-modal-inner {
+    padding: 18px 18px 22px;
+  }
+  .trp-modal-brand-row {
+    flex-wrap: wrap;
+  }
+  .trp-modal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .trp-lang-pick {
+    grid-template-columns: 1fr;
+  }
+  .trp-launcher {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}

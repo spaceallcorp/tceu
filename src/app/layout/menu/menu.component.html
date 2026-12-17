@@ -43,9 +43,9 @@
                   <ul class="mega-link-list">
                     @for (item of category.items; track item.label) {
                     <li>
-                      <a class="mega-link" [routerLink]="item.route" [fragment]="item.fragment"
+                      <a class="mega-link" [class.mega-link-highlight]="item.highlight" [routerLink]="item.route" [fragment]="item.fragment"
                         routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }"
-                        (click)="closeDesktopProducts()">
+                        (click)="closeDesktopProducts(); item.route === '/security/report' && trackThreatReportLink('desktop_menu')">
                         {{ item.label }}
                       </a>
                     </li>
@@ -211,9 +211,9 @@
                           </li>
                           @for (item of category.items; track item.label) {
                           <li>
-                            <a class="mobile-subnav-link" [routerLink]="item.route" [fragment]="item.fragment"
+                            <a class="mobile-subnav-link" [class.mobile-subnav-link-highlight]="item.highlight" [routerLink]="item.route" [fragment]="item.fragment"
                               routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: !item.fragment }"
-                              (click)="closeMobileMenu()">
+                              (click)="closeMobileMenu(); item.route === '/security/report' && trackThreatReportLink('mobile_menu')">
                               {{ item.label }}
                             </a>
                           </li>

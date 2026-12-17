@@ -1,7 +1,18 @@
 <app-menu></app-menu>
 
 <!-- Enhanced Hero Section -->
-@if (product) {
+@if (isLoading) {
+  <div class="sk-hero" aria-hidden="true">
+    <div class="uk-container">
+      <div style="display:flex;gap:10px;margin-bottom:18px;">
+        <span class="sk-dark sk-pill"></span>
+        <span class="sk-dark sk-pill" style="width:96px;"></span>
+      </div>
+      <div class="sk-dark sk-title-lg"></div>
+      <div class="sk-dark sk-line sk-line-sm"></div>
+    </div>
+  </div>
+} @else if (product) {
   @if (product.coverUrl) {
     <div 
       class="hero-section" 
@@ -30,11 +41,41 @@
 
 <div class="product-detail-container">
   @if (isLoading) {
-    <div class="loading-state" role="status">
-      <div class="loading-spinner-container">
-        <div class="loading-spinner"></div>
+    <div class="uk-container" role="status" aria-busy="true" aria-label="Loading product details">
+      <div class="sk-detail-grid">
+        <div class="sk-card">
+          <div class="sk sk-title" style="width:42%;"></div>
+          <div class="sk sk-line"></div>
+          <div class="sk sk-line"></div>
+          <div class="sk sk-line sk-line-md"></div>
+          <div class="sk sk-media" style="height:240px;margin:24px 0;"></div>
+          <div class="sk-metrics-grid">
+            <div class="sk" style="height:96px;border-radius:16px;"></div>
+            <div class="sk" style="height:96px;border-radius:16px;"></div>
+            <div class="sk" style="height:96px;border-radius:16px;"></div>
+          </div>
+          <div class="sk-features-grid">
+            <div class="sk" style="height:64px;border-radius:14px;"></div>
+            <div class="sk" style="height:64px;border-radius:14px;"></div>
+            <div class="sk" style="height:64px;border-radius:14px;"></div>
+            <div class="sk" style="height:64px;border-radius:14px;"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="sk-card">
+            <div class="sk sk-title" style="width:65%;"></div>
+            <div class="sk" style="height:56px;margin-bottom:12px;border-radius:12px;"></div>
+            <div class="sk" style="height:56px;margin-bottom:12px;border-radius:12px;"></div>
+            <div class="sk" style="height:56px;border-radius:12px;"></div>
+          </div>
+          <div class="sk-card">
+            <div class="sk sk-title" style="width:55%;"></div>
+            <div class="sk sk-line"></div>
+            <div class="sk sk-line sk-line-md"></div>
+            <div class="sk sk-btn" style="width:100%;"></div>
+          </div>
+        </div>
       </div>
-      <p class="loading-text">Loading product details...</p>
     </div>
   } @else if (errorMessage) {
     <div class="error-state" role="alert">

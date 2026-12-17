@@ -9,12 +9,12 @@ const SITE_ORIGIN = 'https://telcables.pt';
 
 /** Page-specific descriptions; anything else falls back to the home description. */
 const ROUTE_DESCRIPTIONS: Record<string, string> = {
-  '/': 'TelCables Europe, by Angola Cables: neutral, connected and global. Submarine, metro and cloud connectivity, data centre and security solutions, from Lisbon to the world.',
-  '/inicio': 'TelCables Europe, by Angola Cables: neutral, connected and global. Submarine, metro and cloud connectivity, data centre and security solutions, from Lisbon to the world.',
+  '/': 'TelCables Europe: neutral, connected and global. Submarine, metro and cloud connectivity, data centre and security solutions, from Lisbon to the world.',
+  '/inicio': 'TelCables Europe: neutral, connected and global. Submarine, metro and cloud connectivity, data centre and security solutions, from Lisbon to the world.',
   '/clouds2europe': 'Clouds2Europe: AI-ready, egress-zero carrier-grade storage, compute and network. Sovereign-by-design European infrastructure on an 88,000 km backbone with 30+ PoPs across three continents.',
   '/cloud': 'Cloud services by TelCables Europe: Clouds2Europe, Backup2Europe, Storage as-a-Service, Kubernetes and VMware alternatives.',
-  '/connectivity': 'Connectivity by TelCables Europe: IP Transit, wavelength, remote peering and cloud connectivity over the Angola Cables network.',
-  '/company': 'TelCables Europe, by Angola Cables: a multinational telecommunications company operating a global backbone network from Lisbon.',
+  '/connectivity': 'Connectivity by TelCables Europe: IP Transit, wavelength, remote peering and cloud connectivity over the TelCables Europe network.',
+  '/company': 'TelCables Europe: a multinational telecommunications company operating a global backbone network from Lisbon.',
   '/contact': 'Contact TelCables Europe for connectivity, cloud, data centre and security solutions.',
 };
 

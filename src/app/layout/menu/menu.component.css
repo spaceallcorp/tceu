@@ -259,6 +259,19 @@
     font-weight: 700;
 }
 
+.mega-link-highlight {
+    color: #0b7fa8;
+    font-weight: 700;
+    background: #eef9fd;
+    border: 1px solid #cfeef8;
+}
+
+.mega-link-highlight:hover,
+.mega-link-highlight:focus-visible {
+    background: #dff3fb;
+    color: #022561;
+}
+
 .mega-footer {
     display: flex;
     align-items: center;
@@ -748,6 +761,19 @@
     background: rgba(111, 224, 252, 0.14);
     color: #6fe0fc;
     font-weight: 600;
+}
+
+.mobile-subnav-link-highlight {
+    color: #9ce9fd;
+    font-weight: 700;
+    background: rgba(67, 211, 250, 0.12);
+    border: 1px solid rgba(111, 224, 252, 0.28);
+}
+
+.mobile-subnav-link-highlight:hover,
+.mobile-subnav-link-highlight:focus-visible {
+    background: rgba(67, 211, 250, 0.2);
+    color: #ffffff;
 }
 
 .mobile-drawer-footer {

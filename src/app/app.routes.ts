@@ -8,6 +8,7 @@ import { ConectividadeComponent } from './paginas/conectividade/conectividade.co
 import { CloudservicesComponent } from './paginas/cloudservices/cloudservices.component';
 import { DatacentersevicesComponent } from './paginas/datacentersevices/datacentersevices.component';
 import { SegurancaComponent } from './paginas/seguranca/seguranca.component';
+import { SecurityReportComponent } from './paginas/security-report/security-report.component';
 import { ContactoComponent } from './paginas/contacto/contacto.component';
 
 import { ServiceFormComponent } from './layout/service-form/service-form.component';
@@ -19,8 +20,8 @@ import { Clouds2europeComponent } from './paginas/clouds2europe/clouds2europe.co
 
 
 export const routes: Routes = [
-  { path: '', component: InicioComponent, title: 'TelCables Europe | by Angola Cables' },
-  { path: 'inicio', component: InicioComponent, title: 'TelCables Europe | by Angola Cables' },
+  { path: '', component: InicioComponent, title: 'TelCables Europe' },
+  { path: 'inicio', component: InicioComponent, title: 'TelCables Europe' },
   { path: 'company', component: AcercaComponent, title: 'Company | TelCables Europe' },
 
   { path: 'datacenter', component: DatacenterComponent, title: 'Data Center | TelCables Europe' },
@@ -30,6 +31,7 @@ export const routes: Routes = [
   { path: 'cloud', component: CloudservicesComponent, title: 'Cloud Services | TelCables Europe' },
   { path: 'data-center', component: DatacentersevicesComponent, title: 'Data Center | TelCables Europe' },
   { path: 'security', component: SegurancaComponent, title: 'Security | TelCables Europe' },
+  { path: 'security/report', component: SecurityReportComponent, title: 'Shields2Europe Threat Report 2026 | TelCables Europe' },
   { path: 'contact', component: ContactoComponent, title: 'Contact | TelCables Europe' },
   { path: 'datacenter', component: DatacentersevicesComponent, title: 'Data Center | TelCables Europe' },
 
