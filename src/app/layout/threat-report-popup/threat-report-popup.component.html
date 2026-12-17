@@ -54,9 +54,9 @@
               <input type="radio" name="reportLang" value="pt" [(ngModel)]="selectedReportLang" />
               <span>Português (PT)</span>
             </label>
-            <label class="trp-lang-option" [class.is-selected]="selectedReportLang === 'en'">
-              <input type="radio" name="reportLang" value="en" [(ngModel)]="selectedReportLang" />
-              <span>English (EN)</span>
+            <label class="trp-lang-option is-disabled" aria-disabled="true" title="Coming soon">
+              <input type="radio" name="reportLang" value="en" disabled />
+              <span>English (EN) <small class="trp-soon">Soon</small></span>
             </label>
           </div>
         </div>

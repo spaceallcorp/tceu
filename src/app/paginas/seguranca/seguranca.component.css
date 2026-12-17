@@ -575,6 +575,7 @@
 .sec-hero-dl-link{color:#43d3fa;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .sec-hero-dl-link:hover{color:#fff}
 .sec-hero-dl-btn{background:none;border:none;padding:0;font:inherit;cursor:pointer}
+.sec-dl-disabled{opacity:.48;cursor:not-allowed;pointer-events:none;text-decoration:none}
 .sec-hero-dl-sep{color:rgba(255,255,255,.5)}
 .sec-slide-nav{z-index:6;width:46px;height:46px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff !important;background:rgba(2,20,58,.78);border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.38);transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
 .sec-slide-nav:hover,.sec-slide-nav:focus-visible{background:#43d3fa;border-color:#43d3fa;color:#022561 !important;box-shadow:0 10px 26px rgba(67,211,250,.45)}

@@ -35,7 +35,7 @@
               <div class="sec-hero-dl">
                 <button type="button" class="sec-hero-dl-link sec-hero-dl-btn" (click)="openThreatReportPopup('hero_slide','pt')">PT</button>
                 <span class="sec-hero-dl-sep" aria-hidden="true">/</span>
-                <button type="button" class="sec-hero-dl-link sec-hero-dl-btn" (click)="openThreatReportPopup('hero_slide','en')">EN</button>
+                <button type="button" class="sec-hero-dl-link sec-hero-dl-btn sec-dl-disabled" disabled aria-disabled="true" title="Coming soon">EN (Soon)</button>
               </div>
             </div>
 
@@ -237,8 +237,8 @@
               <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-primary sec-report-btn" (click)="openThreatReportPopup('security_section','pt')">
                 In Portuguese (PT)
               </button>
-              <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-ghost sec-report-btn" (click)="openThreatReportPopup('security_section','en')">
-                In English (EN)
+              <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-ghost sec-report-btn sec-dl-disabled" disabled aria-disabled="true" title="Coming soon">
+                In English (EN · Soon)
               </button>
             </div>
             <a routerLink="/security/report" class="sec-report-link">See report highlights</a>

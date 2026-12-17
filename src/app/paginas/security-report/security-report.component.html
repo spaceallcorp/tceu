@@ -22,9 +22,9 @@
             <a class="uk-button uk-border-pill sr-btn sr-btn-primary" [href]="reportPt" download="Shields2Europe_Threat_Report_2026_PT.pdf" (click)="trackDownload('pt','hero')">
               <span uk-icon="icon: download; ratio: 0.85"></span> Português (PT)
             </a>
-            <a class="uk-button uk-border-pill sr-btn sr-btn-ghost" [href]="reportEn" download="Shields2Europe_Threat_Report_2026_EN.pdf" (click)="trackDownload('en','hero')">
-              <span uk-icon="icon: download; ratio: 0.85"></span> English (EN)
-            </a>
+            <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-ghost sr-btn-disabled" disabled aria-disabled="true" title="Coming soon">
+              <span uk-icon="icon: lock; ratio: 0.8"></span> English (EN · Soon)
+            </button>
           </div>
         </div>
       </div>
@@ -99,9 +99,9 @@
               <a class="uk-button uk-border-pill sr-btn sr-btn-primary" [href]="reportPt" download="Shields2Europe_Threat_Report_2026_PT.pdf" (click)="trackDownload('pt','cta')">
                 <span uk-icon="icon: download; ratio: 0.85"></span> Português (PT)
               </a>
-              <a class="uk-button uk-border-pill sr-btn sr-btn-light" [href]="reportEn" download="Shields2Europe_Threat_Report_2026_EN.pdf" (click)="trackDownload('en','cta')">
-                <span uk-icon="icon: download; ratio: 0.85"></span> English (EN)
-              </a>
+              <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-light sr-btn-disabled" disabled aria-disabled="true" title="Coming soon">
+                <span uk-icon="icon: lock; ratio: 0.8"></span> English (EN · Soon)
+              </button>
             </div>
           </div>
         </div>
