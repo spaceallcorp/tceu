@@ -53,13 +53,33 @@
 .sr-cta-wrap{padding-top:8px;padding-bottom:76px}
 .sr-cta{padding:42px 38px;border-radius:30px;background:linear-gradient(135deg,rgba(2,37,97,.94) 0%,rgba(6,53,122,.90) 55%,rgba(10,74,143,.86) 100%),url('/img/servicos/seguranca.jpeg') center/cover no-repeat;color:#fff;box-shadow:0 24px 60px rgba(2,37,97,.22)}
 .sr-cta-text{margin:0;max-width:38rem;color:rgba(255,255,255,.86);line-height:1.72;font-size:.98rem}
-.sr-dl-group-center{align-items:flex-start}
+.sr-dl-group-center{flex-direction:column;align-items:flex-start;gap:12px}
 .sr-dl-label-light{color:rgba(255,255,255,.75)}
+
+.sr-brand-sep{width:1px;height:28px;background:rgba(255,255,255,.32);flex-shrink:0}
+.sr-telcables-logo{height:30px;width:auto;display:block}
+.sr-threat-pills{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sr-threat-pills li{padding:5px 12px;border-radius:999px;font-size:.76rem;font-weight:600;color:#e6f7fe;background:rgba(2,20,58,.6);border:1px solid rgba(67,211,250,.48)}
+.sr-hero-secondary{border-color:rgba(156,233,253,.6)}
+
+.sr-team-wrap{padding:0 0 28px}
+.sr-team-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:30px 34px;border-radius:26px;background:radial-gradient(520px 220px at 90% 0%,rgba(67,211,250,.18),transparent 70%),linear-gradient(135deg,#011438 0%,#022561 58%,#073a7d 100%);border:1px solid rgba(67,211,250,.24);color:#fff;box-shadow:0 18px 46px rgba(2,37,97,.18)}
+.sr-team-copy{flex:1 1 260px}
+.sr-team-title{margin:0 0 6px;font-size:clamp(1.25rem,2.4vw,1.65rem);font-weight:800;color:#fff;line-height:1.2}
+.sr-team-sub{margin:0;font-size:.88rem;line-height:1.55;color:rgba(255,255,255,.8)}
+.sr-team-members{display:flex;flex-wrap:wrap;gap:16px 24px}
+.sr-team-member{display:flex;align-items:center;gap:12px}
+.sr-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2.5px solid #43d3fa;flex-shrink:0;background:#0a356e}
+.sr-avatar-monogram{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:#6fe0fc;background:linear-gradient(135deg,#0b4a96,#022561)}
+.sr-member-name{display:block;font-size:.96rem;font-weight:800;color:#fff;line-height:1.2}
+.sr-member-role{display:block;font-size:.8rem;color:rgba(255,255,255,.78)}
+.sr-team-cta{white-space:nowrap}
 
 @media (max-width:959px){
   .sr-hero{padding:56px 0 60px}
   .sr-section{padding:48px 0}
   .sr-cta{padding:32px 24px}
+  .sr-team-strip{padding:26px 22px}
 }
 @media (max-width:639px){
   .sr-chapter{padding:16px}

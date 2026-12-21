@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '@auth0/auth0-angular';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { AngolacablesComponent } from '../../layout/angolacables/angolacables.component';
@@ -17,11 +17,29 @@ import { ThreatReportPopupComponent } from '../../layout/threat-report-popup/thr
     RodapeComponent,
     SliderComponent,
     ThreatReportPopupComponent,
+    RouterLink,
   ],
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.css'
 })
 export class InicioComponent implements OnInit {
+  @ViewChild(ThreatReportPopupComponent)
+  private threatReportPopup?: ThreatReportPopupComponent;
+
+  readonly specialists: { name: string; role: string; photo: string | null; initials: string }[] = [
+    {
+      name: 'Ariete Pereira',
+      role: 'Partner Manager & Global Sales',
+      photo: 'img/equipa/ariete-telcables.png',
+      initials: 'AP',
+    },
+    {
+      name: 'Jorge Vieira',
+      role: 'Sales Manager',
+      photo: null,
+      initials: 'JV',
+    },
+  ];
 
   
 
@@ -45,6 +63,10 @@ export class InicioComponent implements OnInit {
     }
   })
  }
+
+  openThreatReportPopup(source: string, lang: 'pt' | 'en' = 'pt'): void {
+    this.threatReportPopup?.open(source, lang);
+  }
 
   login(){
     this.auth.loginWithRedirect();

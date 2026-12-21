@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import emailjs from '@emailjs/browser';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-threat-report-popup',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './threat-report-popup.component.html',
   styleUrl: './threat-report-popup.component.css',
 })
@@ -20,6 +21,7 @@ export class ThreatReportPopupComponent implements AfterViewInit, OnDestroy {
   private popupTimer: any;
   private countdownInterval: any;
   private loadListener?: () => void;
+  private openSource?: string;
 
   readonly threatReportPtUrl = '/docs/shields2europe-threat-report-2026-pt.pdf';
   readonly threatReportEnUrl = '/docs/shields2europe-threat-report-2026-en.pdf';
@@ -87,6 +89,7 @@ export class ThreatReportPopupComponent implements AfterViewInit, OnDestroy {
       this.popupTimer = setTimeout(() => {
         this.clearLauncherTimers();
         this.showAdLauncher = false;
+        this.openSource = undefined;
         this.showThreatReportPopup = true;
         this.trackAnalyticsEvent('threat_report_popup_shown', { page: this.page });
       }, 7000);
@@ -110,6 +113,7 @@ export class ThreatReportPopupComponent implements AfterViewInit, OnDestroy {
     this.clearLauncherTimers();
     this.showAdLauncher = false;
     ThreatReportPopupComponent.hasAutoTriggeredInAppSession = true;
+    this.openSource = source;
     this.selectedReportLang = 'pt';
     this.showThreatReportPopup = true;
     this.threatReportError = null;
@@ -122,6 +126,7 @@ export class ThreatReportPopupComponent implements AfterViewInit, OnDestroy {
 
   close(): void {
     this.showThreatReportPopup = false;
+    this.openSource = undefined;
   }
 
   async submitThreatReportLead(): Promise<void> {
@@ -138,7 +143,13 @@ export class ThreatReportPopupComponent implements AfterViewInit, OnDestroy {
     this.threatReportSubmitting = true;
     this.threatReportError = null;
 
-    const source = this.page === '/security' ? 'security_page_popup' : 'home_page_popup';
+    const defaultSource =
+      this.page === '/security/report'
+        ? 'security_report_page_popup'
+        : this.page === '/security'
+          ? 'security_page_popup'
+          : 'home_page_popup';
+    const source = this.openSource || defaultSource;
     const templateParams = {
       firstName,
       lastName,
@@ -176,6 +187,7 @@ export class ThreatReportPopupComponent implements AfterViewInit, OnDestroy {
       });
       this.triggerThreatReportDownload(this.selectedReportLang);
       this.showThreatReportPopup = false;
+      this.openSource = undefined;
       this.threatReportLead = { firstName: '', lastName: '', email: '' };
     } catch (err) {
       console.error('[ThreatReportPopup] Threat report lead send failed', err);

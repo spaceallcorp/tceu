@@ -29,3 +29,290 @@
         margin: 20px 0; /* Adjust spacing as needed */
         width: 100%;
     }
+
+/* ============================================================
+   Shields2Europe Home Promo Strip & Security Team Banner
+   ============================================================ */
+
+.home-s2e-strip-wrap {
+    padding: 20px 0 8px;
+    background: #ffffff;
+}
+
+.home-s2e-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+    padding: 20px 28px;
+    border-radius: 20px;
+    background:
+        radial-gradient(480px 180px at 88% 50%, rgba(67, 211, 250, 0.22), transparent 68%),
+        linear-gradient(135deg, #011438 0%, #022561 58%, #073a7d 100%);
+    border: 1px solid rgba(67, 211, 250, 0.3);
+    box-shadow: 0 14px 36px rgba(2, 37, 97, 0.16);
+    color: #ffffff;
+}
+
+.home-s2e-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    flex: 1 1 360px;
+}
+
+.home-s2e-logo {
+    height: 36px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+}
+
+.home-s2e-telcables {
+    height: 30px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+}
+
+.home-s2e-sep {
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.home-s2e-strip-copy {
+    min-width: 0;
+}
+
+.home-s2e-strip-title {
+    margin: 0 0 3px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+.home-s2e-strip-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.home-s2e-strip-sub strong {
+    color: #6fe0fc;
+}
+
+.home-s2e-strip-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+}
+
+.home-s2e-btn-primary,
+.home-s2e-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    line-height: 42px;
+    padding: 0 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.home-s2e-btn-primary {
+    background: #43d3fa;
+    border: 1px solid #43d3fa;
+    color: #022561;
+}
+
+.home-s2e-btn-primary:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #022561;
+    transform: translateY(-2px);
+}
+
+.home-s2e-btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: #ffffff;
+}
+
+.home-s2e-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.home-s2e-link {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #9ce9fd;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.home-s2e-link:hover {
+    color: #ffffff;
+}
+
+/* Security Team Banner */
+.home-s2e-team-wrap {
+    padding: 12px 0 60px;
+    background: #ffffff;
+}
+
+.home-s2e-team {
+    padding: 40px 38px;
+    border-radius: 28px;
+    background:
+        radial-gradient(640px 260px at 88% 12%, rgba(67, 211, 250, 0.22), transparent 65%),
+        linear-gradient(135deg, rgba(1, 20, 56, 0.96) 0%, rgba(2, 37, 97, 0.93) 56%, rgba(7, 58, 125, 0.9) 100%),
+        url('/img/servicos/seguranca.jpeg') center/cover no-repeat;
+    border: 1px solid rgba(67, 211, 250, 0.24);
+    box-shadow: 0 22px 54px rgba(2, 37, 97, 0.2);
+    color: #ffffff;
+}
+
+.home-s2e-team-main {
+    max-width: 56rem;
+}
+
+.home-s2e-cobrand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.home-s2e-eyebrow {
+    margin: 0 0 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #43d3fa;
+}
+
+.home-s2e-team-title {
+    margin: 0 0 12px;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+}
+
+.home-s2e-team-sub {
+    margin: 0 0 26px;
+    max-width: 44rem;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.home-s2e-members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 34px;
+    margin-bottom: 28px;
+}
+
+.home-s2e-member {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.home-s2e-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #43d3fa;
+    flex-shrink: 0;
+    background: #0a356e;
+}
+
+.home-s2e-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #6fe0fc;
+    background: linear-gradient(135deg, #0b4a96, #022561);
+}
+
+.home-s2e-member-name {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.home-s2e-member-role {
+    display: block;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.home-s2e-team-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+@media (max-width: 959px) {
+    .home-s2e-strip {
+        padding: 20px 22px;
+    }
+
+    .home-s2e-team {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 639px) {
+    .home-s2e-strip-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .home-s2e-sep {
+        display: none;
+    }
+
+    .home-s2e-strip-actions,
+    .home-s2e-team-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .home-s2e-btn-primary,
+    .home-s2e-btn-ghost {
+        width: 100%;
+    }
+
+    .home-s2e-link {
+        text-align: center;
+    }
+}

@@ -162,8 +162,30 @@
 .trp-modal-banner-logo {
   position: relative;
   z-index: 1;
-  height: 34px;
+  height: 30px;
   width: auto;
+}
+
+.trp-banner-brands {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.trp-banner-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.34);
+  flex-shrink: 0;
+}
+
+.trp-banner-telcables {
+  height: 22px;
+  width: auto;
+  display: block;
 }
 
 .trp-modal-banner-tag {
@@ -236,9 +258,39 @@
 }
 
 .trp-modal-text {
-  margin: 0 0 20px;
+  margin: 0 0 10px;
   color: #4b5f78;
   line-height: 1.6;
+}
+
+.trp-proof-strip {
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #edf8fc;
+  border: 1px solid #cceaf6;
+  color: #0b5d80;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.trp-contact-alt {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #4b5f78;
+}
+
+.trp-contact-alt a {
+  color: #0b7fa8;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.trp-contact-alt a:hover {
+  color: #022561;
 }
 
 .trp-modal-form {

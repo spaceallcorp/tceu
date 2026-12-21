@@ -7,7 +7,7 @@
   <div class="trp-launcher-body">
     <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="trp-launcher-logo" />
     <p class="trp-launcher-kicker">Threat Report 2026 Is Here!</p>
-    <p class="trp-launcher-sub">Get the Report in {{ adLauncherCountdown }}s...</p>
+    <p class="trp-launcher-sub">60,593 attacks mitigated · Open in {{ adLauncherCountdown }}s...</p>
     <div class="trp-launcher-bar" aria-hidden="true"><span></span></div>
   </div>
   <button type="button" class="trp-launcher-close" aria-label="Dismiss" (click)="dismissAdLauncher($event)">×</button>
@@ -20,7 +20,11 @@
     <button type="button" class="trp-modal-close" aria-label="Close" (click)="close()">×</button>
     <div class="trp-modal-banner">
       <div class="trp-modal-banner-overlay" aria-hidden="true"></div>
-      <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="trp-modal-banner-logo" />
+      <div class="trp-banner-brands">
+        <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="trp-modal-banner-logo" />
+        <span class="trp-banner-sep" aria-hidden="true"></span>
+        <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="trp-banner-telcables" />
+      </div>
       <span class="trp-modal-banner-tag">Threat Intelligence 2026</span>
     </div>
     <div class="trp-modal-inner">
@@ -30,6 +34,7 @@
       </div>
       <h3 class="trp-modal-title">Threat Report 2026 Is Here!</h3>
       <p class="trp-modal-text">Enter your name and work email to download the report.</p>
+      <p class="trp-proof-strip">60,593 high-severity attacks mitigated · Surges up to 2.5 Tbps · 2027 Forecast</p>
 
       <form (ngSubmit)="submitThreatReportLead()" class="trp-modal-form">
         <div class="trp-modal-grid">
@@ -66,6 +71,10 @@
         <button type="submit" class="uk-button uk-border-pill trp-btn-primary trp-modal-submit" [disabled]="threatReportSubmitting">
           {{ threatReportSubmitting ? 'Preparing download...' : 'Download (' + (selectedReportLang | uppercase) + ')' }}
         </button>
+        <p class="trp-contact-alt">
+          Need immediate protection?
+          <a routerLink="/service-contact" (click)="close()">Talk to our team →</a>
+        </p>
         <p class="trp-modal-privacy">We respect your privacy and will not share your information with third parties.</p>
       </form>
     </div>

@@ -52,10 +52,33 @@ export class SegurancaComponent implements AfterViewInit, OnDestroy {
   private fragmentSub?: Subscription;
 
   readonly stats: SecurityStat[] = [
-    { value: '4 Layers', label: 'Integrated Shields2Europe Suite' },
-    { value: '24/7/365', label: 'Proactive SOC & Attack Mitigation' },
-    { value: 'Always-On', label: 'Inline Carrier-Grade Scrubbing' },
-    { value: 'Anycast', label: 'Resilient Global DNS & Edge Fabric' },
+    { value: '60,593', label: 'High-Severity Attacks Mitigated in 2026' },
+    { value: 'Up to 2.5 Tbps', label: 'Peak Volumetric Surges Defended' },
+    { value: '24/7/365', label: 'Proactive SOC & Cloud Scrubbing' },
+    { value: '4 Layers', label: 'DDoS, Origin, WAF & Anycast DNS' },
+  ];
+
+  readonly threatVectors: string[] = [
+    'Multi-Tbps Volumetric DDoS',
+    'UDP & SYN Floods',
+    'Carpet Bombing / Bit-and-Piece (all CIDR blocks)',
+    'Application, API & Bot Attacks',
+    'DNS Attacks',
+  ];
+
+  readonly specialists: { name: string; role: string; photo: string | null; initials: string }[] = [
+    {
+      name: 'Ariete Pereira',
+      role: 'Partner Manager & Global Sales',
+      photo: 'img/equipa/ariete-telcables.png',
+      initials: 'AP',
+    },
+    {
+      name: 'Jorge Vieira',
+      role: 'Sales Manager',
+      photo: null,
+      initials: 'JV',
+    },
   ];
 
   readonly securityProducts: SecurityProduct[] = [

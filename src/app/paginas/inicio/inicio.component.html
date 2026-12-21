@@ -1,9 +1,85 @@
 <app-menu></app-menu>
 <app-slider></app-slider>
+
+<!-- Shields2Europe Threat Report 2026 Promo Strip -->
+<section class="home-s2e-strip-wrap" aria-label="Shields2Europe Threat Report 2026">
+  <div class="uk-container">
+    <div class="home-s2e-strip">
+      <div class="home-s2e-strip-left">
+        <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="home-s2e-logo" />
+        <span class="home-s2e-sep" aria-hidden="true"></span>
+        <div class="home-s2e-strip-copy">
+          <p class="home-s2e-strip-title">DDoS Attacks 2026 · Europe &amp; Portugal</p>
+          <p class="home-s2e-strip-sub">
+            <strong>60,593 high-severity attacks</strong> mitigated by our team · Surges up to 2.5 Tbps
+          </p>
+        </div>
+      </div>
+
+      <div class="home-s2e-strip-actions">
+        <button type="button" class="uk-button uk-border-pill home-s2e-btn-primary"
+          (click)="openThreatReportPopup('home_banner', 'pt')">
+          <span uk-icon="icon: download; ratio: 0.85" aria-hidden="true"></span>
+          <span>Download Report 2026</span>
+        </button>
+        <a routerLink="/security/report" class="home-s2e-link">See highlights →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <app-eventos-s-listar></app-eventos-s-listar> 
 <app-angolacables></app-angolacables>
 
+<!-- Shields2Europe Security Team & Cyber Defense Banner -->
+<section class="home-s2e-team-wrap" aria-label="Shields2Europe Security Specialists">
+  <div class="uk-container">
+    <div class="home-s2e-team">
+      <div class="home-s2e-team-main">
+        <div class="home-s2e-cobrand">
+          <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="home-s2e-logo" />
+          <span class="home-s2e-sep" aria-hidden="true"></span>
+          <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="home-s2e-telcables" />
+        </div>
+        <p class="home-s2e-eyebrow">Shields2Europe · 24/7 SOC</p>
+        <h2 class="home-s2e-team-title">Our team stops attacks before they reach your business</h2>
+        <p class="home-s2e-team-sub">
+          DDoS, WAF and DNS for operators, enterprises and public entities across Europe, Africa and the Americas.
+        </p>
 
+        <div class="home-s2e-members">
+          @for (member of specialists; track member.name) {
+            <div class="home-s2e-member">
+              @if (member.photo) {
+                <img [src]="member.photo" [alt]="member.name" class="home-s2e-avatar" loading="lazy" />
+              } @else {
+                <div class="home-s2e-avatar home-s2e-monogram" aria-hidden="true">{{ member.initials }}</div>
+              }
+              <div>
+                <strong class="home-s2e-member-name">{{ member.name }}</strong>
+                <span class="home-s2e-member-role">{{ member.role }}</span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="home-s2e-team-actions">
+          <a routerLink="/service-contact" class="uk-button uk-border-pill home-s2e-btn-primary">
+            <span uk-icon="icon: mail; ratio: 0.85" aria-hidden="true"></span>
+            <span>Talk to our team</span>
+          </a>
+          <a routerLink="/security" class="uk-button uk-border-pill home-s2e-btn-ghost">
+            Explore Shields2Europe
+          </a>
+          <button type="button" class="uk-button uk-border-pill home-s2e-btn-ghost"
+            (click)="openThreatReportPopup('home_team_cta', 'pt')">
+            Download Report 2026
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <app-rodape></app-rodape>
 <app-threat-report-popup page="/"></app-threat-report-popup>

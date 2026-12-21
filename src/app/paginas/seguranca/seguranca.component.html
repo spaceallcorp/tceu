@@ -5,45 +5,83 @@
   uk-slideshow="animation: fade; autoplay: true; autoplay-interval: 6000; pause-on-hover: true; ratio: false">
   <ul class="uk-slideshow-items sec-hero-slideshow-items">
 
-    <!-- Slide 1: Threat Report -->
+    <!-- Slide 1: Threat Report & Security Team -->
     <li>
       <div class="sec-hero sec-hero-slide sec-hero-slide-report">
         <div class="sec-hero-overlay sec-hero-overlay-report" aria-hidden="true"></div>
         <div class="uk-container uk-position-relative">
-          <div class="sec-hero-content">
-            <div class="sec-brand-row">
-              <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-hero-logo" />
-              <div class="sec-eyebrow-pill">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                </svg>
-                <span>Threat Intelligence 2026</span>
+          <div class="sec-hero-split">
+            <!-- Left column -->
+            <div class="sec-hero-content">
+              <div class="sec-brand-row sec-cobrand">
+                <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-hero-logo" />
+                <span class="sec-brand-sep" aria-hidden="true"></span>
+                <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="sec-telcables-logo" />
+              </div>
+
+              <p class="sec-hero-kicker">Network Security · Cyber Defense Team · TelCables Europe</p>
+              <h1 class="sec-title">Our team stops attacks before they reach your business</h1>
+
+              <p class="sec-lead">
+                Network and cybersecurity specialists protecting enterprises, operators and public entities across Europe, Africa and the Americas.
+              </p>
+
+              <ul class="sec-threat-pills" aria-label="Defended attack vectors">
+                @for (vector of threatVectors; track vector) {
+                  <li>{{ vector }}</li>
+                }
+              </ul>
+
+              <div class="sec-ops-row">
+                <div class="sec-ops-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                  </svg>
+                  <span>Always-online services</span>
+                </div>
+                <div class="sec-ops-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" d="M12 7v5l3 2" />
+                  </svg>
+                  <span>Real-time traffic analysis · Diversion &amp; filtering · Automatic mitigation &amp; 24/7 SOC</span>
+                </div>
+                <div class="sec-ops-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+                  </svg>
+                  <span>Protection from Portugal · Cloud scrubbing · BGP routing</span>
+                </div>
               </div>
             </div>
 
-            <p class="sec-hero-kicker">New report</p>
-            <h1 class="sec-title">DDoS in 2026: bigger, shorter, harder to see.</h1>
-
-            <p class="sec-lead">
-              Terabit-scale attacks are now routine. See the data, the trends and what to do next — from the Shields2Europe Threat Report 2026.
-            </p>
-
-            <div class="sec-actions sec-actions-wrap">
-              <a routerLink="/security/report" class="uk-button uk-border-pill sec-btn sec-btn-primary" (click)="trackThreatReportCta('hero_slide')">
-                Read the Threat Report
-              </a>
-              <div class="sec-hero-dl">
-                <button type="button" class="sec-hero-dl-link sec-hero-dl-btn" (click)="openThreatReportPopup('hero_slide','pt')">PT</button>
-                <span class="sec-hero-dl-sep" aria-hidden="true">/</span>
-                <button type="button" class="sec-hero-dl-link sec-hero-dl-btn sec-dl-disabled" disabled aria-disabled="true" title="Coming soon">EN (Soon)</button>
+            <!-- Right column: Floating Report Card -->
+            <aside class="sec-hero-report-card" aria-label="Free Shields2Europe Threat Report 2026">
+              <div class="sec-hrc-banner">
+                <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-hrc-logo" />
+                <span class="sec-brand-sep" aria-hidden="true"></span>
+                <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="sec-hrc-telcables" />
               </div>
-            </div>
-
-            <ul class="sec-trust">
-              <li><span class="sec-trust-dot" aria-hidden="true"></span>Real mitigation data</li>
-              <li><span class="sec-trust-dot" aria-hidden="true"></span>2027 trends &amp; action plan</li>
-              <li><span class="sec-trust-dot" aria-hidden="true"></span>Free Report (PT / EN)</li>
-            </ul>
+              <div class="sec-hrc-body">
+                <p class="sec-hrc-eyebrow">Free Report</p>
+                <h2 class="sec-hrc-title">Europe &amp; Portugal Cybersecurity Report — DDoS Attacks 2026</h2>
+                <p class="sec-hrc-desc">
+                  <strong>60,593 high-severity attacks</strong> mitigated on our network, surges up to 2.5 Tbps, and what to expect in 2027.
+                </p>
+                <button type="button" class="uk-button uk-border-pill sec-hrc-btn-primary" (click)="openThreatReportPopup('hero_slide', 'pt')">
+                  <span uk-icon="icon: download; ratio: 0.85" aria-hidden="true"></span>
+                  <span>Download Cybersecurity Report 2026</span>
+                </button>
+                <a routerLink="/service-contact" class="uk-button uk-border-pill sec-hrc-btn-outline">
+                  Talk to our team
+                </a>
+                <a routerLink="/security/report" class="sec-hrc-link" (click)="trackThreatReportCta('hero_slide')">
+                  See report highlights →
+                </a>
+              </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -55,8 +93,10 @@
         <div class="sec-hero-overlay" aria-hidden="true"></div>
         <div class="uk-container uk-position-relative">
           <div class="sec-hero-content">
-            <div class="sec-brand-row">
+            <div class="sec-brand-row sec-cobrand">
               <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-hero-logo" />
+              <span class="sec-brand-sep" aria-hidden="true"></span>
+              <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="sec-telcables-logo" />
               <div class="sec-eyebrow-pill">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round"
@@ -218,14 +258,18 @@
     <div class="sec-report-card">
       <div class="uk-grid-large uk-flex-middle" uk-grid>
         <div class="uk-width-expand@m">
-          <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-report-logo" />
+          <div class="sec-cobrand sec-report-cobrand">
+            <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-report-logo" />
+            <span class="sec-brand-sep" aria-hidden="true"></span>
+            <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="sec-hrc-telcables" />
+          </div>
           <p class="sec-eyebrow sec-eyebrow-light">Shields2Europe Intelligence</p>
           <h2 class="sec-h2">Shields2Europe Threat Report 2026</h2>
           <p class="sec-sub sec-report-sub">
             A practical view of DDoS, DNS and application-layer threats targeting European networks — and how to reduce exposure with layered defense.
           </p>
           <ul class="sec-report-points">
-            <li><span class="sec-trust-dot" aria-hidden="true"></span>Attack trends and real-world impact</li>
+            <li><span class="sec-trust-dot" aria-hidden="true"></span>60,593 attacks mitigated in 2026 · Surges up to 2.5 Tbps</li>
             <li><span class="sec-trust-dot" aria-hidden="true"></span>Mitigation guidance by layer</li>
             <li><span class="sec-trust-dot" aria-hidden="true"></span>What to harden first</li>
           </ul>
@@ -288,6 +332,52 @@
           <strong>Application Protection</strong>
           <span>WAF, bot &amp; API inspection</span>
         </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Talk to Our Team -->
+<section class="sec-team-section" aria-label="Security specialists">
+  <div class="uk-container">
+    <div class="sec-team-card">
+      <div class="sec-team-head">
+        <div class="sec-cobrand">
+          <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sec-report-logo" />
+          <span class="sec-brand-sep" aria-hidden="true"></span>
+          <span class="sec-eyebrow sec-eyebrow-light sec-team-tag">TelCables Europe Team</span>
+        </div>
+        <p class="sec-eyebrow sec-eyebrow-light">Talk to our team</p>
+        <h2 class="sec-h2 sec-team-title">Specialists ready to protect your network</h2>
+        <p class="sec-team-sub">
+          DDoS, WAF and DNS for operators, enterprises and public entities, with 24/7 SOC.
+        </p>
+      </div>
+
+      <div class="sec-team-members">
+        @for (member of specialists; track member.name) {
+          <div class="sec-team-member">
+            @if (member.photo) {
+              <img [src]="member.photo" [alt]="member.name" class="sec-avatar" loading="lazy" />
+            } @else {
+              <div class="sec-avatar sec-avatar-monogram" aria-hidden="true">{{ member.initials }}</div>
+            }
+            <div>
+              <strong class="sec-member-name">{{ member.name }}</strong>
+              <span class="sec-member-role">{{ member.role }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="sec-team-actions">
+        <a routerLink="/service-contact" class="uk-button uk-border-pill sec-btn sec-btn-primary">
+          <span uk-icon="icon: mail; ratio: 0.85" aria-hidden="true"></span>
+          <span>Talk to our team</span>
+        </a>
+        <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-ghost" (click)="openThreatReportPopup('team_section', 'pt')">
+          Download Cybersecurity Report 2026
+        </button>
       </div>
     </div>
   </div>

@@ -553,8 +553,7 @@
 .sec-report-sub { color: rgba(255,255,255,0.84); margin-bottom: 14px; }
 .sec-report-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; color: rgba(255,255,255,0.9); font-size: 0.9rem; }
 .sec-report-points li { display: flex; align-items: center; gap: 10px; }
-.sec-report-btn { white-space: nowrap; min-width: 220px; }
-.sec-report-note { margin: 10px 0 0; font-size: 0.78rem; color: rgba(255,255,255,0.72); text-align: center; }
+.sec-report-btn { white-space: nowrap; min-width: 150px; }
 
 @media (max-width: 640px) {
   .sec-report-card { padding: 26px 22px; }
@@ -569,14 +568,7 @@
 .sec-hero-overlay-report{background:radial-gradient(900px 460px at 80% 15%,rgba(67,211,250,.30),transparent 60%),linear-gradient(135deg,rgba(2,20,58,.93) 0%,rgba(3,45,100,.87) 55%,rgba(10,74,143,.80) 100%)}
 .sec-hero-kicker{margin:0 0 10px;font-size:.86rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#43d3fa}
 .sec-title-slide{margin:0 0 18px;font-size:clamp(2rem,4.2vw,3.35rem);font-weight:800;line-height:1.08;color:#fff}
-.sec-actions-wrap{align-items:center}
-.sec-hero-dl{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:rgba(255,255,255,.86);font-weight:600}
-.sec-hero-dl-label{color:rgba(255,255,255,.7)}
-.sec-hero-dl-link{color:#43d3fa;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.sec-hero-dl-link:hover{color:#fff}
-.sec-hero-dl-btn{background:none;border:none;padding:0;font:inherit;cursor:pointer}
 .sec-dl-disabled{opacity:.48;cursor:not-allowed;pointer-events:none;text-decoration:none}
-.sec-hero-dl-sep{color:rgba(255,255,255,.5)}
 .sec-slide-nav{z-index:6;width:46px;height:46px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff !important;background:rgba(2,20,58,.78);border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.38);transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
 .sec-slide-nav:hover,.sec-slide-nav:focus-visible{background:#43d3fa;border-color:#43d3fa;color:#022561 !important;box-shadow:0 10px 26px rgba(67,211,250,.45)}
 :host ::ng-deep .sec-slide-nav svg{width:14px;height:14px}
@@ -594,9 +586,57 @@
 .sec-report-link{font-size:.86rem;font-weight:700;color:#9ce9fd;text-decoration:underline;text-underline-offset:3px}
 .sec-report-link:hover{color:#fff}
 
+/* Campaign deck: co-branding, split hero, floating report card & specialists */
+.sec-cobrand{display:flex;align-items:center;flex-wrap:wrap;gap:12px 14px;margin-bottom:18px}
+.sec-brand-sep{width:1px;height:28px;background:rgba(255,255,255,.32);flex-shrink:0}
+.sec-telcables-logo,.sec-hrc-telcables{height:30px;width:auto;display:block}
+.sec-report-cobrand .sec-report-logo{margin-bottom:0}
+.sec-hero-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:32px;align-items:center}
+.sec-threat-pills{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sec-threat-pills li{padding:5px 12px;border-radius:999px;font-size:.76rem;font-weight:600;color:#e6f7fe;background:rgba(2,20,58,.62);border:1px solid rgba(67,211,250,.48)}
+.sec-ops-row{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sec-ops-item{display:flex;align-items:flex-start;gap:8px;font-size:.78rem;line-height:1.45;color:rgba(255,255,255,.88)}
+.sec-ops-item svg{width:18px;height:18px;color:#43d3fa;flex-shrink:0;margin-top:1px}
+.sec-hero-report-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,10,32,.45);border:1px solid rgba(67,211,250,.35);color:#10233d}
+.sec-hrc-banner{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 20px;background:linear-gradient(135deg,rgba(2,24,66,.94),rgba(6,53,122,.88)),url('/img/servicos/seguranca.jpeg') center/cover no-repeat}
+.sec-hrc-logo{height:30px;width:auto;display:block}
+.sec-hrc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.sec-hrc-eyebrow{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1488a2}
+.sec-hrc-title{margin:0;font-size:1.12rem;font-weight:800;line-height:1.25;color:#022561}
+.sec-hrc-desc{margin:0 0 4px;font-size:.84rem;line-height:1.5;color:#4b5f78}
+.sec-hrc-desc strong{color:#0b7fa8}
+.sec-hrc-btn-primary,.sec-hrc-btn-outline{width:100%;height:42px;line-height:40px;padding:0 16px;font-size:.84rem;font-weight:700;text-transform:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box}
+.sec-hrc-btn-primary{background:#1ab8dd;border:1px solid #1ab8dd;color:#022561}
+.sec-hrc-btn-primary:hover{background:#022561;border-color:#022561;color:#fff}
+.sec-hrc-btn-outline{background:#fff;border:1.5px solid #0b7fa8;color:#022561}
+.sec-hrc-btn-outline:hover{background:#eef9fd;color:#022561}
+.sec-hrc-link{text-align:center;font-size:.8rem;font-weight:700;color:#0b7fa8;text-decoration:none}
+.sec-hrc-link:hover{text-decoration:underline}
+
+.sec-team-section{padding:0 0 64px;background:#fff}
+.sec-team-card{padding:38px 36px;border-radius:28px;background:radial-gradient(640px 260px at 88% 10%,rgba(67,211,250,.2),transparent 65%),linear-gradient(135deg,#011438 0%,#022561 55%,#073a7d 100%);color:#fff;box-shadow:0 22px 54px rgba(2,37,97,.2);border:1px solid rgba(67,211,250,.22)}
+.sec-team-head .sec-report-logo{margin-bottom:0}
+.sec-team-tag{margin:0}
+.sec-team-title{color:#fff}
+.sec-team-sub{margin:0 0 26px;max-width:42rem;font-size:.98rem;line-height:1.65;color:rgba(255,255,255,.84)}
+.sec-team-members{display:flex;flex-wrap:wrap;gap:20px 36px;margin-bottom:28px}
+.sec-team-member{display:flex;align-items:center;gap:14px}
+.sec-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2.5px solid #43d3fa;flex-shrink:0;background:#0a356e}
+.sec-avatar-monogram{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:#6fe0fc;background:linear-gradient(135deg,#0b4a96,#022561)}
+.sec-member-name{display:block;font-size:1.02rem;font-weight:800;color:#fff;line-height:1.2}
+.sec-member-role{display:block;font-size:.84rem;color:rgba(255,255,255,.78)}
+.sec-team-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sec-team-actions .sec-btn{display:inline-flex;align-items:center;gap:8px}
+
 @media (max-width:959px){
+  .sec-hero-split{grid-template-columns:1fr;gap:24px}
+  .sec-ops-row{grid-template-columns:1fr}
   .sec-hero-slide,.sec-hero-slideshow-items{min-height:540px}
   .sec-hero-slide{padding:52px 0 84px}
   .sec-slide-nav{width:40px;height:40px}
   .sec-report-dl{align-items:flex-start;margin-top:10px}
+  .sec-team-card{padding:28px 22px}
+}
+@media (max-width:639px){
+  .sec-team-actions .sec-btn{width:100%;justify-content:center}
 }

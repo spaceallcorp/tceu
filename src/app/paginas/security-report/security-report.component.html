@@ -6,6 +6,8 @@
     <div class="sr-hero-inner">
       <div class="sr-brand-row">
         <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="sr-hero-logo" />
+        <span class="sr-brand-sep" aria-hidden="true"></span>
+        <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="sr-telcables-logo" />
         <p class="sr-pill">
           <span class="sr-pill-dot" aria-hidden="true"></span>
           Threat Intelligence · 2026 Edition
@@ -15,16 +17,22 @@
       <p class="sr-lead">
         Terabit-scale bursts are now routine — shorter, harder to detect, and capable of disrupting shared infrastructure in seconds. Get the Report for real backbone mitigation data, 2027 forecasts, and our role-by-role defense playbook.
       </p>
+      <ul class="sr-threat-pills" aria-label="Defended attack vectors">
+        <li *ngFor="let vector of threatVectors">{{ vector }}</li>
+      </ul>
       <div class="sr-hero-actions">
         <div class="sr-dl-group">
           <span class="sr-dl-label">Get the Report</span>
           <div class="sr-dl-btns">
-            <a class="uk-button uk-border-pill sr-btn sr-btn-primary" [href]="reportPt" download="Shields2Europe_Threat_Report_2026_PT.pdf" (click)="trackDownload('pt','hero')">
+            <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-primary" (click)="openThreatReportPopup('report_hero', 'pt')">
               <span uk-icon="icon: download; ratio: 0.85"></span> Português (PT)
-            </a>
+            </button>
             <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-ghost sr-btn-disabled" disabled aria-disabled="true" title="Coming soon">
               <span uk-icon="icon: lock; ratio: 0.8"></span> English (EN · Soon)
             </button>
+            <a routerLink="/service-contact" class="uk-button uk-border-pill sr-btn sr-btn-ghost sr-hero-secondary">
+              Talk to our team
+            </a>
           </div>
         </div>
       </div>
@@ -35,7 +43,7 @@
 
 <section class="sr-stats" aria-label="Headline report metrics">
   <div class="uk-container">
-    <div class="uk-grid-small uk-grid-match uk-child-width-1-1 uk-child-width-1-3@s" uk-grid>
+    <div class="uk-grid-small uk-grid-match uk-child-width-1-2@s uk-child-width-1-4@m" uk-grid>
       <div *ngFor="let s of stats">
         <div class="sr-stat">
           <strong class="sr-stat-value">{{s.value}}</strong>
@@ -82,6 +90,32 @@
   </div>
 </section>
 
+<section class="sr-section sr-team-wrap" aria-label="Security specialists">
+  <div class="uk-container">
+    <div class="sr-team-strip">
+      <div class="sr-team-copy">
+        <p class="sr-eyebrow sr-eyebrow-light">TelCables Europe Team</p>
+        <h2 class="sr-team-title">Specialists ready to protect your network</h2>
+        <p class="sr-team-sub">DDoS, WAF and DNS protection for operators, enterprises and public entities, with 24/7 SOC.</p>
+      </div>
+      <div class="sr-team-members">
+        <div class="sr-team-member" *ngFor="let member of specialists">
+          <img *ngIf="member.photo" [src]="member.photo" [alt]="member.name" class="sr-avatar" loading="lazy" />
+          <div *ngIf="!member.photo" class="sr-avatar sr-avatar-monogram" aria-hidden="true">{{ member.initials }}</div>
+          <div>
+            <strong class="sr-member-name">{{ member.name }}</strong>
+            <span class="sr-member-role">{{ member.role }}</span>
+          </div>
+        </div>
+      </div>
+      <a routerLink="/service-contact" class="uk-button uk-border-pill sr-btn sr-btn-primary sr-team-cta">
+        <span uk-icon="icon: mail; ratio: 0.85" aria-hidden="true"></span>
+        <span>Talk to our team</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="sr-section sr-cta-wrap">
   <div class="uk-container">
     <div class="sr-cta">
@@ -96,9 +130,9 @@
           <div class="sr-dl-group sr-dl-group-center">
             <span class="sr-dl-label sr-dl-label-light">Choose your language</span>
             <div class="sr-dl-btns">
-              <a class="uk-button uk-border-pill sr-btn sr-btn-primary" [href]="reportPt" download="Shields2Europe_Threat_Report_2026_PT.pdf" (click)="trackDownload('pt','cta')">
+              <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-primary" (click)="openThreatReportPopup('report_cta', 'pt')">
                 <span uk-icon="icon: download; ratio: 0.85"></span> Português (PT)
-              </a>
+              </button>
               <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-light sr-btn-disabled" disabled aria-disabled="true" title="Coming soon">
                 <span uk-icon="icon: lock; ratio: 0.8"></span> English (EN · Soon)
               </button>
@@ -110,4 +144,5 @@
   </div>
 </section>
 
+<app-threat-report-popup page="/security/report" [autoLaunch]="false"></app-threat-report-popup>
 <app-rodape></app-rodape>
