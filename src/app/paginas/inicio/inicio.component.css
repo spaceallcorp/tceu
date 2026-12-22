@@ -243,6 +243,7 @@
     height: 62px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center 20%;
     border: 2.5px solid #43d3fa;
     flex-shrink: 0;
     background: #0a356e;

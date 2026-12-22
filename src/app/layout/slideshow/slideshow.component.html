@@ -1,313 +1,83 @@
-<div class="uk-position-relative uk-visible-toggle uk-light uk-margin-large-top uk-margin-large-bottom " tabindex="-1"
-    uk-slider="center: true; autoplay: true; autoplay-interval: 4000; pause-on-hover: false; infinite: true">
+<section class="ss-section" aria-label="Featured TelCables Europe highlights">
+    <div class="ss-slider uk-position-relative uk-visible-toggle uk-light" tabindex="-1"
+        (keydown.arrowleft)="prevSlide()" (keydown.arrowright)="nextSlide()"
+        (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
 
-    <div style="max-height: fit-content;" class=" uk-slider-items uk-grid uk-grid-small uk-grid-collapse@s">
+        <div class="ss-viewport">
+            <ul class="ss-track">
+                @for (slide of slides; track slide.id; let i = $index) {
+                <li class="ss-slide"
+                    [class.ss-slide-active]="i === activeIndex"
+                    [class.ss-slide-prev]="slides.length > 2 && i === prevIndex"
+                    [class.ss-slide-next]="slides.length > 2 && i === nextIndex"
+                    [attr.aria-hidden]="i !== activeIndex">
+                    <article class="ss-card">
+                        <div class="ss-grid">
+                            <div class="ss-copy">
+                                <div class="ss-top-row">
+                                    @if (slide.logo) {
+                                    <img [src]="slide.logo" [alt]="slide.logoAlt || slide.title" class="ss-logo"
+                                        loading="lazy" />
+                                    }
+                                    <span class="ss-eyebrow">{{ slide.eyebrow }}</span>
+                                </div>
 
-        <div class="uk-width-3-4">
-            <div class="modern-gradient-bg uk-panel">
-                <div class="">
-                    <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m uk-flex-middle" uk-grid>
-                        <!-- Card 1 -->
-                        <div>
-                            <div class="uk-text-left">
-                                <div class="uk-padding uk-margin-large-left">
-                                    <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe"
-                                        style="height: 36px; width: auto; margin: 0 0 12px 0;">
-                                    <p style="font-weight: bolder; font-size: 2.5rem; color:#fff"
-                                        class="uk-h1 uk-text-left uk-margin-small-bottom uk-margin-small-top ad-title ">
-                                        <b>
-                                            Our team stops attacks before they reach your business
-                                        </b>
-                                    </p>
-                                    <p style="font-weight:normal; color:white;">
-                                        ✓ 60,593 high-severity attacks mitigated in 2026<br>
-                                        ✓ Surges up to 2.5 Tbps defended across Europe<br>
-                                        ✓ DDoS, Origin Protection, WAF &amp; Anycast DNS with 24/7 SOC
-                                    </p>
-                                    <a routerLink="/security/report" class="">
-                                        <button
-                                            style="background-color: #00b7ff; color: #fff; font-weight: 700; padding: 8px 40px;"
-                                            class=" uk-button  uk-button-small uk-border-pill uk-padding uk-margin-small-top">
-                                            <span class="uk-padding"> Explore Threat Report 2026</span> </button>
+                                <h2 class="ss-title">{{ slide.title }}</h2>
+
+                                @if (slide.description) {
+                                <p class="ss-desc">{{ slide.description }}</p>
+                                }
+
+                                @if (slide.bullets && slide.bullets.length > 0) {
+                                <ul class="ss-bullets">
+                                    @for (bullet of slide.bullets; track bullet) {
+                                    <li>{{ bullet }}</li>
+                                    }
+                                </ul>
+                                }
+
+                                <div class="ss-actions">
+                                    @if (slide.route) {
+                                    <a [routerLink]="slide.route" class="ss-cta">
+                                        <span>{{ slide.ctaLabel }}</span>
+                                        <span class="ss-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                     </a>
+                                    } @else if (slide.href) {
+                                    <a [href]="slide.href" target="_blank" rel="noopener noreferrer" class="ss-cta">
+                                        <span>{{ slide.ctaLabel }}</span>
+                                        <span class="ss-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.9"
+                                            aria-hidden="true"></span>
+                                    </a>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="ss-media">
+                                <div class="ss-media-frame">
+                                    <img [src]="slide.image" [alt]="slide.imageAlt" class="ss-img" loading="lazy" />
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Card 2 -->
-                        <div>
-                            <div class="uk-padding">
-                                <img class="ad-image" src="/img/servicos/seguranca.jpeg" alt="Shields2Europe Cyber Defense"
-                                    style="border-radius: 30px; width: 100%; height: auto;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    </article>
+                </li>
+                }
+            </ul>
         </div>
 
-        <div class="uk-width-3-4">
+        <a class="uk-position-center-left uk-position-small ss-nav ss-nav-prev" href uk-slidenav-previous
+            (click)="prevSlide($event)" aria-label="Previous slide"></a>
+        <a class="uk-position-center-right uk-position-small ss-nav ss-nav-next" href uk-slidenav-next
+            (click)="nextSlide($event)" aria-label="Next slide"></a>
 
-            
-
-            <div class="modern-gradient-bg uk-panel">
-                <div class="">
-                    <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m uk-flex-middle" uk-grid>
-
-                        
-                        <!-- Card 1 -->
-                        <div>
-                            <div class="uk-text-left">
-                                <div class="uk-padding uk-margin-large-left">
-                                    <p style="font-weight: bolder; font-size: 2.5rem; color:#fff"
-                                        class="uk-h1 uk-text-left uk-margin-small-bottom uk-margin-small-top ad-title ">
-                                        <b>
-                                            London–Lisbon Premium IP Transit
-
-                                        </b>
-                                    </p>
-                                                   <p style="font-weight:normal; color:white;">
-
-                                        ✓ 95th Percentile Billing<br>
-
-                                        ✓ Lower financial risk with a 15–30 day pilot port<br>
-
-                                        ✓ Billing aligned with your actual traffic usage<br>
-
-                                        ✓ Scale on demand without renegotiating contracts<br>
-
-                                        ✓ Optimised connectivity to Africa and Brazil
-
-                                    </p>
-
-
-                                    <a routerLink="/service-contact" target="_blank" class="">
-                                        <button
-                                            style="background-color: #00b7ff; color: #fff; font-weight: 700; padding: 8px 40px;"
-                                            class=" uk-button  uk-button-small uk-border-pill uk-padding uk-margin-small-top">
-                                            <span class="uk-padding"> Get started</span> </button>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div>
-                            <div class="uk-padding">
-                                <img class="ad-image" src="/img/ip_transit_campaign_tceu.png" alt=""
-                                    style="border-radius: 30px; width: 100%; height: auto;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-<div class="uk-width-3-4">
-
-            
-
-            <div class="modern-gradient-bg uk-panel">
-                <div class="">
-                    <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m uk-flex-middle" uk-grid>
-
-                        
-                        <!-- Card 1 -->
-                        <div>
-                            <div class="uk-text-left">
-                                <div class="uk-padding uk-margin-large-left">
-                                    <p style="font-weight: bolder; font-size: 2.5rem; color:#fff"
-                                        class="uk-h1 uk-text-left uk-margin-small-bottom uk-margin-small-top ad-title ">
-                                        <b>
-                                            A Cloud Built For High Performance
-
-                                        </b>
-                                    </p>
-                                    <p style="font-weight: 600px;  color: white;"> > Virtual
-                                        Infrastructure (IaaS) <br>
-                                        > Storage-as-a-service
-                                        <br> > Backup2Europe <br>
-                                        > Kubernetes <br> > VMWare Alternative
-                                    </p>
-
-                                    <a href="https://clouds2europe.com/" target="_blank" class="">
-                                        <button
-                                            style="background-color: #00b7ff; color: #fff; font-weight: 700; padding: 8px 40px;"
-                                            class=" uk-button  uk-button-small uk-border-pill uk-padding uk-margin-small-top">
-                                            <span class="uk-padding"> Start now</span> </button>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div>
-                            <div class="uk-padding">
-                                <img class="ad-image" src="/img/cloud2africamap2025.png" alt=""
-                                    style="border-radius: 30px; width: 100%; height: auto;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-
-
-
-
-        <div class="uk-width-3-4">
-
-            <div class="modern-gradient-bg uk-panel">
-                <div class="">
-                    <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m uk-flex-middle" uk-grid>
-                        <!-- Card 1 -->
-                        <div>
-                            <div class="uk-text-left">
-                                <div class="uk-padding uk-margin-large-left">
-                                    <p style="color:white"></p>
-                                    <p style="font-weight: bolder; font-size: 2.5rem; color:#fff"
-                                        class="uk-text-left uk-margin-small-bottom uk-margin-small-top ad-title">
-                                        <b>
-                                            Cloud on-ramp without borders
-
-                                        </b>
-                                    </p>
-                                    <p style="font-weight: 600px;  color: white;"> 380+ Cloud-to-cloud global workloads
-                                        - Turbocharged. Spin up a virtual router to handle traffic between tow or more
-                                        cloud with super low latency.</p>
-
-                                    <a routerLink="/contact" target="_blank" class="">
-                                        <button
-                                            style="background-color: #00b7ff; color: #fff; font-weight: 700; padding: 8px 40px;"
-                                            class=" uk-button  uk-button-small uk-border-pill uk-padding uk-margin-small-top">
-                                            <span class="uk-padding"> Talk to an Expert </span> </button>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div>
-                            <div class="uk-padding">
-                                <img class="ad-image" src="/img/redewioccmapa2025.png" alt=""
-                                    style="border-radius: 30px; width: 100%; height: auto;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-
-
-
-        <div class="uk-width-3-4">
-
-            <div class="modern-gradient-bg uk-panel">
-                <div class="">
-                    <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m uk-flex-middle" uk-grid>
-                        <!-- Card 1 -->
-                        <div>
-                            <div class="uk-text-left">
-                                <div class="uk-padding uk-margin-large-left">
-                                    <p style="font-weight: bolder; font-size: 2.5rem; color:#fff"
-                                        class="uk-text-left uk-margin-small-bottom uk-margin-small-top ad-title">
-                                        <b>
-                                            Network-as-a-Service
-                                        </b>
-                                    </p>
-                                    <p style="font-weight: 600px;  color: white;"> > Data Center to Cloud <br>
-                                        > Data Center Interconnect
-                                        <br> > Cloud-to-Cloud
-                                        > Virtual PoP <br> > Global WAN <br> Internet Exchange
-                                    </p>
-
-
-                                    <a routerLink="/contact" target="_blank" class="">
-                                        <button
-                                            style="background-color: #00b7ff; color: #fff; font-weight: 700; padding: 8px 40px;"
-                                            class=" uk-button  uk-button-small uk-border-pill uk-padding uk-margin-small-top">
-                                            <span class="uk-padding"> Talk to an Expert</span> </button>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div>
-                            <div class="uk-padding">
-                                <img src="/img/telcable-naas.png" alt="" class="ad-image">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-        <div class="uk-width-3-4">
-
-            <div class="modern-gradient-bg uk-panel">
-                <div class="">
-                    <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m uk-flex-middle" uk-grid>
-                        <!-- Card 1 -->
-                        <div>
-                            <div class="uk-text-left">
-                                <div class="uk-padding uk-margin-large-left">
-                                    <p style="color:white"></p>
-                                    <p style="font-weight: bolder; font-size: 2.5rem; color:#fff"
-                                        class="uk-h1 uk-text-left ad-title ">
-                                        <b>
-                                            Join Our Global Partners Program
-
-                                        </b>
-                                    </p>
-                                    <p style="font-weight: 600px;  color: white;">
-                                        <b>> Finders</b>
-                                        <br>
-                                        <b> > Sales Agent </b>
-                                        <br> <b> > Resellers </b>
-                                        <br> <span class="uk-margin-small-top">Unlock new business opportunities to
-                                            drive sucess and deliver value</span>
-                                    </p>
-
-                                    <a href="https://partners.angolacables.co.ao/" target="_blank" class="">
-                                        <button
-                                            style="background-color: #00b7ff; color: #fff; font-weight: 700; padding: 8px 40px;"
-                                            class=" uk-button  uk-button-small uk-border-pill uk-padding uk-margin-small-top">
-                                            <span class="uk-padding"> Join now</span> </button>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div class="uk-padding">
-                            <div class="uk-padding">
-                                <img class="ad-image" src="/img/partnerprogram.png" alt=""
-                                    style="border-radius: 30px; width: 100%; height: auto;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
+        <ul class="uk-dotnav uk-flex-center ss-dots" aria-label="Featured highlights navigation">
+            @for (slide of slides; track slide.id; let i = $index) {
+                <li [class.uk-active]="activeIndex === i">
+                    <a href (click)="goToSlide(i, $event)"
+                        [attr.aria-label]="'Go to slide ' + (i + 1) + ': ' + slide.title"
+                        [attr.aria-current]="activeIndex === i ? 'true' : null"></a>
+                </li>
+            }
+        </ul>
     </div>
-
-    <a class="uk-position-center-left uk-position-small uk-hidden-hover" href uk-slidenav-previous
-        uk-slider-item="previous"></a>
-    <a class="uk-position-center-right uk-position-small uk-hidden-hover" href uk-slidenav-next
-        uk-slider-item="next"></a>
-
-</div>
+</section>

@@ -621,7 +621,7 @@
 .sec-team-sub{margin:0 0 26px;max-width:42rem;font-size:.98rem;line-height:1.65;color:rgba(255,255,255,.84)}
 .sec-team-members{display:flex;flex-wrap:wrap;gap:20px 36px;margin-bottom:28px}
 .sec-team-member{display:flex;align-items:center;gap:14px}
-.sec-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2.5px solid #43d3fa;flex-shrink:0;background:#0a356e}
+.sec-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2.5px solid #43d3fa;flex-shrink:0;background:#0a356e}
 .sec-avatar-monogram{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:#6fe0fc;background:linear-gradient(135deg,#0b4a96,#022561)}
 .sec-member-name{display:block;font-size:1.02rem;font-weight:800;color:#fff;line-height:1.2}
 .sec-member-role{display:block;font-size:.84rem;color:rgba(255,255,255,.78)}

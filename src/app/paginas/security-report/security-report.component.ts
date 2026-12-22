@@ -40,7 +40,7 @@ export class SecurityReportComponent implements OnInit {
     {
       name: 'Jorge Vieira',
       role: 'Sales Manager',
-      photo: null,
+      photo: 'img/equipa/jorge-telcables.jpg',
       initials: 'JV',
     },
   ];

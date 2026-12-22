@@ -1,13 +1,90 @@
-<div class="hero-slider-wrapper uk-position-relative uk-margin-large-top">
+<div class="hero-slider-wrapper uk-position-relative uk-visible-toggle uk-margin-large-top" tabindex="-1"
+    (keydown.arrowleft)="prevSlide()" (keydown.arrowright)="nextSlide()"
+    (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
     <video #promoVideo src="https://marketing.host2africa.com/drive/tceu/tceu-bg-2.mp4" poster="" preload="auto"
         autoplay muted loop playsinline uk-cover class="hero-bg-video"></video>
     <div class="hero-video-overlay" aria-hidden="true"></div>
 
-    <div class="uk-container uk-position-relative uk-visible-toggle hero-slider-content" tabindex="-1"
-        uk-slideshow="animation: fade; autoplay: true; autoplay-interval: 4000">
-        <div class="uk-slideshow-items" style="height: 80vh;">
+    <ul class="uk-slideshow-items hero-slideshow-items hero-slider-content" [class.is-dipping-out]="isDippingOut">
 
-            <!-- Slide 1 -->
+        <!-- Slide 1: Shields2Europe Flagship Campaign Banner -->
+        <li class="hero-slide-item" [class.uk-active]="activeSlide === 0" [attr.aria-hidden]="activeSlide !== 0">
+            <div class="uk-height-1-1 uk-flex uk-flex-middle hs2e-slide">
+                <div class="uk-container">
+                    <div class="hs2e-split">
+                        <!-- Left Column -->
+                        <div class="hs2e-copy">
+                            <div class="hs2e-cobrand">
+                                <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="hs2e-logo" />
+                                <span class="hs2e-brand-sep" aria-hidden="true"></span>
+                                <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="hs2e-telcables" />
+                            </div>
+
+                            <p class="hs2e-kicker">Network Security · Cyber Defense Team · TelCables Europe</p>
+                            <h2 class="hs2e-title">Our team stops attacks before they reach your business</h2>
+                            <p class="hs2e-lead">
+                                Network and cybersecurity specialists protecting enterprises, operators and public entities across Europe, Africa and the Americas.
+                            </p>
+
+                            <ul class="hs2e-pills" aria-label="Defended attack vectors">
+                                @for (vector of threatVectors; track vector) {
+                                    <li>{{ vector }}</li>
+                                }
+                            </ul>
+
+                            <div class="hs2e-ops">
+                                <div class="hs2e-ops-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                                    </svg>
+                                    <span>Always-online services</span>
+                                </div>
+                                <div class="hs2e-ops-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path stroke-linecap="round" d="M12 7v5l3 2" />
+                                    </svg>
+                                    <span>Real-time traffic analysis · Diversion &amp; filtering · Automatic mitigation &amp; 24/7 SOC</span>
+                                </div>
+                                <div class="hs2e-ops-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+                                    </svg>
+                                    <span>Protection from Portugal · Cloud scrubbing · BGP routing</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Floating Report Card -->
+                        <aside class="hs2e-card" aria-label="Free Shields2Europe Threat Report 2026">
+                            <div class="hs2e-card-banner">
+                                <img src="img/shields2europe/shields2europe-white.png" alt="Shields2Europe" class="hs2e-card-logo" />
+                                <span class="hs2e-brand-sep" aria-hidden="true"></span>
+                                <img src="img/telcableseuropa-logotipo-brancoeazul.png" alt="TelCables Europe" class="hs2e-card-telcables" />
+                            </div>
+                            <div class="hs2e-card-body">
+                                <p class="hs2e-card-eyebrow">Free Report</p>
+                                <h3 class="hs2e-card-title">Europe &amp; Portugal Cybersecurity Report — DDoS Attacks 2026</h3>
+                                <p class="hs2e-card-desc">
+                                    <strong>60,593 high-severity attacks</strong> mitigated on our network, surges up to 2.5 Tbps, and what to expect in 2027.
+                                </p>
+                                <button type="button" class="hs2e-btn-primary" (click)="onDownloadReport('home_hero_slide')">
+                                    <span uk-icon="icon: download; ratio: 0.85" aria-hidden="true"></span>
+                                    <span>Download Cybersecurity Report 2026</span>
+                                </button>
+                                <a routerLink="/service-contact" class="hs2e-btn-outline">Talk to our team</a>
+                                <a routerLink="/security/report" class="hs2e-card-link">See report highlights →</a>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <!-- Slide 2: Original TelCables Backbone & Metric Cards -->
+        <li class="hero-slide-item" [class.uk-active]="activeSlide === 1" [attr.aria-hidden]="activeSlide !== 1">
             <div class="uk-height-1-1 uk-flex uk-flex-middle">
                 <div class="uk-container">
                     <div class="uk-child-width-1-2@m uk-flex-middle" uk-grid>
@@ -113,7 +190,22 @@
                     </div>
                 </div>
             </div>
+        </li>
 
-        </div>
-    </div>
+    </ul>
+
+    <div class="hero-dip-veil" [class.is-dipping-out]="isDippingOut" aria-hidden="true"></div>
+
+    <a class="uk-position-center-left uk-position-small hero-slide-nav" href uk-slidenav-previous
+        (click)="prevSlide($event)" aria-label="Previous slide"></a>
+    <a class="uk-position-center-right uk-position-small hero-slide-nav" href uk-slidenav-next
+        (click)="nextSlide($event)" aria-label="Next slide"></a>
+    <ul class="uk-dotnav uk-flex-center hero-slide-dots" aria-label="Hero slide navigation">
+        @for (idx of slideIndices; track idx) {
+            <li [class.uk-active]="selectedSlide === idx">
+                <a href (click)="goToSlide(idx, $event)" [attr.aria-label]="'Go to slide ' + (idx + 1)"
+                    [attr.aria-current]="selectedSlide === idx ? 'true' : null"></a>
+            </li>
+        }
+    </ul>
 </div>

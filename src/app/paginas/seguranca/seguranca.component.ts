@@ -76,7 +76,7 @@ export class SegurancaComponent implements AfterViewInit, OnDestroy {
     {
       name: 'Jorge Vieira',
       role: 'Sales Manager',
-      photo: null,
+      photo: 'img/equipa/jorge-telcables.jpg',
       initials: 'JV',
     },
   ];

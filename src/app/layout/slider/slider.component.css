@@ -49,6 +49,28 @@ ul {
 
 .hero-slider-content {
     z-index: 1;
+    opacity: 1;
+    transition: opacity 200ms ease-out;
+}
+
+.hero-slider-content.is-dipping-out {
+    opacity: 0;
+    transition: opacity 140ms ease-in;
+}
+
+.hero-dip-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: #ffffff;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+}
+
+.hero-dip-veil.is-dipping-out {
+    opacity: 0.28;
+    transition: opacity 140ms ease-in;
 }
 
 /* Text container – consistent centering */
@@ -418,5 +440,400 @@ h1 {
     .uk-slideshow-items .hero-title {
         font-size: 1rem;
         line-height: 1.2;
+    }
+}
+
+/* ===== Hero Slideshow Container & Slide 1 (Shields2Europe) ===== */
+
+.hero-slideshow-items {
+    display: grid;
+    min-height: max(80vh, 620px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-slide-item {
+    grid-area: 1 / 1;
+    position: relative;
+    inset: auto;
+    overflow: visible;
+}
+
+.hero-slide-item:not(.uk-active) {
+    display: none;
+}
+
+.hs2e-slide {
+    padding: 56px 0 74px;
+    box-sizing: border-box;
+}
+
+.hs2e-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.hs2e-copy {
+    min-width: 0;
+    text-align: left;
+}
+
+.hs2e-cobrand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    margin-bottom: 16px;
+}
+
+.hs2e-logo {
+    height: 42px;
+    width: auto;
+    display: block;
+}
+
+.hs2e-telcables {
+    height: 30px;
+    width: auto;
+    display: block;
+}
+
+.hs2e-brand-sep {
+    width: 1px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.34);
+    flex-shrink: 0;
+}
+
+.hs2e-kicker {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #43d3fa;
+}
+
+.hs2e-title {
+    margin: 0 0 14px;
+    font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.12;
+    color: #ffffff;
+    text-shadow: 0 6px 24px rgba(0, 10, 32, 0.45);
+}
+
+.hs2e-lead {
+    margin: 0;
+    max-width: 42rem;
+    font-size: clamp(0.95rem, 1.6vw, 1.06rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hs2e-pills {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hs2e-pills li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #e6f7fe;
+    background: rgba(2, 20, 58, 0.65);
+    border: 1px solid rgba(67, 211, 250, 0.48);
+}
+
+.hs2e-ops {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.hs2e-ops-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.76rem;
+    line-height: 1.42;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hs2e-ops-item svg {
+    width: 18px;
+    height: 18px;
+    color: #43d3fa;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Floating White Report Card */
+.hs2e-card {
+    background: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 10, 32, 0.48);
+    border: 1px solid rgba(67, 211, 250, 0.36);
+    color: #10233d;
+}
+
+.hs2e-card-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px 20px;
+    background:
+        linear-gradient(135deg, rgba(2, 24, 66, 0.94), rgba(6, 53, 122, 0.88)),
+        url('/img/servicos/seguranca.jpeg') center / cover no-repeat;
+}
+
+.hs2e-card-logo {
+    height: 30px;
+    width: auto;
+    display: block;
+}
+
+.hs2e-card-telcables {
+    height: 24px;
+    width: auto;
+    display: block;
+}
+
+.hs2e-card-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.hs2e-card-eyebrow {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1488a2;
+}
+
+.hs2e-card-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.26;
+    color: #022561;
+}
+
+.hs2e-card-desc {
+    margin: 0 0 4px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #4b5f78;
+}
+
+.hs2e-card-desc strong {
+    color: #0b7fa8;
+}
+
+.hs2e-btn-primary,
+.hs2e-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+.hs2e-btn-primary {
+    background: #1ab8dd;
+    border: 1.5px solid #1ab8dd;
+    color: #022561;
+}
+
+.hs2e-btn-primary:hover,
+.hs2e-btn-primary:focus-visible {
+    background: #022561;
+    border-color: #022561;
+    color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.hs2e-btn-outline {
+    background: #ffffff;
+    border: 1.5px solid #0b7fa8;
+    color: #022561;
+}
+
+.hs2e-btn-outline:hover,
+.hs2e-btn-outline:focus-visible {
+    background: #eef9fd;
+    color: #022561;
+    text-decoration: none;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.hs2e-card-link {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0b7fa8;
+    text-decoration: none;
+}
+
+.hs2e-card-link:hover {
+    text-decoration: underline;
+}
+
+/* Slideshow Arrows & Dots */
+.hero-slide-nav {
+    z-index: 6;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff !important;
+    background: rgba(2, 20, 58, 0.78);
+    border: 1.5px solid rgba(255, 255, 255, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-slide-nav:hover,
+.hero-slide-nav:focus-visible {
+    background: #43d3fa;
+    border-color: #43d3fa;
+    color: #022561 !important;
+    outline: none;
+}
+
+:host ::ng-deep .hero-slide-nav svg {
+    width: 14px;
+    height: 14px;
+}
+
+.hero-slide-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    margin: 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(2, 20, 58, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+:host ::ng-deep .hero-slide-dots > * {
+    padding: 0;
+}
+
+:host ::ng-deep .hero-slide-dots > * > a {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1.5px solid #ffffff;
+    transition: all 0.22s ease;
+}
+
+:host ::ng-deep .hero-slide-dots > .uk-active > a {
+    width: 26px;
+    background: #43d3fa;
+    border-color: #43d3fa;
+}
+
+@media (max-width: 959px) {
+    .hero-slideshow-items {
+        min-height: 680px;
+    }
+
+    .hs2e-slide {
+        padding: 44px 0 68px;
+    }
+
+    .hs2e-split {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .hs2e-ops,
+    .hs2e-pills li:nth-child(n + 4) {
+        display: none;
+    }
+
+    .hs2e-card-body {
+        padding: 18px 20px;
+    }
+
+    .hero-slide-nav {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 639px) {
+    .hs2e-copy {
+        text-align: center;
+    }
+
+    .hs2e-cobrand {
+        justify-content: center;
+    }
+
+    .hs2e-card-banner,
+    .hs2e-pills,
+    .hero-slide-nav {
+        display: none;
+    }
+
+    .hs2e-logo {
+        height: 34px;
+    }
+
+    .hs2e-telcables {
+        height: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slider-content,
+    .hero-slider-content.is-dipping-out,
+    .hero-dip-veil,
+    .hero-dip-veil.is-dipping-out {
+        transition: none;
     }
 }
