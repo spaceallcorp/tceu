@@ -23,7 +23,6 @@
 .sr-btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff;transform:translateY(-2px)}
 .sr-btn-light{background:#fff;border:1px solid #fff;color:#022561}
 .sr-btn-light:hover{background:#43d3fa;border-color:#43d3fa;color:#022561;transform:translateY(-2px)}
-.sr-btn-disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
 .sr-hero-note{margin:16px 0 0;font-size:.8rem;color:rgba(255,255,255,.66)}
 
 .sr-stats{padding:26px 0;background:#f4f8fc;border-bottom:1px solid #e3ebf4}

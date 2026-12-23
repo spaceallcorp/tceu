@@ -519,9 +519,9 @@ h1 {
 
 .hs2e-title {
     margin: 0 0 14px;
-    font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+    font-size: clamp(1.45rem, 2.8vw, 2.25rem);
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.2;
     color: #ffffff;
     text-shadow: 0 6px 24px rgba(0, 10, 32, 0.45);
 }

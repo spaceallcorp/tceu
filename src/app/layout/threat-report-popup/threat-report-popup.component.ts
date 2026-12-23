@@ -109,18 +109,18 @@ export class ThreatReportPopupComponent implements AfterViewInit, OnDestroy {
     this.showAdLauncher = false;
   }
 
-  open(source: string, _lang: 'pt' | 'en' = 'pt'): void {
+  open(source: string, lang: 'pt' | 'en' = 'pt'): void {
     this.clearLauncherTimers();
     this.showAdLauncher = false;
     ThreatReportPopupComponent.hasAutoTriggeredInAppSession = true;
     this.openSource = source;
-    this.selectedReportLang = 'pt';
+    this.selectedReportLang = lang;
     this.showThreatReportPopup = true;
     this.threatReportError = null;
     this.trackAnalyticsEvent('threat_report_popup_open', {
       source,
       page: this.page,
-      lang: 'pt',
+      lang,
     });
   }
 

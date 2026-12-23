@@ -281,8 +281,8 @@
               <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-primary sec-report-btn" (click)="openThreatReportPopup('security_section','pt')">
                 In Portuguese (PT)
               </button>
-              <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-ghost sec-report-btn sec-dl-disabled" disabled aria-disabled="true" title="Coming soon">
-                In English (EN · Soon)
+              <button type="button" class="uk-button uk-border-pill sec-btn sec-btn-ghost sec-report-btn" (click)="openThreatReportPopup('security_section', 'en')">
+                In English (EN)
               </button>
             </div>
             <a routerLink="/security/report" class="sec-report-link">See report highlights</a>

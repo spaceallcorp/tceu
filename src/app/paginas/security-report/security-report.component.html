@@ -27,8 +27,8 @@
             <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-primary" (click)="openThreatReportPopup('report_hero', 'pt')">
               <span uk-icon="icon: download; ratio: 0.85"></span> Português (PT)
             </button>
-            <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-ghost sr-btn-disabled" disabled aria-disabled="true" title="Coming soon">
-              <span uk-icon="icon: lock; ratio: 0.8"></span> English (EN · Soon)
+            <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-ghost" (click)="openThreatReportPopup('report_hero', 'en')">
+              <span uk-icon="icon: download; ratio: 0.85"></span> English (EN)
             </button>
             <a routerLink="/service-contact" class="uk-button uk-border-pill sr-btn sr-btn-ghost sr-hero-secondary">
               Talk to our team
@@ -133,8 +133,8 @@
               <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-primary" (click)="openThreatReportPopup('report_cta', 'pt')">
                 <span uk-icon="icon: download; ratio: 0.85"></span> Português (PT)
               </button>
-              <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-light sr-btn-disabled" disabled aria-disabled="true" title="Coming soon">
-                <span uk-icon="icon: lock; ratio: 0.8"></span> English (EN · Soon)
+              <button type="button" class="uk-button uk-border-pill sr-btn sr-btn-light" (click)="openThreatReportPopup('report_cta', 'en')">
+                <span uk-icon="icon: download; ratio: 0.85"></span> English (EN)
               </button>
             </div>
           </div>
